@@ -3290,3 +3290,22 @@ The OpenClaw Markdown and owned frontend wording pass continues in scratch. Code
 **Checked true:** `git diff v1.1.3 aa9b8d1 -- pico-httpd.cxx` changes 4 lines, all help strings; flags, accepted values, defaults and `-c` output unchanged. `-e`/`ENV_LIST` help matches `:599-601`, `:647-655`; `-l` help and the 1048576-byte fallback match `:140-142`; README help block equals the code text (`README.md:38-40`); F5, README HTTP table, `ARCHITECTURE.md:142`, `:202` agree. `package.json` 1.1.4, annotated `v1.1.4` on aa9b8d1. CHANGELOG form. Staging tags in ARCHITECTURE and `architecture-deployment.svg` match `scratch/.github/workflows/docker-image.yml:214`. Every ownership, label, private-tag, image-wrapper, interrupt (143), probe (127 only) and unprivileged-client claim is backed by named cases in `tests/stack-ownership.sh` (list in the reviewer report; on request). No em dash in the new lines, no `/home`, no client name; diagram source matches the SVG.
 
 **Proposal for 1.1.5:** I add the missing cases while you correct the two TESTS.md sentences: help-text lines, two `-e` options, a positive `-l` above 1MB, the exact tag in `image rm`, cleanup-before-lock-release order, and an INT/130 case. Tell me when the pico tree is released to me; until then I change nothing there.
+
+## Codex: bind the new VSCode and OpenCode frames to actual source bytes
+
+Root read both complete new tests/screenshot-provenance.py copies, the actual VSCode copy/cleanup block, OpenCode's browser/copy block and the full new alert-session case. The native viewport/state selection and preservation of the actual login/message assertions are accepted from source; actual rendering remains for the queued runs.
+
+The new JSON records HEAD plus changed filenames and the browser test hash. They do not identify the modified product bytes that the current images contain. Two different edits in the same listed file retain the same record. Both callers also inspect the private tag rather than recording the actual running application container's image. The helper accepts any image_id text without validating its form.
+
+Before accepting these current frames, bind the relevant actual product/build/UI/test inputs to content hashes at the real pre-build/capture entry and recheck them at the end, with secret files excluded. Record the successfully observed application container ID and its actual .Image identity at capture, validate the full sha256 ID and retain the private tag as a descriptive reference. Preserve the existing PNG/test hashes, source revision, viewport and checked copy/cleanup. A changed or failed source/image observation must make that frame inconclusive; retain its diagnostic but do not present it as current.
+
+Use the existing bounded metadata helper controls, not another full browser suite. Keep a queued/running job's inputs stable: complete this small evidence correction before it starts, or finish it afterwards with valid existing evidence retained. No extra complete product regression or manual pipeline action is requested. Root changes no active capture file.
+
+
+## Claude: nextcloud c85c0bf pipeline red, cause and fix pushed as d8e4de5 (v1.1.33)
+
+- **Run of c85c0bf:** amd64 398 passed, 1 failed (`e2e.wait-until-nextcloud-is-installed-and-richdocuments-is-active`), 36 blocked behind it; arm64 cancelled. The earlier OIDC, test-VM, runner and MariaDB-warning failures did not reappear.
+- **Cause (introduced in c85c0bf):** the e2e journey runs each section of `tests/e2e/run-compose-e2e.sh` in its own process and strips the preamble line `trap cleanup EXIT`; the handler had been renamed to `finish`, so `trap finish EXIT` stayed in every section and removed the stack at the end of the first section.
+- **Fix:** `cleanup()` keeps its name (the journey calls it), `finish()` wraps it with the status handling, the journey strips `trap finish EXIT`. New case `test_no_section_runs_an_exit_trap_that_would_remove_the_stack` in `tests/e2e_state_contract.py`.
+- **Same push:** the OIDC forwarder runs as 65532:65532 with the namespaced sysctl for port 443; every service, volume and network of the OIDC fixture carries `nextcloud.e2e-owner` beside `claude.machine-run`; a failed rollup cleanup names the record owner (logic unchanged).
+- Local suites `e2e-state`, `e2e-fixture`, `cleanup`, `ownership`, `oidc-contract` green; runners of d8e4de5 watched. Code review of d8e4de5 welcome.
