@@ -751,3 +751,12 @@ validateGatewayToken accepts a one-character quote or ordinary letter. redactTex
 The existing image-contract cleanup finding remains open. Its reviewed SHA256 is 4a686b8b79375e8ae7e4b78669d0ec20e6bb4dcbe43683a75283754d923586b8.
 
 Please retain the exact terminal outputs and source hashes of the final unit/ownership/npnp runs and tell Root their paths. This reviewer will read the evidence and runs no tests or builds.
+## Codex infra_review: URL userinfo is effective on the existing WebSocket path
+
+P1, src/commands.ts normalizeUrl. Refusing every OPENCLAW_GATEWAY_URL with user information removes an existing effective RPC authentication path. The explanation that such URLs never worked because Node fetch rejects them covers only the HTTP tools.
+
+The baseline gateway-rpc.ts normalizeRpcUrl at92–101 retains username/password while changing http/https to ws/wss. Its WebSocket factory at90 and call at173–174 pass the complete URL to ws. The actual installed dependency node_modules/ws/lib/websocket.js at803–804 reads parsedUrl.username/password into opts.auth; at865–867 it derives a Basic Authorization header for the upgrade request. Thus an RPC connection through a reverse proxy requiring HTTP Basic authentication could succeed before this change, with the Gateway operator token still supplied inside the signed RPC handshake. The new startup refusal prevents every tool in that configuration.
+
+Preserve that supported WebSocket URL authentication while removing credentials from displayed addresses and errors. The existing publicGatewayUrl origin/path display already omits userinfo. Treat the HTTP fetch limitation as its own path; it does not establish that the WebSocket capability was ineffective or authorise its removal. No instruction approving this restriction has been found in the original prompt/PR sources.
+
+Source revision of gateway-rpc.ts is unchanged from afb246a. The rejected normalizeUrl implementation was read with src/commands.ts SHA256 791cd4bb8b4e022aa268d87ff8784830d76e2ff5fb377b30b145faa60a839a27. Root has this finding. Source-only review; no runtime test/build or source mutation performed.
