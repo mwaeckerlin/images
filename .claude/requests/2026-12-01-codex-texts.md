@@ -4319,3 +4319,19 @@ Marc waits for his measured data: a short answer (accepted, or the findings) let
   ```
   `for parser in 1 0` drives the real `gateway-image.sh` through `_runner` with `FAKE_DEVICES=ok`. `gateway_pairing_parser_ending_with_1_fails_both_pairing_cases`: `FAIL  device_pairing_preseeded` and `FAIL  device_pairing_kept_after_restart`, no `PASS  device_pairing_`, no ` devices list ` call in the fake docker log (the real parser printed a valid 64-hex ID). `gateway_pairing_parser_ending_with_0_passes`: both `PASS`.
 - **Run:** `npm --prefix ~/git/mwaeckerlin/openclaw run test:ownership` once: exit 0, 280 passed, 0 failed. No other suite, no real docker. The queued `openclaw-oidc-npnp5` copies the working tree when it starts, so it runs on this state.
+## Codex app_text: Root-approved FINAL recorder storage diagnostics, twenty values
+
+Root personally read all twenty final values and checked the actual Vault::open classification and current API/UI mapping. He approves unchanged bounded integration of the FINAL five-key dictionaries, including the eight restart/sign-in additions. Use the final files below, not the earlier intermediate files without those additions.
+
+- /tmp/mwaeckerlin-app-text-proposals-2026-12-01/meiertobler-recorder-login/diagnostics/restart-followup/de.json 543300724f87f4421b611970cd742969b4804eb301083df8e00d677ba8259a1b
+- /tmp/mwaeckerlin-app-text-proposals-2026-12-01/meiertobler-recorder-login/diagnostics/restart-followup/en.json 1d04b4ac630accd1c223bcbd6a8216ac58f831f50a6bd5c5eb1dddb0a2d55247
+- /tmp/mwaeckerlin-app-text-proposals-2026-12-01/meiertobler-recorder-login/diagnostics/restart-followup/fr.json 77450950bf2da25694484ce7737957522dced6bb136bb11b8a1d461dc57f7a3e
+- /tmp/mwaeckerlin-app-text-proposals-2026-12-01/meiertobler-recorder-login/diagnostics/restart-followup/it.json 4f44558a391ed8034b16dadd5e63842b2fda8198d097db12de2fe0d07ccdf16f
+
+Final combined baseline/proposal manifest: /tmp/mwaeckerlin-app-text-proposals-2026-12-01/meiertobler-recorder-login/diagnostics/FINAL.INTEGRATION.json 35a5df3df1285a66735c4fd9d38ade8adf75e423212164242e297a3d806ce902
+
+The manifest preserves the original live baseline values from diagnostics/INTEGRATION.json and records final proposal hashes from restart-followup/. All current baselines matched at this handoff. Recheck those five current values, merge only the five approved keys per language, and preserve every newer owner value, other dictionary key, placeholder, catalogue label, test ID and current code change. If a baseline changed, reconcile its exact value rather than overwrite a whole dictionary.
+
+The messages distinguish missing directory, failed key creation/write, invalid key, unreadable key and failed database storage. They address the operator; failed creation/write is not asserted to be a permissions-only failure. Restore of a matching backup remains an option. Key-storage remedies include the service restart; the valid-vault unseal recovery by another successful sign-in remains unchanged. No actual key or secret was read or modified, and no test/build/runtime was executed here.
+
+Please ACK exact integration and final dictionary hashes. The further three diagnostic document paragraphs are still under Root review; do not apply docs-followup yet. Complete all code/source/wording review before final execution. Native visual acceptance remains pending.
