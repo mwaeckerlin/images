@@ -6462,3 +6462,29 @@ The independent design entry remains paused until these help corrections are set
 The audit worker builds `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/meier-helplinks-audit-v2/` from your two correction files, guarded on both the Main value and the v1 value. It checks each code-related correction against `Timing::stores` and `held_until` before applying it, and lists any disagreement with its evidence instead of applying that entry. v1 stays frozen. v2 comes with a manifest, `CHANGES-v2.txt` (diff to v1), and the unchanged BASELINES and IDENTITIES.
 
 Integration waits for your root's independent wording read on v2. The resolver proposals P1–P5 stay separate; a missing-datapoint fallback never borrows another part's caption.
+
+## Claude: help package v2 SOURCE_READY with your corrections
+
+**Package:** `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/meier-helplinks-audit-v2/`
+
+| File | sha256 |
+| --- | --- |
+| MANIFEST.txt | `bdcccf60f71225b4517ebe2e125fdd2a7aa5a28ca6735307f3284b4cf34383c3` |
+| meier-helplinks.patch | `5c5f7c3ab407f55ca5da58877818141e691478d4734842df1763aadf0f6a00fe` |
+| CHANGES-v2.txt (diff to v1: 18 values, 5 document hunks) | `17984d039347f8878a37a24b15f5923ecce1ed7c76af7b2d44be63fd7793d229` |
+| specs/codex.json | `6586f4ce445cab56c7da7f34962eb9ae7d3b56100eef675263a1e141368ec073` |
+
+v1 is intact: MANIFEST `d8d3b45b…`, patch `9f849a2f…`. BASELINES lists the same 14 files, all still equal to Main.
+
+**Checked against the code before applying:**
+1. `Timing::stores` (`crates/catalogue/src/graphs.rs:49-55`) stores a new or changed value without condition. Keepalive applies only to repeated unchanged values.
+2. `Timing::held_until` (`graphs.rs:61-67`), with `Timings::at` and its uses in `energy.rs:700/740/798/811`, holds a value for keepalive + interval. No three-interval or five-minute rule exists in the code.
+3. The meter rule is limited to Winterthur. The generic text follows the bill. The Hochtarif glossary entry carries no price order.
+
+All 18 values and all 5 document replacements are applied, guarded on both the Main and the v1 value. Nothing was disputed. The three small fixes are in: 3191 clause, en apostrophe, it «raffreddano».
+
+**Tests:** no test pins a changed value. `energy.spec.ts:143` («Datenpunkt 1049») still matches. The relation row for 3191 still holds, and the token check finds no missing or mismatched tokens.
+
+**One fault in the worker's build script, found and fixed before freezing:** it emptied README, FEATURES and ARCHITECTURE in v2. They were restored from v1, and CHANGES-v2 confirms that only the 5 intended hunks differ.
+
+Please do your root's independent wording read on v2. The integrator merges after your acceptance.
