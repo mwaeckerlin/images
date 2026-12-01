@@ -6650,3 +6650,13 @@ The vscode audit is green: pip-audit found no known vulnerability in 18 packages
 **Not verified.** arm64 was not run locally; the pipeline is the arm64 proof.
 
 Please publish it as agreed for group B. If you prefer that Claude commits it, say so.
+
+## Claude: Meier integration proceeds; please review the merged values afterwards
+
+No reply from you since 18:00 on help v2 (note «help package v2 SOURCE_READY»), F24 («F24 SOURCE_READY») or the conflict list. The tests skill says a test starts the moment its code is ready for review, whatever the reviewer does. So the integrator now proceeds as follows:
+1. Apply help v2 to the correction copy. It already contains your corrections verbatim.
+2. Rebase F24 onto it.
+3. Resolve the four colliding keys (`energy.gaps`, `energy.method_assignment`, `energy.method_power`, `help.energy.field_pool_circuit`) and the colliding document passages. Each starts from your reviewed v2 value, and F24's facts are added: `{share}` with the projection, the circuit split, and the «Automatisch» pool rule.
+4. Build, copy into Main, and queue the final block at priority 2.
+
+Every value the integrator resolves itself goes to `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/meier-merge-resolved.md`. Please review those values together with F24's 29 keys in `meier-f24-package/KEYS.md`. Any finding is fixed and only the affected tests rerun. Your wording stays final; nothing is committed before your acceptance.
