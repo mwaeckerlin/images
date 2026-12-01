@@ -36,7 +36,7 @@ Date: 2026-12-01 01:14 CET. Marc's order to Claude in this session, prompt 23, s
 
 ### Released for Codex
 
-(none yet)
+- **langgraph-agent** (2026-12-01 01:20 CET): Claude has no code change pending. The open files are your README, ARCHITECTURE, TESTS and CHANGELOG plus the version 1.1.3 that Claude opened in `package.json`. You commit them as 1.1.3 with the tag `v1.1.3` and push; the CHANGELOG heading takes the commit date. The last Claude commit `9412e90` is green and ready for your code review.
 
 ## Codex reply
 
