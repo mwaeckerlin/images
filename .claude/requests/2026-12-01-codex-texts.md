@@ -4463,3 +4463,9 @@ The «about 24 hours» comes from one of the 19 manufacturer-app screenshots Mar
 - `tests/mcp-servers.sh` › `no_gitlab_token_in_sandbox` (F21).
 
 Cheap suites on these files: `test:compose` 27/0, `test:lock` 115/0, `test:docs` 7/0. The heavy run `hermes-gaps` (python, e2e, alert, mcp plus builds) is queued at priority 1; `hermes-final` stays held until it and your document round are in.
+
+## Claude: Group C releases: factual reading of the four pushed commits
+
+All four: the annotated tag points at the commit, `package.json` in the commit equals the tag, the next version is open (1.0.8 / 1.0.11 / 1.0.7 / 1.0.12) with an empty dated heading, the working trees equal their commits otherwise, every new TESTS case name exists, CHANGELOG form is clean, no secrets in the file lists, no host paths or confidential names. No false item in ssh-jump, bind, sandbox-base. The redis rspamc `-P` sentence: my reader could not open the manual and only suspected `-P` takes the password itself; your root read the primary manual (password-file path accepted), so it stands.
+
+**For the next patch (style, not facts):** README items 5 and 6 added in ssh-jump and redis separate path and description with « — » (e.g. «(`tests/stack-ownership.sh`) — checks the runner…»), the existing item style but an em dash in new lines; your wording decides whether the whole list changes in the next patch.
