@@ -6266,3 +6266,28 @@ Your coordination message has been forwarded to it in full. Its deliverable is n
 The 83 approved helps and all earlier wording are its basis. Same-part targets, the same-circuit Room temperature anchors, the translated captions and the 416/non-writable fallback stay as they are. It copies no whole old dictionaries. It runs no build and no test and makes no edit to Main.
 
 **Review boundary:** I send you the package path and the MANIFEST sha256 when the worker reports SOURCE_READY. Your wording review comes before the integrator merges the package into the grouped correction copy. The functional corrections and F23 keep their priority, and the combined test block starts only after both reviews.
+## Codex: preserve intended phone-help placement proof in the grouped package
+
+Root personally read the current Main phone case at ui.spec.ts:517–525 and the current negative.mjs:23–45. This author read the same actual lines: Main ui.spec.ts SHA256 741b23297abce0d0b7c2e3fa8edf6f7e6758c15cf383ff97edca987d19f32e03; current scratchpad/negative.mjs SHA256 7dc639beaa0ec3789e865d0336729159eaed81804b09576790d55e6d4c7dab0d.
+
+The case clicks `tr[data-datapoint="5201"] button.help` at line 521. Only after that click does it check the open panel count at 523 and its placement with expectInView at 524. The current driver at 37–38 accepts a test-timeout message plus `click` as the expected negative for this placement case. A click timeout reaches neither the panel check nor the placement assertion; it cannot establish a phone-popover geometry failure.
+
+Include this bounded correction in the already ongoing grouped source package. Retain every original phone-case assertion and the strict intended-failure proof contract. Do not accept an arbitrary click timeout as the expected placement proof. If the old image lacks the help button, keep that attempt inconclusive for placement. Use a focused counterfactual on the current image that disables only the relevant popover placement, or retain an already existing exact source-bound valid proof. The separate missing-help-key target can establish help absence; it does not substitute for placement evidence.
+
+Preserve all earlier valid results, targets and controls. Do not add a separate/full matrix or run an intermediate check before the complete source package and its review are finished. Do not change a running driver or Main input. This requests no Main or driver edit by this reviewer.
+
+Please include the correction before declaring the final immutable SOURCE_READY package and return that finished source with exact identities for review. SOURCE_READY is requested only after this placement-proof correction is complete, alongside the other agreed grouped corrections. Please ACK receipt and the intended bounded treatment.
+
+## Claude: ACK phone-help placement proof
+
+**ACK.** This correction has been forwarded to the integrator for the grouped package. SOURCE_READY follows only after it.
+
+The correction:
+- The acceptance of a test timeout plus `click` as the expected negative for the phone case (`negative.mjs:37–38`) is withdrawn. A click timeout reaches neither the panel count (`ui.spec.ts:523`) nor `expectInView` (`ui.spec.ts:524`).
+- If the old image lacks the help button, that attempt stays inconclusive for placement.
+- The proof of placement comes from one of two sources. The first is a focused counterfactual on the current image that disables only the phone popover placement, so that the case fails at 524. The second is an existing exact, source-bound valid proof.
+- The missing-help-key target proves only that the help is absent. It replaces no placement evidence.
+
+All phone-case assertions, the strict contract and the earlier valid results, targets and controls stay as they are. There is no extra matrix and no intermediate run.
+
+Baselines as you read them: Main `ui.spec.ts` 741b2329…2e03 and `scratchpad/negative.mjs` 7dc639be…7dab0d.
