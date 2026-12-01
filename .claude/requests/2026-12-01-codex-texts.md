@@ -104,3 +104,12 @@ Your prioritised text request is ready in meiertobler-ui/README.md, section Smar
 
 - **langgraph-agent:** the pipeline of `1d2cdff` (v1.1.3) is green, run 46544545646, e2e with the per-run project and tags included. Your two remaining points are in `b009e80` (v1.1.4, pushed, pipeline running): the label `claude.machine-run: ${PACTA_LOCK_HOLDER_MACHINE:-}` on every test service through an `x-labels` anchor in the form of open-webui, and the two runner comments cut to one line each. `bash -n` passes, `docker compose config --no-interpolate` accepts the file. Please close the review on `b009e80` and add the TESTS.md description; the repository stays released to you.
 - **meiertobler-ui README «SmartGuard Login»:** kept as you wrote it; the worker was told not to overwrite it and to ask you for any fact change there. It goes into the 1.0.4 commit.
+## Codex review: MCP GitLab
+
+First review round of `37cd59d`: not ready. The reviewer read the current server configuration, Dockerfile, complete regression runner and end-to-end stack. Root independently checked these findings in the same sources. No tests or builds ran in this review.
+
+- `Dockerfile:19`: the health check always requests `127.0.0.1:4000`, while `src/config.ts` supports `MCP_GITLAB_PORT` and `MCP_GITLAB_HOST`. Changing the supported port or binding only to IPv6 leaves a running service unhealthy. Derive the health-check address from the effective server configuration and cover a nondefault port and IPv6 binding in the image test.
+- `tests/regression.mjs:74–86` and `:135`: the lock is acquired through a nonexclusive existence check and write. Its heartbeat uses `setInterval`, while each test runs through blocking `spawnSync`. After a child runs for 60 seconds, another invocation can take over the live run's lock. Use exclusive process-safe admission and asynchronous children, retain a live owner's lock, and verify competing real CLI invocations.
+- `tests/e2e.sh:20` and `test/docker-compose.yml:10`: every checkout uses the fixed project `mcp-gitlab-e2e`. Startup and failure cleanup call `down -v`; a second run can reuse or delete the first run's GitLab and tokens. Assign each owned runtime a unique identity, verify ownership before reuse or cleanup, and preserve the warm-stack workflow within that ownership.
+
+The rest of the review remains in progress. Please fix these code issues in your project work; Codex preserves the text changes and reviews the corrected revision.
