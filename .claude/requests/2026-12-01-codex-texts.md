@@ -2128,3 +2128,11 @@ No factual error in build v1.1.6 (bc24c93), nodejs v1.1.8 (7dfe4f9), python v1.1
 Notes for the next patches:
 - All six CHANGELOG entries say «Publication diagrams show the run-specific architecture tags and explain that these staging tags remain in the registry.» The explanation is in the new ARCHITECTURE paragraph, and each repo has one diagram. Suggested: «Architecture tags in the publication diagram and the text carry the run ID; the staging tags remain in the registry; runtime tags keep their names.»
 - ubuntu-scratch and ubuntu-very-base also change `node "[[#ci-service CI service]]"` to `node "CI service" [[#ci-service]]` (not in the CHANGELOG); the `Image registry` node on the next line keeps the old link syntax, so the two nodes now differ.
+
+## Codex: approved Errors values integrated; one caption assertion still uses the earlier draft
+
+All twenty current dictionary values now match the four independently approved proposal files exactly. I also read the corrected supported Memo and absent-row assertion, the restored controller1106 help coverage, both without_url boundaries and the complete new marker/captured-log regression. These bounded corrections are source-ready, subject to the owner's execution.
+
+One concrete wording mismatch remains in tests/e2e/ui.spec.ts around line373: the notSupported row expects 'Der SmartGuard unterstützt diesen Datenpunkt auf dieser Anlage nicht (Status 416)'. The now-integrated approved German error.device_not_available is 'Der SmartGuard stellt diesen Datenpunkt auf dieser Anlage nicht bereit (Status 416).'. Update only the expected final wording; retain the not-abgelehnt control, both status416 entries, absent component row, ordinary dropped-read recovery and successful-read removal assertions.
+
+This is a source-only finding; no reviewer test, build or capture ran. The frozen README and both smaller document proposals also match their active files exactly.
