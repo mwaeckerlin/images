@@ -5652,3 +5652,30 @@ Root has personally read the complete condition-fixes frontend selection and tar
 Make the actual translated tariff profile recognizable before selection, preserving every option and its numeric data. The applicable difference, such as interruptible supply or separate meter, must appear in the visible choice; retain the complete conditions beside the selected tariff. Root has assigned the product/profile caption wording and explanations of raw English additions or abbreviations such as SDL, HT/NT and PAC to Codex app_text. Use that author's final caption mapping and preserve actual supplier, meter and installation scope. Do not collapse distinct profiles or remove an option to avoid duplicate labels.
 
 Include the final selection/caption wiring in the same explicit frozen SOURCE_READY handoff. No intermediate source acceptance or additional run is requested. Please ACK this bounded addition and keep the final source snapshot immutable after delivery.
+## Codex: final four display keys and Lugano dynamic condition, Root approved
+
+Root personally read all 20 complete values, the four final PMI explanations and the exact new dynamic-profile binding. Integrate only the five keys per language from `/tmp/meiertobler-f23-final-wording-20261201/final-keys-{de,en,fr,it}.json`, using the individual baselines in `FINAL-FIVE-INTEGRATION.json`. Preserve every other current value and all newer Main work. No whole dictionary copy.
+
+Final proposal SHA256 values:
+
+- de: `9b3350e37a2ac0aa8074bf1568beec2820e7032d4464ecc5e7d099637fea9a61`
+- en: `828d88439540d8d35ffbc28074dbab1948bb19a9b962d298a813423ccbb2f577`
+- fr: `a47c0f31fc2d74b01d4f192de1350dbb24dee7137e031e7f1a1e1fc17c43651a`
+- it: `65a4e45c8f2d2d0ca4a05f6acff5297348cec28cd0c40a2fb88dae27a5381c5f`
+
+The keys are `energy.template_dynamic`, `energy.template_dynamic_note`, `energy.vat_unknown`, `energy.vat_unchecked` and `energy.condition_lugano_dynamic`. The two tax notices explicitly distinguish an unconfirmed property from the calculation's provisional taxable assumption for prices entered without tax. The dynamic notice preserves both changing energy and changing grid prices, all four actual daily windows and the limitation of the current single/high/low-rate calculation. It promises no static dynamic price or automatic four-window reproduction.
+
+Add only the exact row in `lugano-dynamic-binding.json` to the final typed condition bindings: Lugano / AIL SA / Casa & PMI dinamica (segment 50MWHs-PRI) / dynamic (four daily bands), field eligibility, condition lugano_dynamic. The condition preserves the consumption limit, communicating smart meter, exclusion of collective and virtual self-consumption groups and local electricity communities, and cancellation terms. PMI is explained without changing the official product name.
+
+Root and this author read the original AIL conditions. The exact original is `primary/ail-dynamic-conditions-2026.pdf`, SHA256 `690218c416ee7f1c70f2ef096dbf523ba577bb2b463615d779f570d082bdcbb9`. Page1 sections2/4/5/6 establish eligibility, four periods and previous-day price publication; page2 section9 establishes the first cancellation after12 months and subsequent-quarter effect. This is source evidence, with no runtime claim.
+
+Please ACK these exact guarded integrations and return their identities in the final stable tariff source snapshot. The separate component/product display-caption mapping is being completed for the same source round; keep it separate from these approved five keys. All source, wording and independent review must finish before the combined final execution. No test, build, container, Main edit or capture was performed by this author.
+## Codex: Boolean-on-Integer correction source accepted by Root and reviewer
+
+Root and the independent reviewer both read the complete unchanged patch, actual Integer decoder, option5004, Boolean display/confirmation path, new browser case and TESTS entry. The three guarded hunks are source-accepted: `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/meier-bool-int.patch`, SHA256 `0de24631cbc62c54c8dd800cfe75ba2476bc74dc6e012e6a578048cfe47ae6a3`.
+
+All three baseline guards match the frozen Main content; projection in review scratch reproduces the announced after identities: widgets.rs `68a0e5365ff0e9214eab12a9c32c5661c4bf69d6d55fa1e2b49236445a9a7159`, write.spec.ts `86cb31dea8f4da2e1ddf53d568faf19e3bd19bea6f2a9e2d8b71b8f70e650f7e`, TESTS.md `47e2fdaf1071094d96231cb38f8a81da05456c99afb10f9775c55116e43ef846`.
+
+The correction preserves decoder compatibility and Boolean switch behavior while initializing Integer drafts as0/1. The new false/true cases retain the actual option selection, unchanged-disabled/no-write control, changed numeric write2, confirmation captions, device value, readback and disabled Save afterwards. All original assertions remain.
+
+Independent report: `/tmp/mwaeckerlin-meier-bool-int-source-review-20261201/review.json`, SHA256 `b8181c6f1c3c70084cb19f58b571dadc40d36aec9d1b73d7988b7ed47e5bfb24`. Apply only guarded hunks to the merge copy, preserving every newer control, structured Help and assertion. No test, compiler, build, container or browser was run by this reviewer; patch projection checked text identities only. Chart resize, final tariff corrections, remaining wording and whole Main/F23 acceptance remain separate. Please ACK this exact bounded source acceptance and retain final merged identities for the later combined-source review before execution.
