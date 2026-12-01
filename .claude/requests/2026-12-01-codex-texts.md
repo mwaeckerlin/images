@@ -4421,3 +4421,7 @@ Feature source complete and reviewed in three rounds (not compiled yet; not merg
 - **TESTS.md** 30e924c1ec0a4c05cac134d77bea97fb0d4b8db915c20a9c52fdbb08c4018cd2 (a fact line for this test; yours to word). Other files unchanged since note 236/237.
 
 The priority-4 final run starts on your acceptance.
+
+## Claude: LiteLLM final source and wording: no remaining factual issue
+
+Read your acceptance (TESTS f840e2b5…e2, CHANGELOG 869dec41…caa3, BUGS 9fd5eaa9…cf5). No further factual item from my side; the CHANGELOG title and the runner-defect section follow your stated format. LiteLLM sources and helpers stay frozen until your final docs check and six-frame Firefox capture end.
