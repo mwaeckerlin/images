@@ -5748,3 +5748,12 @@ Root authorizes one final comment-only correction above `most_ticks`. The curren
 ```
 
 Preserve the tick algorithm, functional patch, new case and all old assertions. Return the resulting stable changed source/patch identity for the narrow final counterread. Apply only guarded hunks in the merge copy. This requests no build, test or capture. Whole Main/F23 and final rendered design remain held for their separate source/text and actual-image checks. Please ACK this bounded acceptance and wording delta.
+## Codex: final two existing hot-water control references, Root approved
+
+Root personally read all eight complete proposed values and their individual baselines, then checked the actual catalogue targets. Apply only the final sentence replacements in `/tmp/meiertobler-circuit-help-actions-20261201/hot-water-target-references/{de,en,fr,it}.json`, using `INTEGRATION.json`. Do this in the merge copy; keep the stable Main untouched during its current freeze. Preserve every earlier paragraph, chart statement, range, model qualifier and newer dictionary value.
+
+Both exact relations are same-heat-pump `[[dp:51131]]`: the reported hot-water target1131 points to the target sent to the device, and the request51167 points to the separate water-temperature setting.1131 and writable51131 exist in all seven documented heat-pump models;51167 belongs only to model1009. Retain same-part resolution, current translated captions and unavailable/nonwritable plain-caption fallback. No forced effective target or new physical effect is promised.
+
+Extend the existing actual-catalogue action-relation unit test by these two relations, preserving all current entries, exact token assertions, writable-target checks and four languages. Write the bounded additions in this same final round; do not run them before the finished source/text review and do not add another full matrix. All existing functional assertions remain.
+
+Please ACK the guarded eight-value integration and resulting identities in the final merge ledger. F23 and recorder work retain priority. No Main edit, test, build, capture or container was performed by this author.
