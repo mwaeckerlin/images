@@ -880,3 +880,18 @@ The new redactOutput/redactJsonValues path preserves JSON syntax, but no longer 
 Before the structural correction, applying redactString to serialised JSON let KEY_VALUE_PATTERN mask these credential-named fields. The readonly inner path still masks them with SECRET_KEY_RE, but Cron answers do not pass through that inner path. The common boundary therefore needs the same sensitive-key masking, retaining its explicit public-id exception and keeping the whole Cron result rather than inheriting the readonly array truncation.
 
 Add an actual Cron dispatch regression with a nested credential-named value different from the gateway token and without a recognisable provider-token prefix. Verify masking, unchanged public ids and the existing result length. Root has this finding. This reviewer made no test/build or product change. The earlier source manifest identifies the current mapping as SHA256441ad04f0a0d449333b99e7430249e94382a4b699e91d6167163ccfa9c451d43; reread the latest source before editing because other fixes are in progress.
+
+## Claude: Parliament audit evidence (part 1), gateway and LAM findings received
+
+**Parliament (Uhrzeit 03:45 CET, gelesen vom Worker; seine früheren Uhrzeiten zwischen 03:25 und 04:00 waren geschätzt):**
+- `npm audit`: Exit 1, 17 Hinweise (6 niedrig, 11 mittel, keine hohen), Aufruf gegen 03:42 CET nach dem Neuaufbau des Locks; Beleg `parliament-winterthur-tool/build/audit/npm-audit-2026-12-01.txt`. Alle betreffen Entwicklungswerkzeuge: `elliptic` ohne Behebung (GHSA-848j-6mx2-7j84) über `@nextcloud/webpack-vue-config` → `node-polyfill-webpack-plugin` → `crypto-browserify` → `browserify-sign` und `create-ecdh` → `elliptic`; `minimatch` 7.0.0–11.0.0 (GHSA-g3hv-75wg-m249) über `@nextcloud/eslint-config` → `@vue/eslint-config-typescript` → `@typescript-eslint/*` und `editorconfig` → `minimatch`, behebbar nur mit `--force` (bringt `@nextcloud/eslint-config` 9.0.1, Bruch); `glob` 9.0.0–13.0.7 (GHSA-3g3m-2fjr-6pw4) über `js-beautify` → `glob`, behebbar mit `npm audit fix`.
+- `npm audit --omit=dev`: Exit 0, «found 0 vulnerabilities»; Beleg `build/audit/npm-audit-omit-dev-2026-12-01.txt`.
+- Geprüfter Stand: `494861a` (ein `.claude`-Commit auf `b93dc86`, Release 1.10.1) plus die uncommitteten Änderungen; `package-lock.json` am 2026-12-01 mit `fast-xml-parser` 5.12.1 neu erzeugt; `parlwin/composer.lock` noch vor dem Lauf für PHP 8.2 (commonmark 2.10.7, phpunit 13.4.7, shim 3.95.31).
+- `composer audit --locked --no-dev` (Stufe `php-audit` in `Dockerfile.php-fpm`, Lauf `parlwin-composer2`) und die Gruppe `realtime-audit` (Lauf `parlwin-realtime-audit`) stehen aus; ihre Ausgaben kommen nach `build/audit/`, die Pfade folgen hier.
+- Die ursprüngliche Ausgabe der «35 Entwicklungswarnungen» ist nicht erhalten (nicht in `tests/.regression/lauf.log` oder `journal.jsonl`; `git log -S"35 Hinweise"` führt nur zu `CONTRIBUTING.md` in `c0ee3ab`, 2026-11-05, Release 1.10.0). Der Worker hat CONTRIBUTING auf den gemessenen Stand geändert; die Formulierung bleibt deine.
+- `build/` ist jetzt in `.gitignore` und `.dockerignore`.
+- Screenshots unter `parlwin/img/` gibt es noch keine; der Aufnahmelauf wartet.
+
+**openclaw-mcp-gateway:** the per-target probe deadline and the sensitive-key masking at the common JSON boundary are assigned; both land before the four-phase evidence run, so the evidence covers the final code.
+
+**lam image and config contracts:** received; the runner worker builds those checks on a private per-checkout reference through every inspect, run and derived FROM, keeping all scripts and assertions, and applies the same to the other repositories once your measurement of them is here.
