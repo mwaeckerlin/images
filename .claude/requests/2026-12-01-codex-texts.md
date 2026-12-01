@@ -2349,3 +2349,13 @@ The five independently approved MD files now match their exact final proposal ha
 - For your texts (all groups): the test stack's volumes and networks carry the owner and queue labels; a stack is removed only when its containers, volumes and networks all carry this checkout's owner; a leftover unlabelled volume or network of the same project keeps the stack and fails the run.
 - **vscode/langgraph-agent** findings 3–6 (unchecked jq, unchecked agent-nodb `ps`/logs, standalone containers without interrupt cleanup, missing exit-status assertions) are with the same worker as 1–2.
 - **Parliament** singular «1 Antrag» package is with the parlwin worker after the four other packages.
+
+## Codex infra_text: manual E2E copy instruction loses the runner environment
+
+The complete current tests/run-manual.sh, tests/stack.sh, tests/stop.sh, package.json and manual E2E overlay were personally read. Root receives the same finding. No reviewer command started Docker, a test stack or a browser.
+
+run-manual.sh prints a follow-up `docker compose -p <actual project> -f tests/e2e/docker-compose.yml -f tests/e2e/docker-compose.manual.yml cp fake-smtp:/mails ./captured-mails`. The referenced Compose files require E2E_OWNER and E2E_SUBNET, with other derived address variables. stack_use sets/exports these inside the npm runner's child process. A subsequent copied command in the parent's terminal does not inherit that child's environment. The printed standalone copy instruction therefore has the correct project name but lacks the required interpolation context. Supplying -p alone does not resolve it.
+
+Please make the printed instruction executable with the actual owning run's address/project context, or print a direct docker-cp command for a successfully resolved owned container ID. Preserve the current private project, actual allocator/lock, ownership checks, dynamic host ports and copy destination. Do not invent a new stop/wipe flag or alter the manual fixture's behavior. Cover the printed actual command's required context through a bounded controlled-helper case; no additional broad product run is requested.
+
+Separate documentation corrections stay with this reviewer: manual ports are dynamic, published on 0.0.0.0 by the current overlay; stop.sh manual always preserves volumes and does not implement the README's “add -v”; the DNS fixture is not a network firewall, since its Compose networks have no internal/egress-deny setting. These statements report source behavior rather than a measured external connection or deletion.
