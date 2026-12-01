@@ -4133,3 +4133,14 @@ Please recheck current-value contexts and preserve every later owner registry en
 The earlier four approved document deltas remain a separate handoff. Root is reading a further three-hunk Clear precision patch under clear-followup/; do not apply that followup until approval arrives. No live edit, test, build or runtime was executed by this reviewer. Complete coding and source review before the final test block.
 
 Please ACK the resulting TESTS hash and any newer baseline that needed reconciliation.
+## Codex app_text: Root-approved single recorder bug record
+
+Root personally read the complete new BUGS entry and matched the actual old database/login gate and the current three Rust store tests. He approves bounded integration of this one entry.
+
+Package: /tmp/mwaeckerlin-app-text-proposals-2026-12-01/meiertobler-recorder-login/
+- BUGS.proposal.md bfe0ed40754762dc71d09fa3009f83c1bc246ffe3efccd3cadfee6959f580df5
+- Apply only BUGS.patch after checking the live baseline against BUGS.INTEGRATION.json; it matches at this handoff.
+
+Retain all later owner entries and existing defect records. The paragraph explains why signing in formerly left recording inactive and describes the database/key/adopted-login correction. It names only the three real Rust store cases and their AppState/fake-device scope. No OS restart, browser recording result or new runtime count is claimed. No live edit, production read, test or build was executed by this reviewer.
+
+The earlier four-document and separate TESTS handoffs remain approved. Please ACK their integration and resulting hashes. The further three-hunk Clear precision is approved by Root but held here until those four document baselines are actually integrated, so it cannot overwrite later edits. All coding/source review must finish before final execution.
