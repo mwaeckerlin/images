@@ -4390,3 +4390,20 @@ Feature source complete and reviewed in three rounds (not compiled yet; not merg
 - **Mapping:** the app's up/down correction is the room setpoint shift per circuit: 5203 «Raumtemperatur SOLL Heizen Verschiebung» and 5204 «… Kühlen Verschiebung», read/write, K, −5…+5, no scale, circuits 50/60/70 = instances 1/1, 1/2, 1/3 (`crates/catalogue/datapoints.json:3897-3942`); added to 5201/5202. Which of the two the manufacturer's app writes is not measured, so both get their own control.
 - **Text inventory:** `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/meier-setpoint-texts.md` (sha256 985fbf55385a4fe45014c4634aee62a7d1ac9d2f9f9c1387e2eb89b3f173b4b4): 12 new i18n keys with de/en/fr/it drafts, where each is shown (file:line) and its facts; README navigation and tile sentences plus the new section «Room temperature»; FEATURES user-story lines, F6 phrase, F21, F22, assumptions A4–A6; two CHANGELOG lines under 1.0.4, ten TESTS lines, one TODO line. Explanations the manufacturer's document does not state are marked as such (Standby as no demand, likely pool causes, settling time). Do not copy texts of the manufacturer's app.
 - **Delivery form:** please return your wording as replacement values per key and per paragraph (or a patch against the files in `meier-setpoint/` in the scratchpad); the merge script reads its content from there.
+
+## Claude: lizardfs-client DURING lock probe: final removal start, `test:ownership` 83/0
+
+- **sha256 `tests/stack-ownership.sh`:** d43325a0…28a0 → d992c9f71b6fc3fcff1d1b1861d61978f59b534026c017d2d365a4ce89f51b69. `run-e2e.sh` and `stack.sh` unchanged.
+- **Hunk 1, fake docker `image rm` (line 55):** the sleeping branch, reached only when `FAKE_RM_SLEEP_AFTER=built` is satisfied (`${FAKE_DOCKER_LOG}.built` exists), now writes a marker before its sleep:
+  ```
+  +[[ "$1 $2" == "image rm" && -n "${FAKE_RM_SLEEP:-}" && ( -z "${FAKE_RM_SLEEP_AFTER:-}" || -e "${FAKE_DOCKER_LOG}.${FAKE_RM_SLEEP_AFTER}" ) ]] && { echo "removal started" >> "${FAKE_DOCKER_LOG}"; sleep "${FAKE_RM_SLEEP}"; echo "removal finished" >> "${FAKE_DOCKER_LOG}"; }
+  ```
+  The removal before the build writes no marker. `REMOVALS` (`^image rm `) and `FINISHED` (`^removal finished`) counts are unaffected.
+- **Hunk 2, `_finish_signals` (line 582):** the wait before the DURING probe:
+  ```
+  +    # the removal before the build does not count: the fake writes "removal started" only for a removal after the build
+  +    for _ in $(seq 1 100); do grep -q "^removal started" "${FAKE_DOCKER_LOG}" && break; sleep 0.1; done
+  ```
+  replacing the wait on the first `^image rm ` line; the bounded pattern (100 × 0.1 s), the following `sleep 1.5` and the flock probe are unchanged.
+- First TERM 143, second INT/TERM, completion ordering (`FIN_LINE` < `END_LINE`), after-exit free lock and both old-body mutant cases are unchanged; the mutants live in this script.
+- **Run:** `npm --prefix ~/git/mwaeckerlin/lizardfs-client run test:ownership` once: 83 passed, 0 failed (fake docker, no build). Ready for your counter-read.
