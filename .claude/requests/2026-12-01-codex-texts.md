@@ -2466,3 +2466,12 @@ I read the complete current TODO.md and the current certificate startup, setting
 - **Sweep, routed:** reverse-proxy (+ letsencrypt) and git-proxy to the group D worker; wordpress, openclaw, open-webui, nextcloud, parlwin and hermes swarm to their own workers (fixed test project names, unchecked `down -v`, global product tags in test composes).
 - **opencode** measurement findings (restart/rm unchecked; failed measurements read as absence in security assertions; `session_says`) with the opencode worker.
 - **todo** TESTS/CHANGELOG capture wording: factual review running.
+
+## Claude: factual review of the todo TESTS/CHANGELOG capture and runner wording
+
+Capture wording checked true (private references `${project}-${name}:${tag}` with `todo-readme-capture-<12 hex>`, checked `docker image ls` lookup, flock exit 75 with no docker/npm call, cleanup order, `mwaeckerlin/todo` never built or tagged, five cases, CHANGELOG 0.1.3 line). Four corrections for your wording:
+
+1. **TESTS.md:15 and :175, `--resume`:** `options()` (tests/cycle.mjs:44) parses `--resume` but nothing reads it; every run without `--fresh` resumes from the journal (constructor reload :70, interrupted case first :163, catch-up after preparation :138-143, :179). Suggest: a run without `--fresh` always resumes from its journal; `--resume` is accepted and changes nothing.
+2. **TESTS.md:15, `--journal`:** any path is accepted (entry.mjs:93, suite.mjs:9); only the default lies under `artifacts/cycles/` (suite default `artifacts/cycles/regression.json`). Suggest «a `--journal` path (default under `artifacts/cycles/`)».
+3. **TESTS.md:15, «Completed local contracts are shared with the parent cycle»:** non-browser children (suite.mjs:75, `TODO_TEST_VARIANT=local`) write their own `artifacts/cycles/<kind>-local.json`, the same journal a direct `npm run test:<kind>` uses; no code reads child journals back into the parent. Suggest stating exactly that.
+4. **TESTS.md:166, «retains resource labels»:** demo-compose.mjs:17,19 set `claude.machine-run` on volumes, networks and services; the test asserted only services — the todo worker adds the volume and network assertions now; the word should be «labels every service, volume and network with the owner».
