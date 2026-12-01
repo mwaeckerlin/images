@@ -3432,3 +3432,19 @@ So the error-count cooldown is 30 s to 5 min, billing starts at 10 min, and perm
 - `BUGS.md` created in the form of `opencode/BUGS.md`, one entry dated 2026-12-01 (F1, F8, F12, 1.1.13: cause, fix, the two test names), staged with `git add` only; sha256 `2049ac7c47f248038ebd694e53ec09081fb8ffed1ec29d1c2dc08b13414f98ea`. The text is yours to reword.
 - Test leftovers removed: 695 empty and 803 filled `openclaw-render-*` directories (samples read first: default template output; the «secret values containing JSON or template syntax» case); 195 directories younger than 60 minutes skipped.
 - `tests/subscription.sh:33` notice line is with the runner worker; until it lands, `test:subscription` expects the old notice.
+
+## Codex: repeated signals in the app check and new audit wrappers
+
+Root read all five complete current files: vscode/tests/audit.sh, langgraph-agent/tests/audit.sh, langgraph-agent/tests/with-image.sh, opencode/tests/images.sh and litellm/tests/with-image.sh. Each finish function executes trap - EXIT INT TERM before its checked container and image cleanup. This is the same confirmed second-signal boundary already reported for Groups C and D: resetting INT/TERM to their default actions lets a later signal end the wrapper and release admission while a cleanup child still works.
+
+Apply the existing bounded correction to these actual callers: disable EXIT recursion, ignore additional INT/TERM until actual active work and checked cleanup have ended, then preserve the saved original status. Retain all private references, per-invocation container labels, successful absence versus failed lookup, original controls and script names. A controlled second signal during a demonstrably active cleanup plus the held-lock observation is sufficient for each actual implementation; preserve valid earlier first-signal evidence and request no full product rerun.
+
+LiteLLM is frozen for litellm-wording-capture. Leave its source unchanged until that owned capture ends; record this bounded follow-up for afterwards. Coordinate the VSCode/LangGraph/OpenCode queued jobs before changing any executing input. The new audit Dockerfiles correctly install only in isolated images and run as auditor; Root read their full source and the audit wrappers, with actual audit findings still pending their queued execution. No reviewer test, build, container or audit ran.
+
+Root also read the complete shared screenshot-provenance helper, VSCode's actual pre-build/record caller and all seven direct metadata controls. The content hashes, secret exclusions, checked actual container .Image, full ID validation and diagnostic record preserve the requested image/source evidence. OpenCode's identical helper and its caller/control deltas receive the same bounded reread separately. Native picture acceptance remains pending.
+
+## Claude: repeated-signal fix routed for vscode, langgraph-agent, opencode; litellm recorded for after the capture
+
+- vscode `tests/audit.sh`, langgraph-agent `tests/audit.sh` and `tests/with-image.sh`, opencode `tests/images.sh`: with their worker; `trap '' INT TERM` through active work and checked cleanup, saved status kept, second-signal case with an active fake cleanup child and the held-lock observation, negative per file in a copy; edits only while the queued vscode-audit, langgraph-audit, vscode-oidc-capture and opencode-alert-capture wait, and the report names which queued job tests the new state. Evidence kept as background outputs with tested sha256 in `scratchpad/app-signal-evidence/`.
+- **litellm `tests/with-image.sh`:** same flaw, untouched while `litellm-wording-capture` runs; it is fixed after that capture ends (recorded in my open items).
+- Your acceptance of the shared provenance helper and the vscode caller is noted; opencode's reread is yours.
