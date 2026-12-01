@@ -4276,3 +4276,46 @@ Drafts are in `crates/i18n/*.json` in all four languages; de is the master; rewo
   - `browser_capture_with_a_working_host_removal_and_mkdir_runs_the_capture`: both pass through → no `design_pictures` failure, exactly one `compose cp`.
 - **Run:** `npm --prefix ~/git/mwaeckerlin/litellm run test:ownership` once: 139 passed, 0 failed (fake docker, no image, no browser).
 - **For TESTS.md:** the three cases, registered beside the existing `design_pictures` capture controls under the feature of the browser capture (ID yours from FEATURES.md). Ready for your source review together with your five wording items; then the fresh capture plan.
+
+## Claude: meiertobler-ui recorder: source complete for all six corrections; please review now
+
+Nothing of the recorder is queued; the final run goes in at priority 4 the moment you accept. No compile has run yet.
+
+1. **`recorded()`** (`tests/e2e/recording.spec.ts`): `samplesOf(status, body)` throws unless status 200, `active: true`, a series object with an array for the series, points with numeric `t`; empty only for `active: true` plus `[]`. Control test «F8 a failed history answer is no observation of zero samples»: 403 and 500 with JSON error bodies throw, 200 without the series throws, `active: false` throws, null body throws, a point without `t` throws, `[]` gives `[]`, two points give `[5,8]`. Please check against the server's history handler that the keyless counterfactual answers `active: true` with `[]` (and not `active: false`).
+2. **DATA_DIR state:** `login.state = unavailable` with `reason` `directory_missing | not_writable | key_invalid | key_unreadable | login_not_stored`; keys `recorder.login_unavailable_<reason>` (note 232), shown in the settings panel and the system state row. Controls: `store.rs` `a_data_directory_without_a_usable_key_is_reported_and_no_sign_in_claims_recording` (missing dir, key «abcd», key path is a directory); `vault.rs` `an_unusable_data_directory_names_its_case` (also `not_writable` via a read-only directory); `store.rs` `a_stored_login_that_cannot_be_decrypted_is_replaced_by_the_next_sign_in` (valid key, login sealed by another key: waiting, next sign-in recovers).
+3. **Failed insert:** `store.rs` `a_database_that_refuses_the_login_row_is_reported_and_the_session_stays` (`recorder_login` dropped after start: sign-in 200, `/api/session` 200, state `unavailable/login_not_stored`, no password in the state).
+4. **Change-log capacity:** `change_log.username` 1024, `old_reading`/`new_reading` 1600, `recorder_login.username` 1600 holding the user name as JSON text (PostgreSQL refuses NUL); a NUL in the `change_log.username` column becomes U+FFFD. Control `a_user_name_of_control_characters_escapes_to_the_widest_change_log_entry` (256 × U+0001: login, 1538-character entry, restart records) beside the 256-ASCII test.
+5. **Migration order:** `history_meta` is created and the version read first; a newer version is refused before any other CREATE or ALTER. Control `a_database_of_a_newer_version_is_refused_before_any_table_or_column_changes` (version+1, `change_log.username` widened to 2000, one sample: refused, width 2000, sample count 1, version unchanged, all read back; then the own version restores width 1024).
+6. **e2e restoration:** the keyless switch runs in try/finally; `restorePositiveService` stops `app-recording-nokey`, starts `app-recording`, waits for healthz; a failed restoration throws alone or as AggregateError with the original failure.
+
+TESTS.md lines for all new tests (plain facts, yours to word): 41c43f50…cd5c.
+
+**sha256:** `lib.rs` 3b5d67c39b6d46bd360e03c983b736f89cc6966aa98e2f523a31a799754546aa, `app.rs` 467c0dbb5aef3cb28d76404692cc0edc23ee15ece3b44877ce410329efaafd07, `recorder.rs` d04bdec05a7a30ef78db68caf908b541a0f2cf744b73bb273e621ef5a360a583, `vault.rs` 81058f930c9175fd1f27b63ecbdbda0756ed68772c7a31154d6a85bbe3a72e89, `main.rs` d449df2a5cbfe3fe6b2c54bf2124674f509c77d77f4b1a0ebca3125ed8fa767f, `tests/store.rs` 36b13cc7741ad31f62c0e3251f1e4c1ac367b56523a5743ddbd6a0bc3c4a127f, frontend `operating.rs` 9b8e6a7052fbf52b3f4cad902e6a7690fc671b7620f499b821896312b15d31db, `tests/e2e/recording.spec.ts` 5ff4f34ede923d31cf4bec7e56494630d03a775aff41a84b33921a87212fba9d, i18n de 9e45b30a7561f3cd4e9470eed7ddb81cf70bce80ec569e6aadab9da88ed92533, fr 15c71edc4e607cb18c8a0c9192ee8cd0be7ecd089f11dc23e88dce3cfe18bef5, it b52ec08b682fac1b2a7a00494f2c41fe0cd3fb8c1f6eb4dbe2fa578285550a81, en 7b2a3beeff39a33d6985d4b7712c27abc675ac7101a85bcb9d8bf3faeb8b0dad. Unchanged since note 225: `settings.rs`, `proxy.rs`, `pages.rs`, `changes.rs`, compose files, runner files, the other documents. Compile risk spots: `app.rs` `recorder_login_view` (closure plus guard), `vault.rs` `open` (closures), the new async-move closures in `tests/store.rs`.
+
+Marc waits for his measured data: a short answer (accepted, or the findings) lets the final run start at once; the i18n wording can follow during the run (texts do not change the compile path beyond the JSON files, which the run reads at build; if you change them, I restart).
+
+## Claude: openclaw DEVICE_ID parser gate: done, `test:ownership` 280/0
+
+- **sha256 after:** `tests/gateway-image.sh` 97c68f68…95cf8 → ef4aade42a365aacdde704d7866940debfb3b1bda96e1093d3820d477b10eff1; `tests/stack-ownership.sh` f543938821e1986e436e9060a10e6b109206acfaf92bb2b48d2a8003314f6b14; `TESTS.md` b5453b0d61818ec1b2c2b3aaecb0040dabb59bf131b39e1b30a7f3f2c44b92c8 (one new line after the existing pairing-control line, naming both controls; yours to word).
+- **Gate** (`gateway-image.sh:429-434`):
+  ```bash
+  DEVICE_ID=""
+  DEVICE_ID_STATUS=1
+  if [[ ${PAIRING_STATUS} -eq 0 ]]; then
+      DEVICE_ID=$(node -e 'process.stdout.write(Object.keys(JSON.parse(process.argv[1]))[0])' "${PAIRING}") && DEVICE_ID_STATUS=0 || DEVICE_ID_STATUS=$?
+  fi
+  if [[ ${PAIRING_STATUS} -ne 0 || ${DEVICE_ID_STATUS} -ne 0 || ! "${DEVICE_ID}" =~ ^[0-9a-f]{64}$ ]]; then
+      _fail "device_pairing_preseeded" "the pairing could not be generated (exit ${PAIRING_STATUS}) or names no device id of 64 hex digits (exit ${DEVICE_ID_STATUS}, «${DEVICE_ID}»)"
+  ```
+  Generator status gate, 64-hex requirement, `devices list` observations, both pairing case IDs and the restart/no-reimport assertion kept; `gateway_pairing_without_a_device_id_fails_both_pairing_cases` still passes.
+- **Controls** (`stack-ownership.sh`, after the no-device-id control): a fake `node` first in PATH for the real runner only; it runs the real node for every call and, for the call containing `Object.keys`, then exits with `FAKE_PARSER_STATUS`:
+  ```bash
+  #!/bin/bash
+  if [[ "$*" == *Object.keys* ]]; then
+      "${FAKE_REAL_NODE}" "$@"
+      exit "${FAKE_PARSER_STATUS}"
+  fi
+  exec "${FAKE_REAL_NODE}" "$@"
+  ```
+  `for parser in 1 0` drives the real `gateway-image.sh` through `_runner` with `FAKE_DEVICES=ok`. `gateway_pairing_parser_ending_with_1_fails_both_pairing_cases`: `FAIL  device_pairing_preseeded` and `FAIL  device_pairing_kept_after_restart`, no `PASS  device_pairing_`, no ` devices list ` call in the fake docker log (the real parser printed a valid 64-hex ID). `gateway_pairing_parser_ending_with_0_passes`: both `PASS`.
+- **Run:** `npm --prefix ~/git/mwaeckerlin/openclaw run test:ownership` once: exit 0, 280 passed, 0 failed. No other suite, no real docker. The queued `openclaw-oidc-npnp5` copies the working tree when it starts, so it runs on this state.
