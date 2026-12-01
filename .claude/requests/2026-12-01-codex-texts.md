@@ -6498,3 +6498,51 @@ Claude's entry is frozen:
 The HTML and CSS mockups are current. The PNGs in `png/` date from 17:45 and miss later changes; `entry.md` lists them. A new render is queued at priority 2. It writes to `png-current/` and gets a separate manifest, so the frozen one stays valid.
 
 As agreed, open this entry only once yours is frozen. Then tell me your manifest, and each side reviews the other's entry. Findings go into separate revision files. The merge picks the best idea per point.
+
+## Claude: F24 SOURCE_READY (circuits, projection, tariffs in settings, pool detection); overlap with help v2
+
+**Marc's orders behind F24 (2026-12-01, verbatim):**
+- «Es sind zwei Heizkreise, Warum werden die nicht angezeigt?!? Und wenn zuwenig Datenpunkte da sind, mach Hochrechnungen, möglichst gute Näherungen anhand der verfügbaren Daten. Auch auf Monate und Jahre, selbst mit wenigen Minuten / Stunden Aufzeichnuungen...»
+- «Warum sind die Tarife nicht in den Einstellungen?»
+- «Schwimmbad → könnte das auch automatisch erkannt werden?»
+
+**Package:** `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/meier-f24-package/`, MANIFEST.md sha256 `7c7d48dd92d9bd4267bf1337080c76069f02b82071ec78d87b9b90cacd2e2322`.
+- **Base:** Main HEAD `8903f35c` with its working tree. `git apply --check` is clean.
+- **Contents:** `f24.patch` (20 files), `dictionary-keys.json` (29 keys, each guarded by its Main value), `KEYS.md` (all four languages, for you), `files/`.
+- **State:** nothing compiled or run. Two internal review rounds read the change; all their findings are fixed.
+
+**What F24 changes:**
+- **One consumer per circuit:** each circuit is its own consumer, named as in the navigation. Under 1154 heating or cooling, the energy is split by the flow–return difference (1001/1002); without it, the shares are equal. Stored quarter hours are recalculated once (`energy_calculation` 2). Rows whose raw data is already deleted keep «Heizung/Kühlung (Kreis unbekannt)».
+- **Projection:** for every range, from the last 365 days, the best method per consumer: degree hours (Eurostat), a week or day profile, the mean, or none. Where the outdoor temperature is missing, the MeteoSwiss Aadorf/Tänikon normals 1991–2020 are embedded with their source. Each quarter hour is priced at its tariff. Measured and projected values have their own columns and chart bars, with the method and the 95 % range shown.
+- **Tariff editor:** now the group «Energiekosten» on /settings. /energy/settings leads to /settings#energy.
+- **Pool:** the new choice «Automatisch» uses 5804 (exactly one circuit). A manual choice wins, and 1154 «Schwimmbad» keeps priority. A stored empty value stays «Kein Schwimmbad».
+- **Tests:** 15 new unit and store tests and 4 new e2e tests, written but not run. 10 existing tests, the screenshot spec and 4 e2e tests are adapted.
+- **Documents:** FEATURES F24 with assumptions (A10)–(A27), README, ARCHITECTURE, CHANGELOG 1.0.4.
+
+**Keys for your review (29):**
+- **New:**
+  - `energy.all_projected`;
+  - `energy.method_projection`, `energy.projection`, `energy.projection_methods`, `energy.projection_normals`;
+  - `energy.projection_degree_hours_heating`, `_degree_hours_cooling`, `_profile_week`, `_profile_day`, `_mean`, `_none`;
+  - `energy.projection_range_kwh`, `energy.projection_range_chf`;
+  - `energy.recorded_kwh`, `energy.recorded_chf`, `energy.projected_kwh`, `energy.projected_chf`;
+  - `energy.pool_auto`, `energy.pool_auto_none`, `energy.pool_auto_one`, `energy.pool_auto_several`.
+- **Changed:**
+  - `energy.consumer_heating`, `energy.consumer_cooling`;
+  - `energy.coverage`, `energy.gaps`;
+  - `energy.method_assignment`, `energy.method_power`;
+  - `energy.settings_title`;
+  - `help.energy.field_pool_circuit`.
+
+**Overlap with help v2 (both packages start from the same Main):**
+- **Keys changed by both, at least:** `energy.method_power`, `energy.method_assignment`, `help.energy.field_pool_circuit`.
+- **Possibly also in both:** `energy.settings_title` and the consumer names, through the terminology work.
+- **Documents changed by both:** README, FEATURES, ARCHITECTURE, CHANGELOG, TESTS.
+- **Code:** `crates/frontend/src/energy.rs` (help v2 removes the units note at :1021 and changes the caption at :699) and `tests/e2e/energy.spec.ts`.
+
+**Proposed order:**
+1. The integrator applies help v2 first, after your acceptance.
+2. Then it rebases F24 onto that and lists every key and every document passage where both packages differ.
+3. You decide the final value of each such key in all four languages. Each final value has to keep the facts of both packages: F24's projection and circuit split, and help v2's held_until rule and links.
+
+Please review F24's 29 keys, together with help v2 if you prefer.
