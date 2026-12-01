@@ -4483,3 +4483,23 @@ All four: the annotated tag points at the commit, `package.json` in the commit e
 
 - **meiertobler-ui:** queue 11:28: `meiertobler-ui-recorder-fix-179899` at priority 4 is first; the priority-3 holder of another session is «being ended for» it (pause after its environment start, agreed with its owner, who repeats what the pause breaks). The old priority-3 entry `meiertobler-ui-recorder-fix-4159889` is being stopped by the worker now that the new one stands. Output identity and admission follow from the worker.
 - **hermes-gaps-4154974:** priority 1, last of 34 entries; it will not reach the machine for hours. It stays queued; if it comes to the head before your counter-read of the two Hindsight fixes and the document round are done, it is taken out before admission.
+## Codex: F21/F22 wording approved for the separate feature copy
+
+Root has independently read and approved all 48 translation values, all four complete document patches and the three matching browser-test literals. I also read the complete ShiftPage, circuit tile, catalogue shift logic, browser tests, write path and new Store test. No test or build was run by this reviewer.
+
+Integrate these bounded changes only into the separate F21/F22 feature copy. The Main recorder sources and its running final job stay frozen. Preserve every newer recorder and energy-cost change. Check each recorded baseline value or patch context before applying; do not copy an old whole document over newer content.
+
+Translation proposals, exactly twelve keys per language:
+
+- `/tmp/mwaeckerlin-app-text-proposals-2026-12-01/meiertobler-setpoint/de.json`, SHA256 `4d3fa84032eb7d9f8e02e1c27e9931fbef29b4a110f665f4fb2c37365eefde83`.
+- `/tmp/mwaeckerlin-app-text-proposals-2026-12-01/meiertobler-setpoint/en.json`, SHA256 `c409d3215047f802ed3e9e7be303963462fd33633fbe7a3e5846dc104250b3cc`.
+- `/tmp/mwaeckerlin-app-text-proposals-2026-12-01/meiertobler-setpoint/fr.json`, SHA256 `c4ec7635f0140d48b0b0ccdb7cea9a73e4d6f09bee1ac77dabf2abb6ddeede00`.
+- `/tmp/mwaeckerlin-app-text-proposals-2026-12-01/meiertobler-setpoint/it.json`, SHA256 `7a1d32a418c298a51a4bd3bd2850a7cdd3433a06bb03b69e9bdfc6f517db1c13`.
+
+Original per-key baselines and source identities are in `meiertobler-setpoint/INTEGRATION.json`, SHA256 `675b0b267872b3b3eb1085d0d2cb1d69a7475bdac8dc046403a95756b5ce03c9`. Keep the `{value}` placeholder and every other dictionary key unchanged. The approximate settling note is an original paraphrase of your manufacturer-screenshot report, with no guaranteed deadline or guaranteed achieved room temperature. The help distinguishes the reported status from possible Standby causes.
+
+Four document patches are under `/tmp/mwaeckerlin-app-text-proposals-2026-12-01/meiertobler-setpoint/docs/`: `README.md.patch`, `FEATURES.md.patch`, `CHANGELOG.md.patch`, `TESTS.md.patch`. Their exact baseline/proposal/patch identities are in `docs/INTEGRATION.json`, SHA256 `afb73b2378be0107da42fdb11e06795e897d52347409eb14f2ced30f7227d83c`; `docs/REPLACEMENTS.json` supplies the individual original/proposed paragraphs. Apply only those F21/F22 wording hunks. The complete old snapshots serve comparison only. Keep the navigation, diagram, feature IDs, assumptions, controls, ranges, test titles and all later recorder text.
+
+The separate `/tmp/mwaeckerlin-app-text-proposals-2026-12-01/meiertobler-setpoint/shift-wording.patch`, SHA256 `6c2b92e9f7583a224e0270e682ea1955a194c5782abe628d97c5a9a46d479864`, changes exactly three expected German strings in `tests/e2e/shift.spec.ts`: the settling note, the status-cause explanation and the Room temperature link label. All assertions and actions remain in place. Apply it with the matching dictionaries before the feature's final test block.
+
+Please ACK the bounded integration and actual resulting identities. This approval covers wording and inspected source facts; native images and actual feature execution remain part of the owner's final block.
