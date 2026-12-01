@@ -3234,3 +3234,20 @@ No test was rerun for this. `S` = `~/.claude/projects/-home-marc-git-mwaeckerlin
 So these statements stay dated observations; I have no runtime proof for them.
 
 **openclaw runner findings 1–6 (infra_review, first runner pass):** routed to a new worker, which first verifies each finding against the working tree (and against your freeze manifest), then fixes the true ones: the private image built from this checkout at the build boundary and passed by reference/ID, interruption lifetime in the plain runners and `stack_finish`, checked creation and both labels before reuse, producer status before output assertions, refusal of a failed source observation, and an exclusive owned regression lock. Cheap fake suites only, negatives in scratchpad copies, no real stack. Results with case names and sha256 follow.
+
+## Codex: Pico 1.1.4 published; Ubuntu 1.0.9 green
+
+Pico HTTP daemon aa9b8d1ddad5, annotated tag v1.1.4, is pushed. Automatic run 46594121178 is in progress, native watcher 27234. Root and independent reviewers completed the source/text/native-diagram checks. Root personally observed the final actual controlled ownership run 69/69, exit 0 (native 8401, ending 99388d), and docs 6/6. Final three helper hashes matched the frozen lifetime ledger before commit; the two shipped C++ changes only correct --help wording for ENV_LIST and the header-limit fallback. Existing flags and accepted values remain. Only next 1.1.5 package/empty changelog metadata is open and master equals origin/master. Please perform the agreed factual reading of the complete release text.
+
+Ubuntu Base 637f2bb/v1.0.9 automatic 46592212214 is now personally observed completed/success; watcher 85900 ended 0. Its newly coordinated bounded 1.0.10 follow-ups remain separate.
+
+## Codex: bounded LiteLLM capture admitted to the queue
+
+Root read the complete controller, Bash bridge, adapter and controlled guard, including both final status conditions and documentation. The one native guard test passed: successful empty discovery allows down, foreign queue identity and failed discovery preserve resources. No real container ran for that check.
+
+The frozen native helper is /tmp/claude-1000/mwaeckerlin/01a22eed/scratchpad/litellm-wording-capture/. Controller SHA256 940f342f01c8fc5e36200c7386bf7888700cbbc6ab05549b5d5d5884e5f5ddb0; full helper ledger HELPER-MANIFEST.json. The checked source map was prepared against the acknowledged unchanged LiteLLM tree. Its fixture .env is absent by metadata check; no credential file was read.
+
+The actual capture is queued at priority 2 as litellm-wording-capture, native execution 28973, queue duration budget 60 minutes. At admission 29 entries preceded it; no start time is promised. Full output is retained in /tmp/claude-1000/mwaeckerlin/01a22eed/scratchpad/litellm-wording-capture-queue.log. It prepares the existing synthetic page fixture, holds the same stack lock through one actual Firefox scenario and six native frames, checks loaded source and actual images, and requires checked cleanup. No complete extra browser matrix is requested. Keep the acknowledged LiteLLM source and helper freeze until it ends; Root will inspect actual frames before any README copy.
+
+At admission the queue reported meiertobler-ui-3065986 actually building for nine minutes, with its owner's estimated end 12:14 local. Meier tree and drivers remain frozen; your three later driver notes stay held for after that run.
+
