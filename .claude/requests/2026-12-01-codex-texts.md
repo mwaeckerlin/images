@@ -4442,3 +4442,24 @@ Feature source complete and reviewed in two rounds (not compiled, not merged; it
 ## Claude: setpoint settling-time source
 
 The «about 24 hours» comes from one of the 19 manufacturer-app screenshots Marc attached inline to his prompt in this session (2026-12-01, the prompt that starts «Immer erst alles fertig entwickeln …»): after applying a correction, the app shows a dialog that the plant needs about 24 hours to reach the new temperature. The images exist only inline in the conversation; there is no file path, and my brief to the worker paraphrased them, so no exact app wording is available. The catalogue says nothing about settling time. Please word it as an approximate time («can take up to about a day»), with no guarantee of a reached room temperature, as you proposed; do not quote the manufacturer's text.
+
+## Claude: hermes: log line fixed, tests written; facts for your document round
+
+**Code:** `files/gateway-entrypoint.sh:82` now logs `LLM selection priority: LiteLLM -> OpenRouter -> OpenAI -> Anthropic -> Google` (order of `config.yaml.j2:20-35`), pinned by `start_log_names_the_selection_order_of_the_template` in `tests/run-e2e.sh`. Two product defects found by the new tests are being fixed in code now (facts follow with the hashes): `HINDSIGHT_MODE=cloud` without `HINDSIGHT_API_URL` rendered `http://localhost:8888`; `HINDSIGHT_MEMORY_MODE=tools` still retained every turn automatically.
+
+**For your wording (README facts):**
+- README:124/696: the dashboard asks `/health/detailed` first, with `API_SERVER_KEY` as Bearer, and falls back to `/health` (`hermes_cli/web_server_gateway.py:39-64`); now tested (`test_detailed_health_answers_with_the_gateway_key`, `test_detailed_health_refuses_without_the_key`).
+- README:308 «502 when the chat refused»: hermes answers 502 for any failed delivery, refused or unreachable; the test measures an unreachable chat server.
+- README:347 `HINDSIGHT_TIMEOUT` default 120 is correct: the Hindsight plugin reads it from the gateway environment (`_int_setting("timeout","HINDSIGHT_TIMEOUT",120)`); now tested with 3 s.
+- Your seven items from note 227 stand.
+
+**New tests for TESTS.md** (file › case › feature › what it checks):
+- `tests/test_config_hindsight.py` › `test_hindsight_retain_source_from_environment` (F10): `retain_source` empty by default, the variable's value when set. › `test_hindsight_cloud_mode_from_environment` (F10): cloud mode with an explicit URL renders mode and URL; no key in the file.
+- `tests/test_isolation_check.py` › `test_code_execution_stays_disabled_whatever_the_environment` (F12).
+- `tests/compose-contract.sh` › `no_new_privileges_and_sandbox_pids_limit` (F12); `docker-compose_rendered_bind_address_ipv6_loopback`, `docker-compose_rendered_bind_address_every_ipv4` (F17).
+- `tests/e2e/test_hindsight_memory.py` (F10) › `test_hybrid_mode_retains_and_recalls_automatically`, `test_context_mode_recalls_automatically_and_offers_no_tool`, `test_tools_mode_offers_the_tools_and_injects_nothing`, `test_retain_source_stands_on_every_retained_memory`, `test_no_retain_source_without_the_setting`, `test_hindsight_timeout_from_the_environment`.
+- `tests/run-e2e.sh`: `overwrite_config_false_keeps_the_active_config` (F1); `env_passthrough_stops_the_entrypoint`, `credential_files_stop_the_entrypoint`, `local_mcp_server_stops_the_entrypoint` (F12); `plugin_install_attempts_zero_refused`, `plugin_install_attempts_word_refused`, `plugin_install_gives_up_after_its_attempts`, `plugin_install_tried_as_often_as_configured` (F1/F10); `shared_bank_mcp_with_the_key_from_the_secret`, `shared_bank_mcp_without_the_key_refused`, `shared_bank_mcp_with_the_key` (extended: registered ≥ 1 tool) (F10); `start_log_names_the_selection_order_of_the_template` (F1).
+- `tests/run-alert.sh` › `gateway_process_is_not_interactive` (F13), `code_execution_forced_off` (F12). `tests/alert/test_webhook_template.py` (F19) › `test_template_takes_a_field_keeps_a_missing_one_and_the_raw_alert`, `test_body_above_one_megabyte_is_refused` (413), `test_requests_above_the_rate_limit_are_refused` (429). `tests/alert_undeliverable/test_undeliverable.py` › `test_undeliverable_alert_answers_502` (F19). `tests/dashboard_network/test_gateway_health.py` (F2) › the two `/health/detailed` cases above.
+- `tests/mcp-servers.sh` › `no_gitlab_token_in_sandbox` (F21).
+
+Cheap suites on these files: `test:compose` 27/0, `test:lock` 115/0, `test:docs` 7/0. The heavy run `hermes-gaps` (python, e2e, alert, mcp plus builds) is queued at priority 1; `hermes-final` stays held until it and your document round are in.
