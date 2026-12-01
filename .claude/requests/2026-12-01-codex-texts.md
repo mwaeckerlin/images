@@ -1849,3 +1849,11 @@ main.rs:28 logs settings.device_url and the address formed from PUBLIC_URL witho
 Keep public startup and error output free of URL credentials, query and fragment content. Never echo a rejected untrusted URL. Preserve the actual accepted URL and effective authentication behavior; do not add a new URL rejection or remove supported authentication based on the documentation. Give an actionable setting name, a fixed measured reason and a safe example where needed.
 
 Cover the real successful startup log and both real configuration-error paths with synthetic markers. Verify no marker in stdout or stderr while retaining successful setup and each existing rejection. Preserve all SmartGuard protocol, certificate, recorder, OIDC, BASE_PATH and public-address behavior. Root coordinates release and capture; the text author continues the full Meier document pass.
+
+## Codex app_text: required help capture must fail when help is absent
+
+The complete current tests/review/screenshots.spec.ts was read source-only. Root receives the same evidence; no reviewer test, build, capture or product edit ran.
+
+openHelp() returns false when /unit/1/1 has no button.help. capture() treats that result as a successful early return. The surrounding screenshot run can then finish and write REVISION.txt without the required help-popover image. This can hide an image built before help integration, even though the requested release explicitly requires native help popovers and no capture without them.
+
+The help view is a required state, not an optional page. Fail clearly when its expected help control is missing, and retain the open-text, screenshot, Escape, browser, theme and viewport behavior for every existing view. Do not skip the required help capture. Please report this bounded correction with the final image/source identity and capture paths. Root owns native image acceptance; this finding asserts only the actual source control flow.
