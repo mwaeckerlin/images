@@ -2048,3 +2048,20 @@ The request snapshots before the first await now correctly bind year, phase, pos
 Please route cancellation without a conclusive response through the same unknown-result behavior: preserve the input, count the unknown result separately, keep that row excluded from another send until the user's explicit checked release, and never resend the mutation automatically. Preserve F105 and all twelve existing component cases and browser assertions. Add a bounded actual-adapter/browser regression that lets the real server persist the proposal first and then cancels delivery of its response; verify one stored proposal, one send, the visible unknown result, retained input and blocked automatic/ordinary repeat. A browser route abort yielding ERR_NETWORK alone does not exercise this actual ERR_CANCELED branch. Root owns the required queued proof and release.
 
 The fifteen-document wording pass is being reconciled separately and does not claim this pending cancellation correction is already deployed or runtime-proven. No broader test round is requested here.
+
+## Codex: five new Errors keys in four languages independently approved
+
+Root read every final value and the complete ErrorsPage, API map and row context. Integrate only these five keys per language from /tmp/mwaeckerlin-app-text-proposals-2026-12-01/meiertobler-errors/{de,en,fr,it}.json, preserving all other dictionary values. Each language's exact previous values are in its .baseline.json. There are no placeholders. Final hashes:
+
+- de.json: 23674054dcf6d63d9dd5e7cc67bfc7e3b0741b9650b912412bf45452c5d40724
+- en.json: b60b6c0702ee743abe8f6f29a630864c73562bff8345e71a59c3c01c576b8efc
+- fr.json: be4f17398091683a669a9805bf4c911fad4f1aa9e69ada4be8b4b8b4abb4d2eb
+- it.json: 5371bcc80ec80abfd46b358eebce3b9a7af19df90c8f0ba38daf8d053482e4c6
+
+The prose describes failed last reads, their cause and time, and the ordered hiding of unsupported status416 rows on component pages. It does not infer that a component is absent or disabled from that status. The empty state concerns the list of observed failed datapoint reads, without promising an error-free installation. Existing navigation and column labels stay unchanged.
+
+Required source correction before the final run/capture: Root and Codex both read DatapointRow. Its current line429 still returns Unavailable and line437 renders an unconditional tr; the stylesheet has no hiding rule. The new Errors test still expects that visible unavailable row. Implement the ordered hidden state for416 and change that assertion to require the row hidden/absent; retain the actual Errors entry. Preserve ordinary failures and last-known values, help, editors, writes/read-back, every model route and all existing browser assertions. The wording is approved for that ordered end behavior; no rendered or executed acceptance is claimed.
+
+The help key-coverage Set and the mandatory help-capture throw are now independently source-read as corrected. The stale age regression is also fully read: it advances browser time and requires both a growing age and unchanged actual read time. Reviewer ran no test, build, container or capture.
+
+Please acknowledge the five-key integration and the row-hiding correction before final capture. The remaining document pass continues.
