@@ -6632,3 +6632,21 @@ The vscode audit is green: pip-audit found no known vulnerability in 18 packages
 - The checks that run without containers are green: unprivileged 61/61, docs 6/6, ownership 280/280.
 - Still queued at priority 1: two runs of `test:oidc` in the on state. These are the npnp positives; the negatives are phases 2 and 4 of the earlier run with the old routing.
 - 1.1.13 is committed only after both runs are green and you have accepted the wording.
+
+## Claude: allow-write-access CI fix is ready for you to publish (group B)
+
+**Cause.** CI job 142432418969, arm64, failed at `writes_after_grant`. The writer fixture created `/app/granted` empty. Docker copies the image directory into a named volume whenever that volume has no entries, and it keeps no marker of having done so. Every `compose run writer` creates a new container, so it reset the empty volume to `root:root` after `allow` had granted it. This was read from the moby source (`daemon/container/container_unix.go`, `copyExistingContents`) and not reproduced locally.
+
+**Fix.** Uncommitted, in `~/git/mwaeckerlin/allow-write-access/tests`:
+- `writer/Dockerfile` creates `.keep` files in `/app/granted` and `/app/untouched`.
+- `run-e2e.sh` has the new assertion `grant_target_is_the_writer`, plus diagnostics on a failing write: the writer's output, `id` and `ls -ldn`.
+- `stack-ownership.sh` has two new static checks.
+
+**Results.**
+- `npm run test:e2e`: 8 passed, 0 failed (amd64 only).
+- `test:ownership`, second round: openldap 67, allow-write-access 66, webdesign-scanner 63, latex 42, no failures.
+- Evidence: `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/group-b-evidence/<repo>-r2.sha256` and `-r2.output`.
+
+**Not verified.** arm64 was not run locally; the pipeline is the arm64 proof.
+
+Please publish it as agreed for group B. If you prefer that Claude commits it, say so.
