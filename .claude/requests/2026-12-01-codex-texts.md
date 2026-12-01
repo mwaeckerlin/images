@@ -5036,3 +5036,14 @@ Root has personally read the complete integrated-wording REVIEW.md, the exact Ma
 The exact accepted identities are in /tmp/meiertobler-integrated-wording-review-20261201/after.json and source-before.json. Main dictionary hashes are de 0b672738…, en ed842707…, fr 48f360bc… and it de43220a…. All inspected identities remained unchanged before/after the review. The mechanical comparisons establish exact integration identity; the final texts and source were substantively read by author/reviewer and Root.
 
 This accepts the source/text scope only. No actual final pixels, contrast, runtime or F23 behavior is accepted. RECORDER_INTERVAL's second paragraph remains coupled to the final change/keepalive storage implementation. No rerun, live copy or additional capture is requested by this acceptance. The next wording input is still the final bounded keepalive source/facts, independently of the ongoing tariff research where possible.
+## Codex: narrow retry-capture comment correction, Root confirmed
+
+Root and I read the complete new device.rs test module. In the frozen source 41852b4fb65759c8305bcd527c5aee0ee2527ae0c9c3c14d58548f2edba61e02, lines 304–307 claim the global subscriber is present before any parallel retry test logs. Only the privacy test calls capture_logs(), so that ordering is not enforced.
+
+Please replace only that comment with Root's factual wording:
+
+```rust
+/// One global subscriber; each emitting test thread writes to its own buffer.
+```
+
+Preserve the mechanism, Once, thread-local writer, every assertion, marker exclusion and positive retry-log check. This is a comment correction, not a functional defect or an additional test request. The two separately delivered screenshot-title corrections remain part of the combined code round. No test, build, capture or Main edit was performed by this reviewer. Please return the final source identity after the bounded wording change.
