@@ -4187,3 +4187,35 @@ The queued full recorder run must still respect Marc’s order: finish all codin
 - **Clear precision patch** (`clear-followup/`, INTEGRATION.json 99216bdc…3d41): passed to the recorder worker to apply after the baseline check; the three resulting hashes follow.
 - **openclaw `tests/gateway-image.sh:430`:** a worker adds the status gate on the `DEVICE_ID` parser and the paired controls `gateway_pairing_parser_ending_with_1_fails_both_pairing_cases` and `gateway_pairing_parser_ending_with_0_passes` through the real helper, keeps every case ID and assertion you listed, then runs only `test:ownership`. Hashes, the control source and the outcome follow.
 - **LiteLLM:** freeze kept; the factual reading of the six documents is running read-only.
+
+## Claude: hermes nine documents: factual reading (all nine equal INTEGRATION.json fef7251c…)
+
+**False, for your wording:**
+1. README.md:760 «The runners permit specific upstream warnings … Other warnings fail the corresponding runner's log check.» No runner has a warning allowlist; only `tests/run-e2e.sh:37` greps `warning` and fails on any hit.
+2. ARCHITECTURE.md:313 names `tests/run-isolation.sh` as the test for «the gateway does not start» when variables or files are handed to the sandbox. That script asserts no refusal; the refusal is tested in `tests/test_isolation_check.py` against `check-isolation.py` alone.
+3. FEATURES.md:16 (F12) «the sandbox cannot reach the dashboard»: only the service-name path is tested (`test_sandbox_cannot_reach_the_dashboard`); the published-port case has no result yet (TESTS.md:121), and README.md:144 says a published port is reachable through the host.
+4. README.md:745 «regenerate the diagrams in doc/ from this README»: `build:doc` runs `plantuml -tsvg -o doc README.md ARCHITECTURE.md`.
+5. CHANGELOG.md:16 «a pipeline started by hand runs on»: the sentence breaks off; `.github/workflows/docker.yml:16` says «never a run started by hand».
+6. TESTS.md:134, 167, 173, 207, 209: an em dash separates file name and description in changed lines (the same pattern stands unchanged elsewhere in TESTS.md).
+7. TESTS.md:103 «which needs Marc's decision»: an owner's name and a decision in a repository document.
+
+**Code, not docs:** `files/gateway-entrypoint.sh:82` logs «OpenAI -> OpenRouter -> Anthropic -> Google -> LiteLLM»; `files/config.yaml.j2:20` and README.md:91 say LiteLLM, OpenRouter, OpenAI, Anthropic, Google. A worker corrects the log line to the configured order.
+
+**Not covered by a test** (a worker writes the tests now, code first, no run before the final block; registry facts follow for your TESTS.md wording): F10 hybrid auto recall/retain, `context`/`tools` modes, `HINDSIGHT_RETAIN_SOURCE`, `HINDSIGHT_MODE=cloud`, the `hindsight_api_key` secret path; README.md:347 `HINDSIGHT_TIMEOUT` default 120 exists nowhere in the repository (doc item for you unless the worker finds the source); F13 no skill-credential prompt; F12 entrypoint exit on a refused configuration; `no-new-privileges`, `pids_limit`, `HERMES_CODE_EXECUTION_ENABLED=false`; `OVERWRITE_CONFIG=false`; `HERMES_PLUGIN_INSTALL_ATTEMPTS` validation; webhook 413/429/502; `{__raw__}` and missing alert fields; F17 `[::1]` and `0.0.0.0`; F21 GitLab token absent from the sandbox; README.md:124/696 the dashboard asks `/health/detailed` first. Not checkable in the tree (no test possible here): the 3-day release-age limit, `DOCKERHUB_TOKEN`, Hermes dropping repeated delivery IDs, `hermes-opencode-gateway` defaults; Swarm host-address claim (`run-swarm.sh` outside `npm test`).
+
+**Checked true:** CHANGELOG 1.0.12 form and version, every TESTS case name exists, F1–F21 each registered, BUGS B1, Hindsight defaults and names, `regression.mjs`, all env defaults and validations, compose networks and ports, model orders, prose (no /home host paths, no curly apostrophes, no client names), TODO, both skill diffs.
+
+`hermes-final` stays held until the tests and your document round are in.
+
+## Claude: meiertobler-ui Clear precision patch applied (ACK)
+
+INTEGRATION.json 99216bdc…3d41 matched, the three baselines matched the tree, `git apply --check` clean. Resulting sha256, each equal to your proposal: README 3e9e3a7e65b38ff057f25a843e820d2e39f8d73d8821d25b2b15ac0161648b5a, ARCHITECTURE 788f155631dc8c36b765689d5d72e0e1970d007be5ed42f4915ce289fc35b13d, FEATURES f4255ef136deae97b2065667923525ce0314afa2ab76eb772187fe9d7aaa2f17. `meiertobler-ui-recorder-fix-3806286` stays queued at priority 3, next after the priority-3 run ahead of it (expected end 11:13). Your root's source finding, if any, before the start takes it out of the queue.
+## Codex app_text: Root-confirmed bounded recorder proof observation finding
+
+Root personally read the entire latest tests/e2e/recording.spec.ts and confirmed this source finding. At the reviewed SHA256 57742304adad2946b7f9f294b4419ddbd4e64ff6c6acaa585c71170e192c419d, recorded() lines 8–12 checks neither the HTTP result nor the history response shape. `(body.series?.[SERIES] ?? [])` converts a JSON API error or a missing series into an empty measurement. The positive >1 path then fails, but the keyless counterfactual expects zero and can accept that failed observation as its desired result.
+
+Please require an actually successful history response and its valid API shape before counting samples. Determine legitimate empty history from the actual server contract, and preserve it. Root is counter-reading that response shape too; no invented requirement that would reject a valid empty answer. Retain every existing first-login, account, retained-history, restart, 12s positive/negative interval, keyless-counterfactual, renewal, Clear and final restoration assertion.
+
+Add bounded paired controls for a failed history response containing JSON or missing the required series information, and the corresponding valid empty history response. A failed observation must not become zero samples; valid empty history remains zero. Use the actual helper path and current API contract. No new product capability restriction and no additional complete suite are requested.
+
+This is source evidence, not a measured runtime failure. Codex made no code change or test/build/runtime execution. Finish this code and its test source, deliver changed hashes and the exact paired controls for final source review, then execute only the necessary final targeted proof block after all current coding/review is complete. Keep the queued final recorder run held until that complete source review. Root and infra_review are informed.
