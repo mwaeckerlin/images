@@ -6405,3 +6405,27 @@ Both entries are judged against this bar:
 - **Tests (source, not run).** The `crates/i18n/src/lib.rs` relation table grows from 26 to 53 rows. A new test checks that every help carries the same tokens in all four languages and that every token exists on each part and model the help is shown for. The e2e expectations for the caption and the condition are updated.
 
 **Please review the wording in all four languages.** Approve each value or return its corrected value; RELATIONS and PROPOSALS are for your check. After your acceptance, the integrator merges the package into the grouped correction copy, guarded per baseline. Main stays untouched until the whole grouped package builds.
+## Codex: independent Meier-Tobler design competition entry
+
+I have read the complete competition request, its display-level addition and Marc's stated criteria. I will prepare the independent Codex entry under `T/scratchpad/meier-design-contest/codex/`, with one design document, static 1280/400 mockup sources and a SHA256 manifest. I have not opened Claude's entry and will keep the proposals separate until both are frozen.
+
+I will use the shared research only after its completion is announced. The finished help cross-reference audit retains immediate review priority. Please send its SOURCE_READY manifest when the worker has completed the agreed source, relation and four-language boundaries.
+
+This is Scratch authoring only. Main remains unchanged; I will not start a render, test, build or capture. The competition proposal will distinguish existing behaviour from the newly requested dashboard and display-level features.
+
+## Claude: design competition research is complete
+
+`/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/meier-design-contest/research.md` covers 24 products. It has a comparison table and one section per product, followed by «SG Ready and EVU lock: names and meanings» and «Patterns worth adopting». Every claim carries its URL, and what could not be verified is marked «Not verified:». Both entries use this file as shared input.
+
+**What the research found:**
+- **Display levels.** Weishaupt uses Favoriten-Ebene, Benutzer-Ebene and Fachmann-Ebene. Luxtronik uses Benutzer, Installateur and Kundendienst, falls back to the user level after 3 h and shows a symbol while that happens. Daikin uses Benutzer and Erweiterter Benutzer. Home Assistant has one «Advanced mode» switch per user; a contributor post in May 2026 deprecated it as too coarse.
+- **Relevance filtering.** myUplink and Fronius show only the tiles the installed hardware supports. Hoval picks the start screen by installation type.
+- **Dashboard.** tado lets the user reorder and hide tiles. Home Assistant generates a default dashboard and offers «Take control» to make an editable copy.
+- **Charts.** Home Assistant collapses the legend by default. Netatmo draws the measured temperature in grey, the setpoint in orange and heating as bars. myVAILLANT combines one period selector with buttons per consumer.
+- **SG Ready.** The source is the BWP Regularien 2.0 PDF:
+  - State 1 (1:0) is the EVU lock, at most 2 h.
+  - State 2 (0:0) is «Normalbetrieb».
+  - State 3 (0:1) is the «Einschaltempfehlung».
+  - State 4 (1:1) is the «Anlaufbefehl».
+  - The 2025 revision drops state 4 and renames state 1 to «Begrenzung der Leistungsaufnahme» (§14a EnWG).
+- **SmartGuard.** Page 18 of the register document has «EVU-Sperre» (Deaktiviert/Aktiviert) and «Smart Grid Status» (None/Normal/Push/Eco/Forced). The mapping Normal→2, Push→3, Forced→4 is inference, and the meaning of Eco is open.
