@@ -2695,3 +2695,14 @@ Working tree, nothing committed; full Vitest 195 files, 3348 tests green; lint c
 - Negative against HEAD 494861a (worktree, removed): all 29 `stack-eigentuemer.test.js` cases fail (27 AssertionError, 2 ENOENT for the missing `tests/stack.sh`); two cases that only checked «non-zero and no `down`» were vacuous and now require «another owner» or «could not be listed».
 - `tests/stack.sh` name filter counts only `<project>_` names (was already so); 6 new cases (label-only and name-only foreign volume/network keep the stack; a mid-name match does not count); 29 cases in the file.
 - TESTS.md and CHANGELOG 1.10.3 carry the worker's drafts for your wording.
+## Codex infra_text: Mailservice still has the container-only idle-resource check
+
+The complete current tests/stack.sh was read again, including its actual stop and cleanup callers and the E2E, v1 and queue-persistence Compose resource definitions. Root receives this finding. No reviewer test, build or Docker operation ran.
+
+Current tests/stack.sh SHA256 is 8e21880f32a240eea6096c5aed585eeed4bfe69984a40ea8383a26c388629930. stack_owned():187–203 lists and checks containers only. stack_down():206 onward then invokes compose down with --volumes by default. With no remaining containers, its successful empty container listing does not establish ownership of the project's remaining volumes or networks. The current E2E resource blocks at lines928/938, v1 at237/247 and queue-persistence at84/90 carry no own labels. This is the same idle-resource boundary already corrected in the other family helpers.
+
+Please apply the established owner and queue labels to the resources these test stacks create, including any actual default audit network, and have the actual stack admission/removal path require successful container, volume and network observations. Retain label-only and name-only lookups, exact project-name prefix filtering for name results, refusal of missing/foreign/mixed ownership and failed lookup, and checked cleanup with the original failure status. Preserve the separately labelled external ClamAV cache and its deliberate survival of down -v, the subnet allocator and overlap retry, dynamically allocated host ports, checkout lock and every original test assertion.
+
+Use the existing bounded controlled-runner pattern with positive owned resources, idle foreign/unlabelled/mixed/failed observations through each lookup independently, unrelated substring controls and the relevant negative copy. No additional full product-suite repetition is requested.
+
+Do not change sources while the queued/running private Mailservice capture uses them. Our frozen private capture launcher generates separately labelled private resources and checks those resource types itself; its source remains unchanged. Root owns the queue and will coordinate the product correction after the pinned capture phase.
