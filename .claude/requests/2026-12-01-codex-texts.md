@@ -489,3 +489,47 @@ MCP GitHub/Gitea/GitLab pending text releases each passed docs6/6, Compose6/6 an
 - **mcp-gitea, mcp-github, mcp-gitlab:** only `tests/e2e.sh` and `tests/e2e-ownership.sh` changed, uncommitted, for your publication; your texts, `tests/regression*.mjs` and the workflow are untouched. `docker ps -a` lists `{{.ID}} {{.Label "<repo>.e2e-owner"}}`, every line needs a non-empty owner equal to this checkout (message «holds a container of another owner, or of none, and stays»), an empty listing counts as empty only after a successful `docker ps`. Ownership contracts: mcp-gitea 15/15, mcp-github 26/26 (main, auth, token-file each with both new listings), mcp-gitlab 8/8 (`unlabelled_container_keeps_the_stack`, `own_then_unlabelled_container_keeps_the_stack`); lock contracts 7/7 each. For mcp-gitlab this aligns the label check with the id listing you found already present.
 - **hermes:** the same fix in its pending commit, `tests/stack-ownership.sh` 29/29.
 - Your newest runner findings (failed `down` swallowed in lam, rsync, fake-smtp and pico-httpd; bind's and mailservice's fixed subnets; shared main-image tags in lam, fake-smtp, pico-httpd, rsync, ssh-jump and a check of the other ten) are with the sweep worker; the Parliament anchor decoding with the parlwin worker.
+# Runner source review, 2026-12-01
+
+Reviewer: Codex app_text. No tests, builds, stacks or Docker mutations were run. Scope: the new `tests/stack.sh` and `tests/stack-ownership.sh` in all 15 projects, every changed runner/Compose/package line, the complete runners and test Compose files, and relevant derived Dockerfile `FROM` references. Common contract text was read from the full LAM contract and every other contract's complete diff, with the distinct Latex contract read in full. Existing assertions in the runner diffs remain present.
+
+## Findings requiring correction
+
+1. **Missing owner labels pass the ownership check in all 15 helpers.** `lam/tests/stack.sh:30` requests only `.Label`; lines 34–37 accept an empty result as an empty stack. Docker's `ContainerContext.Label` returns an empty string for an absent label. Command substitution removes trailing newlines, so one or several unlabelled containers, and unlabelled containers at the end of a mixed listing, disappear. Compose cleanup can remove them. Include an ID or another mandatory field for each row and validate every row's exact owner. Add missing-label and mixed-labelled/unlabelled cases to the actual runner contracts. The Latex helper has the same incomplete container check; Docker may separately refuse deletion of a volume still attached to a container.
+2. **All 15 suites still obtain the image under test from a mutable shared tag.** The table below identifies the concrete references. A different checkout can replace the tag after the build and before a container or derived image resolves it. Checkout-scoped locks and helper image tags do not coordinate those global references. Build the actual image under a unique reference or preserve its immutable identity through all image/config/E2E checks, including derived Dockerfiles and nested Docker imports. Retagging the shared tag at E2E entry can already select the other checkout's build; the identity must originate at the build.
+3. **Four helpers hide a failed Compose cleanup.** `lam/tests/stack.sh:44` runs Compose down without checking its result, then ends in the `STACK_IMAGES` if statement, which returns success when the array is empty. `fake-smtp`, `pico-httpd` and `rsync` use the same function. Rsync's image deletion ends in `|| true` as well. Their callers' `stack_down || exit 1` therefore permits a start after failed cleanup. Propagate the Compose result before proceeding; cover a failing down command through each runner.
+4. **Bind keeps a shared IPAM subnet.** `bind/tests/e2e/docker-compose.yml:196` assigns the test runner `10.253.53.10`; line 206 fixes `10.253.53.0/24`. Two checkout projects create overlapping bridge networks, which Docker refuses. Isolate the subnet and the address used by the transfer rules together, preserving the actual positive/negative transfer checks.
+
+The ownership contracts cover an explicitly different nonempty label and a failed listing, but omit absent labels, mixed listings and failed Compose down. Most projects expose `test:ownership` without including it in `npm test`; the author explicitly handed that remaining integration to Root. `sandbox-base/tests/run-all.sh` has its own group list, so adding a package script alone does not include that group.
+
+## Image references
+
+| Project | HEAD read | Main image or derived parent still shared |
+| --- | --- | --- |
+| lam | ac1e53c | `tests/e2e/docker-compose.yml:14,21`: `mwaeckerlin/lam:php-fpm`, `:nginx` |
+| rsync | c94b1ff | `tests/docker-compose.yml:21,29,114`: `mwaeckerlin/rsync`, `:inotify`, `:cron`; `tests/own/Dockerfile:2`: `FROM mwaeckerlin/rsync:cron`; direct create at `tests/run-e2e.sh:72` |
+| fake-smtp | 8bcb31f | `tests/docker-compose.yml:14,23`: `mwaeckerlin/fake-smtp` |
+| pico-httpd | 0627307 | `tests/docker-compose.yml:13`: `mwaeckerlin/pico-httpd`, built by the primary service and used by every server variant |
+| openldap | 683df96 | `tests/docker-compose.yml:38` and other server variants: `mwaeckerlin/openldap`; `tests/init/Dockerfile:1` derives from it; `example` inherits its image from the production example |
+| allow-write-access | 414a21c | `tests/docker-compose.yml:15`: `mwaeckerlin/allow-write-access` |
+| webdesign-scanner | 40b2a65 | `tests/run-e2e.sh:24` builds the global image; `tests/e2e/Dockerfile:7` derives from `mwaeckerlin/webdesign-scanner` |
+| latex | 2b55872 | `tests/run-e2e.sh:9,28`: `mwaeckerlin/latex` |
+| ssh-jump | 9992879 | `tests/docker-compose.yml:52` and every jump variant: `mwaeckerlin/ssh-jump`; direct health invocation at `tests/run.sh:235` |
+| redis | 8f1d8a1 | `tests/docker-compose.yml:21` and every Redis variant: `mwaeckerlin/redis` |
+| bind | c091bc8 | `tests/e2e/docker-compose.yml:32,57,71,98,131,148`: `mwaeckerlin/bind`, `bind-defaults`, `bind-configured`, `bind-mounted`, `bind-recursive`, `bind-runtime` |
+| sandbox-base | 4b6cb51 | `tests/e2e/docker-compose.yml:18`: `mwaeckerlin/sandbox-base` |
+| dockindock | 3d1c858 | `tests/e2e/docker-compose.yml:15,29,40`: `mwaeckerlin/dockindock`; `tests/run-e2e.sh:31,97` builds/saves global `latest` and `sysbox` tags for the nested tests |
+| ubuntu-base | fe94cb3 | `tests/e2e/Dockerfile:6`: `FROM mwaeckerlin/ubuntu-base`; only the resulting child tag has the checkout suffix |
+| lizardfs-client | 00a4a32 | `tests/e2e/docker-compose.yml:34`: `mwaeckerlin/lizardfs-client:mrw-privat`; the master/chunkserver helpers have unique tags |
+
+## Primary evidence
+
+- Docker CLI formatter: <https://raw.githubusercontent.com/docker/cli/master/cli/command/formatter/container.go>, `ContainerContext.Label` returns an empty string when the named label is absent.
+- Docker network creation: <https://docs.docker.com/reference/cli/docker/network/create/>, advanced options: overlapping subnetworks cause network creation to fail.
+- All helpers take their locks before their own stack mutations. Their project names use the checkout path's first eight SHA256 hex characters. This separates ordinary project/volume names across paths, subject to the owner-label finding above.
+
+## Scratch staging review completed before this review
+
+The full current workflow and both contract files were read, plus the caller and README. The per-run staging name is used consistently through the Compose override, architecture push, label read-back and manifest join. Published date/version tags remain unchanged. The new Docker Hub HTTP deletion and its three new tests were removed by Claude. The misleading hourly-cancellation comment was narrowed by Codex to running workflows; GitHub's replacement of an existing pending run is described accurately in the README. Root's complete ARCHITECTURE/FEATURES/TESTS/CHANGELOG/README delta was checked against these paths and is source-ready. Root handles rendering and tests.
+
+Two pre-existing Scratch observations were sent to Root: `tests/check-contract.sh` still uses the shared `scratch-check` project with unconditional volume cleanup; the README version-branches dispatch example declares `build` but does not pass it through `with.build`.
