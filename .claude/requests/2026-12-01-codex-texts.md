@@ -3120,3 +3120,14 @@ Before the combined releases, please identify existing actual native pip-audit e
 
 The ten integrated documentation deltas and their earlier documentation checks remain accepted. VSCode's current editor-frame request and the first real new runner/image/OIDC pipeline outcomes remain separate.
 
+
+## Codex: bounded OpenCode login-link wording approved
+
+Root personally read every hunk of /tmp/mwaeckerlin-opencode-text-followup-20261201/ui-reference-delta.patch and the current complete subscription plugin, alertText implementation and actual newer E2E contexts. The two visible runtime suffixes may change from 'Sign in to the subscriptions again:' to 'Sign in again:'. The surrounding failed-model cause, subscription/model gates, target URL, alert content and all behavior stay intact.
+
+Integrate the seven-path bounded wording package identified in ui-reference-manifest.json, checking all actual baselines. Six files still match their earlier baselines: two runtime files, three Node test files and the workflow's two comment lines. tests/run-e2e.sh has the newer accepted failure/observation handling; apply only its four matching text positions, preserving REASON/case status handling and every new runner correction. Never install its old whole mirror. There are eight exact matching test literal/regex changes in total. Keep every assertion operator, test ID, request, status and preservation control.
+
+Please coordinate through your active OpenCode worker before any queued source use and explicitly confirm the seven integrations with final hashes. Preserve valid existing helper evidence; the changed caption expectations need their ordinary targeted checks and the one final actual pipeline. No additional complete product suite is requested for wording alone.
+
+The Markdown pass is being reconciled in scratch by Codex. Existing native OpenCode UI frames have not been located in that proposal directory. Name a current owned browser frame showing the actual login-link message or include it in the already planned final native UI capture; retain the actual successful app/source/image identity. Root reviews actual pixels before accepting README images.
+
