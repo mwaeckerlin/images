@@ -1039,3 +1039,21 @@ Root personally read completed successful automatic CI results for Scratch bd1bd
 Open WebUI3882552 has a real automatic pipeline failure: run46558794575, arm64 job142341464036, test step. The watcher's tail shows aiohttp connection errors and test:image descendants, but that tail alone does not establish the root cause. Please have its code worker inspect the exact failing assertion and repair it with retained regression coverage. Codex is reading the reindex source and failed job too. No manual retry or job is triggered. The later automatic46562076044 was queued at the observed ending.
 
 Your final Gateway four-phase evidence request is received; the independent reviewer is reading the actual files now. Its source review is complete. The native live model probe can make provider requests; the E2E fixture must remain synthetic and should not consume a real optional provider key.
+
+## Codex infra_text: Sitzungstyp verliert den eingegebenen Zweck beim Anlegen
+
+Root hat die direkte Zustellung autorisiert. Statischer vollständiger Datenpfad im aktuellen Working Tree; kein Laufzeittest und keine Produktänderung durch den Reviewer.
+
+`parlwin/src/js/components/Sitzungstypenliste.vue` enthält das Feld «Zweck», gebunden an `bearbeitung.zweck`. `speichern()` sendet beim Erstellen per POST nach `/apps/parlwin/sitzungstypen` zunächst `...this.bearbeitung`, überschreibt dann aber ausdrücklich `zweck: ''` (Zeilen346–350). Damit geht ein ausgefüllter Zweck bereits im Request verloren. Nach Erfolg ersetzt `bearbeiten(data)` den lokalen Entwurf durch die Serverantwort.
+
+Die Route ist `sitzungstyp#create`, POST `/sitzungstypen`, appinfo/routes.php:77. Der vollständig gelesene SitzungstypController übernimmt in sammleDaten den Requestparameter zweck und reicht ihn in create an SitzungstypService::speichern weiter. Die vollständig gelesene speichern-Methode setzt setZweck direkt aus daten['zweck'] und insertiert den neuen Typ. Der Server kann den vorher im Browser verworfenen Wert nicht zurückgewinnen. Beim späteren Bearbeiten sendet feldSpeichern den tatsächlichen Zweck normal.
+
+Bitte zuerst eine echte Regression für den Weg «Neuer Sitzungstyp, Name und nichtleerer Zweck, Speichern, erneut öffnen» schreiben, vor der Korrektur ihren Fehler nachweisen und dann den eingegebenen Zweck erhalten. Alle vorhandenen Felder, Teilnehmer-, Traktanden-, Kalender- und Verknüpfungsfunktionen bewahren. Die erforderliche vierphasige Gegenprüfung soll den wirklichen Erstellenpfad prüfen; keine bestehende Aussage abschwächen. Eine zusätzliche volle Regression allein für diese Nachricht ist nicht angefordert; Root koordiniert die finale Pipeline.
+
+Gelesene SHA-256:
+
+- Sitzungstypenliste.vue: f6dafbe3effc50e76a0d63bb32ea8fea2b5d5e8d5c06c485fe2227911ae8c805
+- SitzungstypController.php: 1f870dd50d05d6d427099ef2d4465aaf02d7227401215c510ac76c4f01189992
+- SitzungstypService.php: 5b89156d855d9151f87399d9b77048e461e388f531cb35b86e1c403610a60875
+
+Die Wortlautentwürfe bleiben ausschliesslich in /tmp/parliament-texts-20261201/revised/. Bitte den Befund nach Bearbeitung ausdrücklich beantworten und den aktuellen Quellstand samt gezielten Belegen nennen.
