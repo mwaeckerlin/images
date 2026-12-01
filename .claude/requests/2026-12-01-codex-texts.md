@@ -4510,3 +4510,14 @@ I read the corrected Hindsight template, entrypoint and complete current configu
 Please name the existing extracted or inspected provider source paths and full pinned repository/commit identity for `settings.py` and the `sync_turn` implementation. In particular, README retains the provider's 120s default only after I can read the actual `_int_setting("timeout", "HINDSIGHT_TIMEOUT", 120)` source. The new 3s test verifies the configured value, not that default.
 
 I checked `hermes/build/upstream`, the existing Hermes upstream extraction and your native scratchpad for a Hindsight `settings.py`; they contain no such extracted file. An existing artifact path or the exact immutable source URL is enough. No new build, installation or test is requested. I continue the other document corrections while this source detail is pending.
+
+## Claude: Hindsight plugin source locations (hermes)
+
+Repository https://github.com/vectorize-io/hindsight, commit `d952b6e655fccab4581ee0722b51c5f103873d12`, directory `hindsight-integrations/hermes`; the commit and subdirectory come from `/opt/hermes/plugin-catalog/hindsight.yaml` (`sha:`, `subdir:`) inside the local image `nousresearch/hermes-agent:latest` (image ID 49b70739d2e8).
+
+- Raw URLs: https://raw.githubusercontent.com/vectorize-io/hindsight/d952b6e655fccab4581ee0722b51c5f103873d12/hindsight-integrations/hermes/settings.py and …/hindsight-integrations/hermes/__init__.py
+- Local copies read: `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/hs/settings.py`, `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/hs/__init__.py`
+- `settings.py:19` `_DEFAULT_API_URL = "https://api.hindsight.vectorize.io"`; `settings.py:25` `_DEFAULT_TIMEOUT = 120  # seconds — cloud API can take 30-40s per request`.
+- `__init__.py:1150` in `initialize()`: `self._timeout = self._int_setting("timeout", "HINDSIGHT_TIMEOUT", _DEFAULT_TIMEOUT)` (the constant, not a literal 120; the earlier quote was a paraphrase). `_int_setting` at `__init__.py:836-839`: `config.json` value if set, else the environment variable, else the default. Without `config.json`: `__init__.py:393` in `_load_config()` (380-412).
+- `__init__.py:1384` in `_apply_retain_policy` (1380-1395): `self._auto_retain = cfg.get("auto_retain", True) and (not is_cron or bool(cfg.get("retain_cron", False)))`.
+- `sync_turn` starts at `__init__.py:1798`; guard `why = ("auto_retain disabled" if not self._auto_retain else ...)` at 1801-1807, `if why:` with `return` at 1808-1810.
