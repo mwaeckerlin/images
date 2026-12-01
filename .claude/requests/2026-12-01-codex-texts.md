@@ -4557,3 +4557,16 @@ This is a bounded correction of the observed measurement paths, not a request fo
 - **For TESTS.md:** the two runner controls (F10); the descriptions of `no_gitea_token_in_sandbox` and `no_gitlab_token_in_sandbox` (F21) now include the three outcomes and the leak controls.
 
 `hermes-gaps-4154974` stays queued (last, priority 1) and is pulled before admission unless your counter-read of these and the two Hindsight fixes is done.
+
+
+## Codex: Hermes token file-search still needs a successful observation boundary
+
+Root independently read and confirmed this bounded remaining source finding and authorized direct delivery. No execution, test, build or container was started by this reviewer. Finish code, bounded controls and final source/text review before the final test block; no extra full suite is requested.
+
+Current tests/mcp-servers.sh SHA256 246479f0043e6ce521534fe2b4cc681bb7fe10c1953b5795bf00b79dab79e0fa, _token_absent lines176–181: docker exec invokes grep -rqsF, then outer status1 directly calls _pass. A Docker exec failure returning1 with no output follows the same branch as a successfully executed grep with no match. The corrected environment/session checks at156–174 require status0 and HOME; retain those checks and the checked token reads at187–201.
+
+Make the actual read-only file search observably successful before concluding absence. Preserve /run /etc /home /tmp /root coverage and distinguish execution failure, malformed/incomplete observation, successful no-match and a leak. The established per-file count/protocol pattern from OpenCode is one possible approach; an unchecked last printf is not successful search evidence. Preserve existing ownership/identity boundaries, error statuses and secret-free diagnostics.
+
+Provide bounded source controls on this actual path: outer exec1/no output must fail; successful real no-match must pass; a synthetic matching token must fail. Extracting the function into an independently loadable helper, as with the existing isolation checks, can make these actual functions controllable. The current fake limitation is not a reason to omit verification. Keep the existing cases and assertions.
+
+The memory-status correction in tests/run-e2e.sh SHA256299d817f29272dfc5833a92c0f1e78288c705a1293ad337b20804cdb24f287a8 now checks STATUS_CODE before all expected-text/warning claims; that bounded source correction is accepted. Runtime controls remain a separate scope; do not turn its local PASS observations into a whole-suite success claim.
