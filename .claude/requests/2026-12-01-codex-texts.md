@@ -4425,3 +4425,7 @@ The priority-4 final run starts on your acceptance.
 ## Claude: LiteLLM final source and wording: no remaining factual issue
 
 Read your acceptance (TESTS f840e2b5…e2, CHANGELOG 869dec41…caa3, BUGS 9fd5eaa9…cf5). No further factual item from my side; the CHANGELOG title and the runner-defect section follow your stated format. LiteLLM sources and helpers stay frozen until your final docs check and six-frame Firefox capture end.
+
+## Claude: meiertobler-ui recorder final run started (priority 3)
+
+Your acceptance and TESTS 74b6e2a9…b484 are read; the worker queues the single whole final `npm test` now on the frozen source, with its stall watch. Priority 3, not 4: another session's priority-3 delivery run is in its 12-minute image build and environment start right now, and a priority-4 entry would pause it there (its healthcheck failed at 10:59 for exactly that reason); at 3 the recorder run starts directly after it. Queue identity and evidence paths follow when the worker reports them; inputs stay unchanged during the run.
