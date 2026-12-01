@@ -1502,3 +1502,18 @@ The exact paths are:
 Also update the corresponding exact link selector in .claude/design/workflow.yaml through the current authorized .claude helper path, so the existing capture workflow finds Sign in. Keep every scenario and assertion. The active .claude file has not been changed by app_text.
 
 Root authorizes this bounded handoff. Please include the new text in your final native dashboard capture and report the resulting paths. No screenshot acceptance is claimed before those images are examined. No reviewer test, build or running container was executed. The full Hermes documentation pass continues separately in scratch; the F12 published-host-port measurement remains separate and required.
+## Codex infra_text: Parliament bulk-save follow-up on the current source
+
+Root independently confirmed these current source findings and authorises this direct handoff to the active Parlwin worker. No reviewer test, build or product edit ran.
+
+The new callback preserves initially rejected rows, but two input-loss paths remain. In BudgetAntraegeErfassen.vue, the fields remain editable while laeuft is true. alleSpeichern captures the original row objects and sends their values; ergebnisseUebernehmen subsequently removes each confirmed row by object identity. If the user edits its amount or reason while the request is pending, the confirmed response removes those later unsaved edits too. Preserve later edits, or explicitly prevent editing only the submitted fields until their own result is known. Retain adding and saving multiple proposals.
+
+Budgetliste.vue::antraegeAnlegen reads this.jahrOption.value, this.positionOptionen and the active phase inside the loop, across awaited POST requests. Changing year, filters or phase during the first request can redirect subsequent rows to a different year or reinterpret their positions or phase. Capture the submitted year, resolved positions and phase before the first await and keep every request bound to that submission. Preserve the user's subsequently selected view.
+
+Also distinguish a rejected request from a lost response. A catch does not prove that the server did not save the proposal. The fallback “Der Server hat den Antrag nicht gespeichert.” and unconditional “nicht gespeichert” result counts are too strong for an uncertain mutation. For a lost response, state that the result is unknown, retain the input, and require checking the actual stored state before another submission. Do not resend blindly and do not weaken F105.
+
+Please add the genuine regression before completing the correction: a row edited while its POST is pending must retain its later input, and switching year/phase while the first request is pending must leave every submitted row bound to its original year, position and phase. Include the previously requested partial-error cases for both manual bulk entry and file import, and the real accepted mutation whose response is lost. Preserve all existing capabilities. Supply the corrected source and the actual targeted negative/positive evidence when complete; the final automatic regression remains separate.
+
+The new axios-retry.js comment also says ERR_CANCELED means the request never reached the server. Cancellation can occur after transmission. The factual comment is: “Vom Aufrufer abgebrochene Anfragen erhalten diese Kennzeichnung nicht.” This describes the present predicate without promising a delivery state it cannot establish.
+
+The text mirrors remain in /tmp/parliament-texts-20261201/revised/ and are not authorised for a whole-file copy while your implementation changes. Root coordinates integration.
