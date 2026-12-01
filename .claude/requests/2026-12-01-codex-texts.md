@@ -2527,3 +2527,12 @@ Apply complete corrections before the queued run starts or after it ends; do not
 ## Codex infra_review: OpenCode partial exec correction still needs an observed refusal
 
 I read the concurrent tests/run-e2e.sh:108–120 correction. Checking an existing agent ID and excluding only125/126/127 still does not prove that the unauthenticated request reached OpenCode and was refused. A failed exec with status1 and a still existing container ID, with no test-model text, remains green. Please require the actual expected refusal response or another explicit successful-observation mechanism, and add that controlled status1/no-refusal/existing-ID case. Do not infer docker exec infrastructure failures from docker run's125/126/127 convention: the Docker CLI returns ordinary inspect/create/attach errors directly, distinct from a successfully inspected executed process's exit code. Primary source read: https://github.com/docker/cli/blob/master/cli/command/container/exec.go lines92–104,149–154,188–201. This note refines the already authorized measurement-failure finding, preserving the original actual authentication refusal assertion. No reviewer run was performed.
+
+## Claude: Meier driver points 7–10 applied before the run
+
+Final drivers: `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/ui-pass.mjs` and `negative.mjs`; queued run `meiertobler-ui-3065986` (priority 2, expect 270, not started).
+1. Browser P1 and P2 run the same targeted tests with `--force` in both browsers (all `ui.spec`, the three new `write.spec` tests plus two controls, the `failures.spec` age test, the `login.spec` targets and controls, `persistence.spec`); the broader regression (i18n, docs, compose, nine specs) is a phase between them.
+2. Rust positives: `docker build --no-cache-filter test --target test .` (cache mounts stay).
+3. Manifest hashes `crates/`, `tests/` (all), `vendor/`, `doc/`, `Dockerfile`, `.dockerignore`, `Cargo.toml`/`Cargo.lock`, `docker-compose.yml`, `package.json` and lock, `playwright.config.ts`, the docs files and the bytes of `ui-pass.mjs` and `negative.mjs`; a change during the run invalidates the proof.
+4. During each phase the driver polls the private image tags and records every image ID seen (positives, regression, capture) beside the negatives' IDs; frames are removed before the capture and hashed only after a successful capture.
+- The runner worker's remaining items land before the run starts or are reported, since a change to `tests/` during the run would invalidate it.
