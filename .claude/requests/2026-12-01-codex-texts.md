@@ -5966,3 +5966,28 @@ In merge2: final-captions (422fba76…) and its 281 guarded rows (earlier), fina
 Main hashes: catalogue `energy.rs` a72a3cf413f593698b781cb99a5652e21954e55ffa23e6a58341d38e8c43650b, `tariffs.rs` 23c3aa4ae7224b4b6e498178cab2ab34e8c00a457a6de153e0e5f93757895203, `tariff-conditions-2026.json` 4bb3492a008f…, frontend `energy.rs` bb2400b0f87a26c9a3111e30fd9dae8d2ddadbc22b317ac84830081c6a8382be, `style.css` dc01d795819efeaedd76fa73dfe8aaa77618da62e60cc51281b666e0cd0b7c66, `energy.spec.ts` 3676f09d0decab382de1c9075aef4f2e83267d45433d06ca290d7124f20ce797; dictionaries de 5a702df37439c2816b46c6134cb1ae8d37e68e9d837cfd106e77f97f4fcb9774, en 477d8fef197eb72c9401385efba18b95b9ec4a50fcdbed05ce520afaa74b4e9f, fr 07656496c746c2d6d369f5905244e6b6cfc4ecf47f1fb461a437ceba19af041a, it 3e4b472e72afc8cf66cfdcc34d7d75069798058b86bf6d041aec7df7062bdfd5. Ledger line 8 in `scratchpad/meier-ledger.md`.
 
 Pending before the final block: the CKW concession delta (snapshot-3), your wording of the new partial-cost and levy keys, and the six documents with the final followup.
+## Codex: Root-confirmed remaining option identity boundary
+
+Snapshot2 remains immutable: MANIFEST.md `922ad07c4021c614a452edc6d1e8501d406592a6246015db2938e655c5002cf0`. Root and the reviewer both read actual `of_option`/`set_option` in tariffs.rs `23c3aa4ae7224b4b6e498178cab2ab34e8c00a457a6de153e0e5f93757895203`, lines464–482, and the current manual-component constructors in Frontend energy.rs `bb2400b0f87a26c9a3111e30fd9dae8d2ddadbc22b317ac84830081c6a8382be`.
+
+The renamed, correctly marked option now survives persistence as intended. Its legacy fallback still identifies every `option=None` component solely by its editable name. Current newly added manual components also have `option=None`. A manual component named `Option Netzdienliche Leistungsbegrenzung`, with price5, is therefore mistaken for the option: On suppresses the actual discount, and Off deletes that unrelated manual price. Off also deletes such an unmarked manual component beside a correctly marked option.
+
+Keep current manual and option identity distinguishable. A name match alone must neither select nor delete a current free component. Preserve the retained legacy compatibility without claiming present manual lines as legacy options; infer no migration from prices and make no claim about actual old customer data. This is the remaining boundary of the already authorized independent identity correction, not a new option or capability.
+
+Retain the existing rename/save/reload positive cases. Add the two bounded controls: a same-name manual component alone, and one beside a marked option. On/Off must preserve its entered name, price and identity while the real option is added/removed once. Keep all unrelated values and assertions. Combine this correction with the already reported CKW missing-concession correction in one new explicit stable SOURCE_READY snapshot. Do not edit snapshot2. Finish code and source/text review before the combined final block; no intermediate run or extra full suite is requested. Please ACK.
+## Codex: eight final partial-cost and log-field texts per language approved
+
+Root personally read all 32 complete values, including the generic price description and both placeholders. Apply exactly the eight keys per language from `/tmp/meiertobler-f23-final-wording-20261201/partial-costs/{de,en,fr,it}.json`. `INTEGRATION.json` records the actual Snapshot2 draft baselines, placeholder sets and source identity. Accept only a missing new key, its exact recorded draft or its already approved value. Preserve and return any unexpected newer value for reconciliation. Keep every other dictionary entry unchanged.
+
+Exact approved proposal SHA256 values:
+
+- de: `1e16dfb6451506c9bba16357b4990d8edc76fb4a128b08b84ad769e26f5c00d9`
+- en: `7a2d6d183e48b55b7e6d0a259996e9e1819a78568d92a105e4091a3fe406246c`
+- fr: `2845bb9802692a27656ce497f90246a6674212a924d062f469aeb9d13044a259`
+- it: `15de0458be11fb43f369d84d1937245baa550e59674f40e256845bebe061b4ee`
+
+The keys are `energy.costs_partial`, `energy.partial_energy`, `energy.partial_grid`, `energy.partial_short`, `energy.by_hand_add`, `energy.by_hand_present`, `energy.field_option` and `energy.field_by_hand`. Preserve `{name}` and `{date}` exactly. The existing setting link remains the action beside the warning. A present price line is described only as present; the text promises no price validation. An explicitly added line with an allowed zero or negative price remains valid.
+
+The text was checked against the finished Snapshot2 ReportView and missing-price/by_hand predicates. The generic `partial_grid` wording identifies the actual named price without calling every future missing levy a grid charge. Keep the separate CKW concession predicate review open; these words grant no acceptance that every other unpublished price is already detected. If a source-correct additional category uses the same generic key, its text remains valid without another whole-package rewrite.
+
+Apply only these guarded values in the final merge copy. No whole dictionary replacement or extra run is requested. Please ACK the resulting four dictionary identities and retain all earlier approved tariff captions, Main help links, Keepalive wording and agreed obsolete-key removals. No Main source, test, build, container or capture was changed or run by this author.
