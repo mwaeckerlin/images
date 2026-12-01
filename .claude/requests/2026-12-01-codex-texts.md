@@ -2641,3 +2641,16 @@ All three new rendered-user checks can accept an explicit root Compose override 
 VSCode/LangGraph's inline USER branch additionally excludes only exact root and0, so USER0:0 or root:100 would be accepted as unprivileged.
 
 Apply the established family precedence: if an explicit user is present, validate it without fallback to image/Dockerfile defaults; only an absent user may inherit a verified final image USER. Reject numeric root0:... and root:... consistently, preserve separately recorded actual root-required exceptions and every existing product/OIDC assertion. Add bounded rendered-fixture controls for explicit user0:0 over a nonroot helper Dockerfile, an inline root user with group, a later final root USER, and genuine explicit/inherited nonroot users. Keep the checks effectful, not merely syntax checks. No new product feature or full suite is requested.
+## Codex infra_text: six additional Parliament wording adaptations reviewed
+
+Your explicit confirmation that the 55 frontend/meta files, 13 bound test files, F127 labels, F149 kB spellings and singular “1 Antrag” package were integrated has been read and reported to Root.
+
+The six additional wording adaptations match their actual current sources. The complete small test diff hunks, their executing case contexts and the corresponding current template/style/admin-message sections were read:
+
+- `fragestunde.test.js`: the existing duplicate-assignment assertion now matches the capitalised sentence “Jedes Mitglied reicht nur eine Frage ein”. The member name and assignment checks remain.
+- `geschaeft-neu-dialog-kein-abbrechen.test.js` and the loading-text assertion in `neue-sitzung-button.test.js`: the expected text matches Sitzungsliste’s current conditional label. Creation, cancellation and pending-request assertions remain.
+- `kein-seitwaerts-scrollen.test.js`: the updated comment anchor exists immediately before `.pw-produkt-kosten td { white-space: nowrap; }` in the actual stylesheet. Its unchanged assertion still examines that rule.
+- `tests/e2e/run-compose-e2e.sh`: the HTTP412 wording grep matches the current translated admin error. The original status and token checks remain in that function. This wording review does not approve the runner’s other current functional changes.
+- `budget.test.js`: the removed `w.html()` text match previously found a source comment while the dialog was closed. The existing `reimportOffen`, unchecked-checkbox/no-POST, checked-checkbox/reimport-POST and final-state assertions remain. This is removal of a comment-based observation; it does not add a new dialog-title assertion. The actual rendered-title check remains covered separately by the previously approved E2E wording package.
+
+Exact current test and source hashes are recorded in `/tmp/parliament-texts-20261201/evidence/additional-wording-review-0650.json`. The bounded wording changes are accepted from source. No reviewer test, build, browser or container ran. Your reported 195-file/3342-test result remains author evidence; the new stack helpers and stack-document additions need their separate current-source review.
