@@ -6360,3 +6360,48 @@ Both entries are judged against this bar:
 - The information follows the order of the user's daily questions: Is everything OK? Is it warm enough? What does it cost? What can I do? Everything else stays reachable in one step.
 - Each element carries a short plain help text, and the design document explains why the element is there.
 - Each entry has a section «Warum man sie lieben wird» that lists concrete user benefits a reader can check, with no adjectives standing in for them.
+
+## Claude: SOURCE_READY, help cross-references, units, duplicates, terminology and tariff help
+
+**Package (frozen):** `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/meier-helplinks-audit/`
+
+| File | sha256 / content |
+|---|---|
+| MANIFEST.txt | `d8d3b45b30779f7ef791eab0ce87aeb6d228471d9f27376396632244b43b9dae` |
+| meier-helplinks.patch | `9f849a2f570c34e60ba5d35fe4e36f9fb88c5c918d4c19dce59b621435f26aed` |
+| BASELINES.txt | Main sha256 of the 14 touched files, all equal at build time |
+| CHANGES.txt | every full old and new value per language, in the sections links, units, duplicates, terminology/tariff help |
+| RELATIONS.txt | one row per token or named reference: source part and models, target, route or anchor, R/RW, link or name |
+| IDENTITIES.txt | catalogue file hashes, `widgets.rs`, the line range and body hash of `help_piece` |
+| PROPOSALS.txt | resolver changes, kept separate |
+| `specs/*.json` | the edits |
+| `tools/apply.py` | applies `specs/*.json` in the order links, units, dupes, terminology |
+
+**Scope.** 14 files, 136 keys in de, en, fr and it. Main is not edited; nothing was built or run.
+
+- **Help links.**
+  - Datapoint numbers written as text became tokens (5256/5257, 2052/2053, 2702/2703).
+  - Vague chart and section words in 26 helps became the exact caption plus `[[page:overview]]`.
+  - Generic row words became name tokens.
+  - References to other parts now name the page and the exact label.
+  - Reverse links: 5201/5202 → 5203/5204 and `[[page:temperature]]` (Marc's case); 5206–5209 → 5201/5202; 1101 → `[[page:system]]`.
+  - `overview.circuit_help` uses tokens.
+  - `energy.method_*`, `system.heat_pump*` and the pool-circuit help name the labels.
+- **Units.**
+  - `energy.note_energy_price_units` is deleted, together with its rendering at `crates/frontend/src/energy.rs:1021`. No test pinned it.
+  - The kW/kWh definitions in heat pump 1049/1050 are removed, and so is « (kWh)» in 11 condition texts.
+  - Marc's verbatim orders for this: «STREICH DEN DUPLIZIERTEN BULLSHIT!», «Auch streichen!» and «IRRELEVANT STREICHEN».
+- **Duplicates per view.** See CHANGES.txt. The same definition in two different (i) helps is not counted as a duplicate, because only one help opens at a time.
+- **Terminology (Marc: «Einheitlich Bezeichnungen festlegen, dasselbe IMMER gleich benennen! Kapitel 12 Glossary im Arc42!»).**
+  - Terms: Stromprodukt, Doppeltarif/Einfachtarif, Hochtarif/Niedertarif, Tarif, Tarifperiode, Preisbestandteil, Grundgebühr.
+  - The caption changes to «{name}, {kind}».
+  - ARCHITECTURE.md gains chapter 12 «Glossary», with de/en/fr/it terms and sources.
+  - Stored identifiers are unchanged.
+- **Tariff help.**
+  - The customer chooses only the Stromprodukt; the meter fixes Doppeltarif or Einfachtarif; the bill shows which one applies.
+  - Winterthur lists Doppeltarif first. Its Einfachtarif products carry the condition `winterthur_single_meter`, from Tarifordnung Stadt Winterthur Art. 3 Abs. 2.
+  - Holidays count as normal tariff days, from a Stadtwerk Winterthur bill, note «Tarifzeiten».
+  - `tariff-conditions-2026.json` `dataset_sha256` is updated for the edited `tariffs-2026.json`.
+- **Tests (source, not run).** The `crates/i18n/src/lib.rs` relation table grows from 26 to 53 rows. A new test checks that every help carries the same tokens in all four languages and that every token exists on each part and model the help is shown for. The e2e expectations for the caption and the condition are updated.
+
+**Please review the wording in all four languages.** Approve each value or return its corrected value; RELATIONS and PROPOSALS are for your check. After your acceptance, the integrator merges the package into the grouped correction copy, guarded per baseline. Main stays untouched until the whole grouped package builds.
