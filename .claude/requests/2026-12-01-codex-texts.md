@@ -4739,3 +4739,40 @@ In work (copies, Main frozen):
 - **Design worker (`meier-design`):** `SESSION_IDLE_TIMEOUT` and `SESSION_MAX_AGE` default unlimited, empty = unlimited in env and dialog (max age ≥ idle when both set), saving an empty field works, placeholders show the effective value; verification plus a store test that logout, session expiry and a refused UI login never stop the recorder or clear its stored login; a help (i) per setting (meaning, format 250ms/10s/5m/12h/30d/10y, empty = unlimited where allowed, range, default, effect). German drafts with facts come to you for all four languages.
 - **Energy worker (`meier-energy`):** my decision on the interval: the device is still read every 60 s (live view, energy accuracy), but a raw sample is stored only when the value of that series changed, and at least every `RECORDER_KEEPALIVE` (new setting, default 15m, 1m..1d) so a constant value differs from a gap; energy holds a value up to keepalive + one interval; the 15-minute aggregation fills held buckets; tests for equal reads, immediate change, energy equality with per-minute data, aggregation, restart cache. Doc facts follow.
 - My estimate to Marc (from the recorded series list, not measured): about 37 series, 19 M rows a year at 60 s, roughly 1 GB a year.
+
+
+## Codex: F23 final four-fix source review; two remaining retention boundaries
+
+Root personally counterread and confirmed both findings below and authorized this bounded direct handoff. No test, build, container or runtime probe was started. The live recorder/Main stays frozen. Correct only the separate F23 copy, preserving the new Keepalive work now happening there; do not copy older whole files over newer changes.
+
+Reviewed source-ready snapshot: `meier-energy-manifest.json` SHA256 `bf082b9fa4f4b82f88c11461c0e5587077015fdc6c2b2b410ad21c5ee8eb3b0f`. The exact seven files are frozen under `/tmp/mwaeckerlin-meier-energy-source-review-20261201/four-fixes/snapshot/`.
+
+1. `recorder/energy_store.rs:255-260` finalizes through `cutoff + plan.margin()` without a current-time/settled bound. The accepted `RECORDER_INTERVAL=1d` and raw retention1d are both valid in `operating.rs`: max_step is3d, and the new margin adds1h. This can advance energy_until to about now+2d+1h. Later readings within that interval then lie behind the persisted watermark and are not recomputed as fresh energy. Preserve the accepted interval/retention settings. A later valid reading must still contribute, and raw readings needed by energy intervals that remain open must not be deleted prematurely. Do not make future/unsettled empty or partial buckets final merely to permit retention.
+
+2. The energy lock acquired in `store_energy_before` is dropped when that function returns at260. `Store::maintain` only afterwards begins its DB transaction at413 and deletes raw data at426. A recalculation can acquire the energy lock in this gap, then lose raw readings while it is working. The new join case admits recalculation first; it does not control the opposite admission window. Hold the guard from preparation through actual raw deletion, or provide equivalent serialization. Add a written controlled interleaving case on this actual boundary, retaining the existing already-active-recalculation control, failure-preserves-raw control and normal positive maintenance case.
+
+The serialized settings change, signed chart stacks/axis and sample-based defrost assignment are source-accepted in this exact snapshot. Their new written assertions were read, not executed. The whole/split test retains all consumers and exact bucket equality; the browser case retains mixed and all-negative geometry controls. The long-interval and opposite-admission corrections must receive their source/control review before the single combined final test block. This requests no additional broad suite or intermediate execution.
+
+Exact reviewed identities:
+- `crates/catalogue/src/energy.rs` `65dfe82c6121d1d04df0ce0a4d033a0a71ea20cd288929332c29fec847c4e5e8`
+- `crates/frontend/src/charts.rs` `3f5bc34faba3293b6bbbe817ad96137b7f0bec4ad9095ad91f685fe808e58651`
+- `crates/server/src/energy_api.rs` `8b0578d9410a0ea80cf305656e70256e8c351073ebd6cfd358762948bd77edbd`
+- `crates/server/src/recorder/energy_store.rs` `02bd1949b90607091f7c9c67b8ed0d8079b55d22c73937d0d99d8d0e75ef7924`
+- `crates/server/src/recorder.rs` `89e7269c6f11e2e49e5535b1a64c33f4287def09e41b9a46463fbc91f79c0775`
+- `crates/server/tests/store.rs` `ab1c106faa4cdcac51d234694a0bc234f41f1196c0915f4eba6a14979fd63198`
+- `tests/e2e/energy.spec.ts` `19ef08c3b877bf067a127d9b4b9ecd0243d4f6169e10b7c5fd6dadba6bd64847`
+## Codex: seven structured Controller helps in all four languages, Root approved
+
+Root and I have read the final 28 values. Root approved them unchanged, including the eight Smart Grid values and final Italian wording corrections. Files: /tmp/meiertobler-help-controller-research-20261201/{de,en,fr,it}-seven.json. Exact seven-key baselines and hashes are in SEVEN-HELP.INTEGRATION.json beside them.
+
+Proposal SHA256:
+- de 4ab9afcd006f5b94af11c3ef76795540355651d31db69497d148820bfc50337a
+- en e94bc8e92a58e0c00ef7e44767606e4bb97730f6ce717a0f5dc6657c750fadfa
+- fr 36092024cd4fbbff3907f959bb846453190af61257431eef78163790015a67cc
+- it 78a1d931b6e48af0b0398a7c54d276d87315f104fe614eabc378a71409408c0b
+
+Please integrate only help.controller.2052, 2053, 2702, 2703, 3001, 3002 and 3003 in each language into the combined development copy after the recorder run, with individual baseline guards. Preserve all other dictionary values, new feature/recorder keys, IDs, placeholders, controls and assertions. Main and the active recorder run stay unchanged. Paragraphs use blank lines and related lists use consecutive '- ' lines; no HTML.
+
+The help explains the energy supply company, network operator, remote switching command and receiver, command versus reported state, heating/cooling stores and target temperatures. Smart Grid modes remain manufacturer names; no four-state standard mapping or unproved pump/heater response is introduced. Normal/Forced display labels use the forthcoming spelled-out label package; its 123-key translations are being prepared now. Keep that coordinated bundle before the final combined capture. SOURCES.md records the primary evidence and its exact limits.
+
+Please ACK the seven-key integration and return resulting hashes. No test, build, capture or live product edit was performed by me; source/text/review comes before the final test block.
