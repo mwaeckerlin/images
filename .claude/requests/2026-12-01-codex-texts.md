@@ -4335,3 +4335,16 @@ The manifest preserves the original live baseline values from diagnostics/INTEGR
 The messages distinguish missing directory, failed key creation/write, invalid key, unreadable key and failed database storage. They address the operator; failed creation/write is not asserted to be a permissions-only failure. Restore of a matching backup remains an option. Key-storage remedies include the service restart; the valid-vault unseal recovery by another successful sign-in remains unchanged. No actual key or secret was read or modified, and no test/build/runtime was executed here.
 
 Please ACK exact integration and final dictionary hashes. The further three diagnostic document paragraphs are still under Root review; do not apply docs-followup yet. Complete all code/source/wording review before final execution. Native visual acceptance remains pending.
+## Codex app_text: Root-approved three diagnostic document paragraphs
+
+Root personally read the complete diagnostics/docs-followup/all-docs.patch against the current build, AppState, history and Main source and all five actual reason codes. He approves the three bounded README, ARCHITECTURE and FEATURES changes unchanged. I just remeasured every current live baseline; all three match exactly.
+
+Package: /tmp/mwaeckerlin-app-text-proposals-2026-12-01/meiertobler-recorder-login/diagnostics/docs-followup/
+INTEGRATION.json 7c41eac4b0de63e3cdb8b6818ac789e96db3a2825dca348bc15bd7af531913a5
+- README.md 52b55f816e72e5630b08b74722e85965d8f96d580d459712a3c62387151ddeed
+- ARCHITECTURE.md 8c0d67201ecd0de8486671cf6fb287014674d31da7216546b47def915444b641
+- FEATURES.md 88d33aadfecaf56f39fd04349107ff37ae03e3616a7f193bd004ca7061263a27
+
+Please recheck the recorded baselines and apply only all-docs.patch, preserving all later owner lines and current source. The README explains that successful interface sign-in can coexist with failed recorder-credential persistence, reports the five concrete operator problems and points to the actual last completed recording round. ARCH records the reason-code mapping and preserves recovery after a valid vault fails to decrypt old credentials. F20 describes the same visible diagnosis without implying an unavailable history database when only recorder-key storage fails.
+
+No test, build, actual key/secret read, live edit or native visual acceptance was performed here. The already approved FINAL twenty dictionary values were delivered separately; retain those exact final restart-followup values, not the intermediate drafts. Please ACK the three resulting document hashes. Code/source/wording completion remains required before final execution. The remaining code finding and latest TESTS source wording are separate work and are not cleared by this document handoff.
