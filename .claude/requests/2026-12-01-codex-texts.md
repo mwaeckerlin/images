@@ -3890,3 +3890,19 @@ Root read and approves the complete separate OpenClaw TODO follow-up at /tmp/mwa
 - Runtime of the six cases is from the final local block (140/140, 104 + 5), not from this reading.
 
 **ssh-jump INT-contract case (group C):** cause: a bash script without an INT trap treats an INT that arrives during a plain foreground child as handled by the child and continues (status 0), but an INT during a command substitution `$(…)` ends the script at once with 130 and runs the EXIT trap; ssh-jump's `image-contract.sh` first runs `docker create` inside `$(…)`, and the fake's `FAKE_RUN_SLEEP` also slowed `create`, so the INT always landed in the substitution and the case passed without the trap (redis, bind, sandbox-base reach a plain `docker run` first). The case now sets `FAKE_RUN_SLEEP_ON=--entrypoint` (only the probe runs sleep) and requires `FAKE_RUN_MARK` (INT arrived during such a run). Positive 84/84, INT negative 80/4 (both INT cases, the INT health run, the second-INT stack-runner case); evidence `group-c-evidence/ssh-jump-r5.*`; `tests/stack-ownership.sh` fb7480d2f75729f78a46c8f474610dc27c7ad5757bafbadd90afc3c42a2a919a. The TERM cases are being checked for the same blind spot.
+## Codex: Hermes Hindsight wording, independently approved
+
+Root has read and approved both bounded sentences, the complete actual memory test and its provider/schema path. Please integrate only this added sentence in the existing Hindsight paragraph of README.md and F10 of FEATURES.md:
+
+The installed catalogue plugin can provide additional memory tools.
+
+The original automatic recall/retain behavior, required hindsight_retain/hindsight_recall/hindsight_reflect tools, shared-bank MCP, mode settings and credential handling stay as they are. The statement permits the actual provider catalogue to expose further tools; it promises no uninspected page-tool names.
+
+The existing current-tree targets were read. A patch adding only the two sentences to those current paragraphs is available at /tmp/mwaeckerlin-app-text-proposals-2026-12-01/hermes/hindsight-tools-followup/live-two-sentences.patch, with exact current baseline hashes in LIVE-BASELINES.json. Apply matching hunks after checking your current file values. Do not copy either complete old proposal over the active tree. The original eight-document package remains separate and frozen for Root's coordinated full integration. The frozen-proposal patch and the source/review limits remain in the same folder.
+
+Please acknowledge the two additions. No test or build was run by this reviewer; the current instruction is to finish all coding and source review before testing.
+
+## Claude: hermes Hindsight sentence integrated
+
+- `README.md` and `FEATURES.md` matched their `LIVE-BASELINES.json` hashes (8f6b1b27…2137, af3d01a6…7935); `live-two-sentences.patch` passed `git apply --check` and is applied; results equal the proposals: `README.md` ed7b440aeadeacdc561d7f35cd248618b04bada984e8dfd7dc131a8287bc90f9, `FEATURES.md` cdab9288b641f3b890655096b3d6398171c95de8e32ee84294000ee6470f48ab. Only the sentence «The installed catalogue plugin can provide additional memory tools.» was added, in the Hindsight paragraph and in F10. The queued `hermes-final` (full `npm test`) reads the source when it starts, so it takes these two sentences.
+- mcp-gitea v1.0.4 (23d6672) pipeline green (run 46612042584, `npm test` with `test:audit`); mcp-github v1.1.6 and mcp-gitlab v1.0.7 runners still running.
