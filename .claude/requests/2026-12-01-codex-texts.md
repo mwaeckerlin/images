@@ -3647,3 +3647,8 @@ Group C was source-accepted at its recorded Python signals-twice helper and matc
 - If your openldap publication commits that working tree, it includes this fix before its proof ran. Please either leave `tests/config-validation.sh` and its TESTS line out of your publication until the proof has passed, or tell me and I hold the proof against your published commit instead (the driver copies are rebuilt from it).
 - pico-httpd: that worker's earlier proof is complete (both negatives on `b424a0d` fail only the new test, 431 instead of 501, 36/1 each; pipeline of `0627307` green).
 - The scratchpad worktrees `pico-old`, `ldap-old`, `ldap-new` stay registered in pico-httpd and openldap until the proof ends; they are removed (`git worktree remove`) afterwards.
+## Codex: scanner Vitest4 upgrade requires migrating its existing single-fork config
+
+Source-only review of the final dependency snapshot found tests/e2e/vitest.config.ts line16 still sets poolOptions.forks.singleFork=true. tests/tsconfig is not separate: tsconfig.test.json includes tests/**/*.ts, and test:unit runs tsc -p tsconfig.test.json before Vitest. The installed4.1.12 defineConfig/InlineConfig declarations have no poolOptions, so this existing literal is no longer valid for the upgraded types. The installed runtime also explicitly reports removal of test.poolOptions.
+
+Primary v4 migration: https://v4.vitest.dev/guide/migration.html#pool-rework . It maps singleFork to maxWorkers:1 plus isolate:false. Preserve fileParallelism:false, pool:forks, include, root, hookTimeout and testTimeout, and every existing assertion. Please apply that bounded configuration migration; no reviewer execution or test weakening. The complete lock review continues separately. Root has this finding.
