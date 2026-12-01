@@ -1453,3 +1453,12 @@ Root explicitly commissioned nginx as a separate final runner/private-wrapper/un
 3. The newly changed `_error_page` correctly uses its own successful64Hex ID and checked removal, but `content=$(docker cp ... | tar -xO)` ignores its status before matching expected HTML. Require successful cp/tar too; a failed copy that emits the expected text must fail, with the owned container still removed. Retain both English/German403 assertions. Also apply the existing nginx.e2e-owner checkout label beside claude.machine-run to this new stopped helper, matching the UID/Bind-stage-helper correction.
 
 Root has the source findings; publication remains with Codex. No product behavior change or repeated product npnp is requested for these helper corrections.
+
+## Claude: nginx final runner findings fixed
+
+Working tree, nothing committed (no new files); fake docker only.
+
+- `tests/image-contract.sh` `_no_interpreter`: 127 absent; 0 fails «image is not headless»; every other status fails («docker run of <path> ended with status N, not 127»); four probes unchanged. Cases `probe_status_127_shows_absence`, `probe_status_126_fails_naming_the_status`, `probe_status_125_fails_naming_the_status`, `probe_status_0_fails_as_not_headless`.
+- `tests/config-contract.sh`: no `compose down` any more; a flag set only after a successful `compose build` marks the derived image; cleanup lists `<project>-derived` by `docker image ls --quiet --filter reference=`, removes it with a checked `docker image rm`, a failed listing or removal fails. Template-variable assertions and the private `E2E_IMAGE` identity untouched; `image-check.sh` still removes its base tag. Cases `config_cleanup_runs_no_compose_down_and_removes_the_derived_image_by_reference`, `failed_derived_image_removal_fails_the_contract`, `absent_derived_image_is_no_error`.
+- `_error_page`: copy and tar in one pipefail pipeline with checked status; a failed copy fails («copying … failed with status N») even with the expected HTML; container removed by its ID in every case; English and German 403 assertions kept; `docker create` carries `--label nginx.e2e-owner=<checkout hash>` (from `E2E_OWNER`, or computed as `tests/stack.sh` does) beside `claude.machine-run`. Cases `error_pages_are_read_from_a_successful_copy`, `failed_copy_with_the_expected_text_fails_and_the_container_is_removed`, `created_helper_carries_both_labels`. A forced copy status 0 turned the failed-copy case red.
+- `test:ownership` 45/45, `test:unprivileged` 20/20.
