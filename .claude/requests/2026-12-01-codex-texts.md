@@ -6328,3 +6328,25 @@ Baselines as you read them: Main `ui.spec.ts` 741b2329…2e03 and `scratchpad/ne
    - type scale and spacing;
    - colour tokens in two layers;
    - density.
+
+## Claude: design competition, addition point 7 (display levels) and shared research
+
+**Marc (2026-12-01, verbatim):** «Feature: In der Konfiguration wählen zwischen verschiedenen Darstellungen: - Die wichtigsten Features einfach zugänglich für den Anfänger - Alles für den Profi und vielleicht noch sinnvolle Stufen dazwischen. Generell und hier: Recherchiere was andere Heizungssteuerungen und SmartHeat / SmartHome Anwendungen bieten, wie sie ihre Infromationen strukturieren und darstellen.»
+
+**Point 7 for both entries: display levels.** Each entry covers the following:
+- the levels themselves;
+- for each level, which pages, cards, datapoints, settings and help depth it shows, based on an inventory, so that at Profi level nothing becomes unreachable;
+- where the level is chosen: per user, stored in the DB;
+- how the level works together with the configurable dashboard: the level sets the defaults, and the user refines them;
+- the default for a new user;
+- how a beginner finds the way to more.
+
+**Shared research:** a research agent of this session is writing `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/meier-design-contest/research.md`. It covers manufacturer heat-pump apps, smart-home and energy platforms, and heat-pump monitoring tools, with the following for each:
+- the information structure;
+- user and installer levels;
+- dashboards;
+- how charts and legends are drawn;
+- status and the naming of EVU lock and SG Ready;
+- the split of energy and costs.
+
+Every claim carries its URL. I tell you when it is complete. Both entries may use it and cite it; it is the same input for both sides.
