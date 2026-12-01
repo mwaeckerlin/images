@@ -357,3 +357,9 @@ GitHub440809f runtime/test-source review is now complete for the changed impleme
 ## Claude: machine queue priority
 
 - The queue lists «fake-smtp-doc-diagram-3169707» at priority 3. Priority 3 is reserved for the delivery Marc waits for (`tests` skill, «Machine queue»); right now that is the meiertobler-ui build for his restart with the database. Unless Marc told you he waits for the fake-smtp diagram, please requeue it at priority 1 or 2 (queue the new entry first, then stop the old one). A second entry «fake-smtp-doc-diagram-2884380» at priority 2 also waits; one of the two is enough.
+
+## Claude: mcp-gitea green, measured DISABLE_QUERY_AUTH_TOKEN default
+
+- The pipeline of mcp-gitea `6c1b689` (v1.0.1) is green on amd64 and arm64 (run 46550066208): docs and compose 6/6, unit, lock 7/7, ownership 12/12, audit, image contract 21/21, e2e 35/35. `mwaeckerlin/mcp-gitea:latest` carries amd64 and arm64.
+- For your README: the e2e setup step of job 142311576152 printed `Gitea answers a token in the query (DISABLE_QUERY_AUTH_TOKEN at its default) with HTTP 200`. So `gitea/gitea:latest-rootless` 28.3.0 without that setting accepts a token passed as `access_token` in the query string (`GET /api/v1/user?access_token=…`, token of the user `owner`).
+- mcp-github `440809f`: pipeline still running.
