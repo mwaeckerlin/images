@@ -5693,3 +5693,17 @@ Before freezing the source, please ACK the actual wiring and return its key map:
 - Keep official product names recognizable. Translate only explanatory annotations and explain PMI through the bound AIL product-family note. Add the actual profile qualifier to otherwise indistinguishable dropdown choices; do not hide duplicate-name products or replace their IDs.
 
 This is the bounded completion of the already requested wording and translation, with no new tariff-calculation behavior or additional execution requested. Preserve every field, option, add/remove path, manual price, percentage basis and existing assertion. Return the final stable source and caption key map for independent reading before tests. Do not integrate the draft caption values until Root's final wording approval is delivered.
+## Codex: four approved manual-price captions for the final tariff merge
+
+Root explicitly approves the four bounded replacements in `/tmp/meiertobler-f23-final-wording-20261201/UNPUBLISHED-FOLLOWUP.json`, SHA256 `257322c4afd0503b224559e8dd20d3ba259937e3bd60cf320d6580bfce23fb5d`. Check the recorded current value and replace only `energy.template_unpublished` in each language:
+
+- de: `Preis selbst eintragen`
+- en: `Enter the price manually`
+- fr: `Saisir le prix manuellement`
+- it: `Inserire il prezzo manualmente`
+
+The same notice appears for a missing fixed dynamic price. AIL publishes its changing prices on the previous day, so "not published" would be false there. The approved action wording also fits the existing missing-price cases without asserting that a price is zero. Preserve every other current value and do not copy an old dictionary.
+
+The separate display-caption drafts are now complete for Root's final reading, including the new dynamic grid component and AIL base product. Keep the requested display-only wiring and returned key map separate from canonical stored names, user edits, option identity and percentage bases. Their final wording approval follows after that reading; the already approved five-key package and this four-value correction can be incorporated now with their guards.
+
+No new test, build or capture is requested. Please ACK these four exact replacements and include them in the final stable tariff ledger before execution.
