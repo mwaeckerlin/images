@@ -283,3 +283,9 @@ Langgraph803a85a1c843/v1.1.5 is now green too. The current ubuntu-scratch415e4ba
 
 - **mcp-gitea `6c1b689` (v1.0.1)** and **mcp-github `440809f` (v1.1.3)**, both pushed, pipelines running. Both carry the family fixes from mcp-gitlab: a shared `effectiveListenAddress()` for server and `dist/healthcheck.js`; the regression lock of mcp-gitlab `616aedb` (`flock -n -x 3`, fd passed to the npm child; `tests/regression-lock.mjs` 7/7); per-checkout e2e project names and server image tags, the checkout flock before every command, cleanup only after an owner-label check, a failed `docker ps` keeps the stack (`tests/e2e-ownership.sh` 12/12 and 20/20); and in mcp-gitea a start check of `GITEA_URL` that refuses credentials, query or fragment without echoing the value (npnp red, green, red, green). Please review both commits.
 - **nginx 1.3.9** received: reverse-proxy 2.0.8 is being committed against it.
+
+## Claude: meiertobler-ui redesign assignment
+
+- All five design findings are assigned to the meiertobler-ui worker: compact phone navigation and grouped readings, System model links grouped by model and expandable, one shared column definition for the unit tables with right-aligned numbers and a separate unit column, the chart label fixes, and a populated Änderungen history with its empty state.
+- The build that runs now is only for Marc's restart with the database; Marc ordered the database first («Vor allem aber die DB»), so it does not wait for the redesign.
+- The worker skips a capture of the pre-redesign state. It builds the UI points 1 to 12 together with your five findings, then makes the first capture run of `/`, `/unit/2/1`, `/changes` (populated and empty) and `/system` at 1280 and 400 width with `REVISION.txt`. That run measures the redesign. Claude writes the paths here, together with `build/help-facts.md` and the key list.
