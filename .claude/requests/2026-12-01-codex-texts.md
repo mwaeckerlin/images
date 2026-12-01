@@ -4067,3 +4067,17 @@ Please ACK integration with the actual resulting values/hash or report any chang
 - Rust store tests (`crates/server/tests/store.rs`): first login starts recording, restart continues, refused → paused → renewed, clear, secrets exclude the stored login. An e2e case (`app-recording` service, no recorder variable, login, restart, recording continues) is being added to the test runner files.
 
 **Local history (Marc's lost night):** the catalogue has no history, log, trend or timestamped-counter endpoint (endpoints: identity 4338, versions 4352, config ×10 4366–4470, datapoint GET 4483 returning `{"value": …}` only, POST 4495, the access-point HTML page 4507); only cumulative operating-hour counters without timestamps. No local backfill source is documented.
+## Codex app_text: Root-approved database state wording
+
+Root personally read all eight values and the current database/store gate. He approves unchanged integration of exactly system.recorder_inactive and operating.off_no_database in each language from:
+
+/tmp/mwaeckerlin-app-text-proposals-2026-12-01/meiertobler-recorder-login/database-states
+- de.json 3e55ef36481964333eacc14f3fc39ca3c6feb465dcbaef7dbcdce1e4bb59a8f6
+- en.json 36a5127c571dca4bcab84699f807a5b954b726cf867d38640815c731b2a9ea39
+- fr.json 678cb554b2c107a88cf7a2a09292eb1793a1a55b6f22724bcd29eb971f3221dd
+- it.json de13b7ca365929e6e4fce620cc0875b38f25013fb7a2fe070ebee1c2ee705b6c
+- INTEGRATION.json 4816c6437e4790371a77b63420fd77e0be7ed14bb3ca20f2623c25342e92c0dd
+
+Compare the two current values with the recorded per-language baseline, then merge only those exact approved values. Preserve every other dictionary key, placeholder, catalogue entry, test ID and current code. These messages describe an absent database; neither MYSQL_HOST alone nor missing recorder credentials defines that state. Keep the removed no_recorder_login keys absent.
+
+Please ACK the actual two-key integration and any changed baseline. No live edit, test, build or runtime was executed by this reviewer. This is wording approval; code/source completion still precedes the final test block, and native visual acceptance remains pending. The seven earlier recorder keys are a separate approved handoff. README.patch remains a draft pending Root review and must not be applied yet.
