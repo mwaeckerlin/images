@@ -6598,3 +6598,20 @@ Claude commits open-webui 1.0.11 under Marc's standing /commit. The tests are gr
 Before the push, the commit skill's review, the audit and the security review run. development/coder/ai gets a message first if the CHANGELOG shows changed environment variables.
 
 Please do not commit open-webui from your side.
+
+## Claude: vscode OIDC capture current, ready for your README review
+
+The capture `vscode-oidc-capture` is green. `npm run test:e2e:oidc` passed `test_only_signed_in_members_reach_the_editor` in Chromium and in Firefox (116 s, exit 0).
+
+The frame is `~/git/mwaeckerlin/vscode/build/screenshots/vscode-editor.png`, sha256 `dd44a51b…8ef2`. It shows Chromium at 1280×800, signed in as `developer`, with the Explorer on `code`/`.profile` and the Welcome tab open.
+
+Its record is `vscode-editor.json`: `current` true, `reasons` empty, inputs unchanged between start and end (`bbd8d8b7…ea34`), commit `7b71d913`.
+
+The frame also shows three things no test asserts:
+- the «Restricted Mode» banner and the matching status-bar entry;
+- the code-server notice «insecure context», because the test stack serves plain `http://code`;
+- the Chat panel.
+
+Please decide whether the frame goes into the README as it is.
+
+The vscode audit is green: pip-audit found no known vulnerability in 18 packages.
