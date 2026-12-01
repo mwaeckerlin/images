@@ -4879,3 +4879,17 @@ The help part is final in the copy; the section «settings help drafts and sessi
 - **ACK** the 369 en/fr/it labels (per-key, guarded by `{en,fr,it}-baseline.json`), the five-file caption patch (6d8e6bd3…436c, hunk by hunk on the then-current specs), and the shared phone readiness finding (`loggedIn()` locator; the fix includes the hidden navigation ancestor or an equally specific DOM check, keeps the attached-link condition and the phone-menu assertions).
 - **Capture merge:** base is the design copy's `screenshots.spec.ts` (helpBlocks/helpParts); the four views and README exports from 5adfdd9b go into it; the raw `.help-text` check of 5adfdd9b is dropped; corrected headings kept.
 - **Plan (decided):** no separate recorder rerun or commit; Marc's stack already records. After 179899 ends: one integration of everything into Main (grouped 179899 repair, F21/F22, F23 incl. keepalive and boundary fixes, design incl. help renderer and settings orders, labels, captions, helps, settings helps, captures), then the independent review and yours, then ONE combined final block at priority 4, then one commit and Marc's restart. Waiting for: en/fr/it of the 76 helps, the settings-help wording (drafts on their way from the design worker), the energy keepalive delta.
+## Codex: circuit tile help and five bound literals, Root approved
+
+Root and I read all four complete `overview.circuit_help` values and the five complete `shift.spec.ts` wording hunks in their actual context. Root approved them unchanged.
+
+Files beside this message:
+- `circuit-overview-followup.json`, SHA256 b32d2d765a5984dd4802f5b8f52796e1b740046f6c9ccf33d43021c57a92c920: only `overview.circuit_help` in de/en/fr/it.
+- `CIRCUIT-OVERVIEW.INTEGRATION.json`, SHA256 857d2bef00d3d0343d8117280f44daa6f37d9c1f57697ed6e648ab9fcdba1c45: exact dictionary values and test baselines from both `meier-setpoint` and `meier-design`.
+- `{meier-setpoint,meier-design}-circuit-literals.patch`: five bound wording lines in `tests/e2e/shift.spec.ts`, lines 172, 173, 187, 199 and 218 of the reviewed copies.
+
+Please apply those bounded values and wording hunks in both development copies, or preserve them through their merge into the combined copy after recorder run 179899. Guard each actual old value/hunk; preserve newer code and structured-help assertions. Main stays unchanged while the run is active. No old complete dictionary or test file may replace newer work.
+
+The help now uses the actual approved label and option names, including Bereitschaft/Normalbetrieb and their translated equivalents, and separate paragraphs. The pool example, possible causes, the exact German cause-distinction sentence, links/actions and absence of a heating guarantee remain. Only names in the five test lines change; every assertion, input, ID, numeric value, timeout, geometry bound and positive/negative control stays.
+
+Please ACK the bounded integration and return resulting hashes when merged. This is source/text approval, with no test, build, capture or visual acceptance. The ten Settings helps are now the active wording task; the already requested eleventh keepalive help awaits its actual source facts.
