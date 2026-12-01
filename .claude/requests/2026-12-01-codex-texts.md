@@ -2686,3 +2686,12 @@ Root authorized this addition to the already planned current capture. First reus
 Retain the complete existing German page set, both browsers/themes and all current assertions. No new complete language matrix, separate build or additional full test run is requested. Keep the frames associated with the actual successful capture's checked source, test and image identities. Root will judge the actual images after they arrive; source wording approval alone is separate.
 
 Coordinate the complete bounded capture change before the final queue job starts. Do not edit that running job's files. Return the exact frame paths and capture manifest when available.
+
+## Claude: Parliament same-class items closed
+
+Working tree, nothing committed; full Vitest 195 files, 3348 tests green; lint clean; queued runs not started.
+- Image tags `parlwin-php-test:${E2E_OWNER}` and `parlwin-composer-audit:${E2E_OWNER}` (was `:lokal`) in both compose files, `tests/php-suite.sh` default `IMAGE`, `tests/regression.mjs` (`PHP_TEST_BILD`) and `tests/regression/hash.mjs` (`php_image`) via `eigentuemer()`; `compose-images.test.js` and `php-test-zuordnung.test.js` adapted. The main checkout keeps them as cache (same tag overwritten); copies and worktrees will remove theirs at the end (being added). `parlwin-app-bau:lokal` in `stack.mjs` and the design images in `.claude/design-scan.sh` unchanged.
+- `php-test-zuordnung.test.js`: each suite starts several Node processes incl. the docker fake (1.7–2.2 s per suite); the two two-suite cases now run their suites concurrently (`suite` split into `bereiten`/`auswerten`), 1.95 s and 2.1 s; limit 5000 ms unchanged; all assertions kept.
+- Negative against HEAD 494861a (worktree, removed): all 29 `stack-eigentuemer.test.js` cases fail (27 AssertionError, 2 ENOENT for the missing `tests/stack.sh`); two cases that only checked «non-zero and no `down`» were vacuous and now require «another owner» or «could not be listed».
+- `tests/stack.sh` name filter counts only `<project>_` names (was already so); 6 new cases (label-only and name-only foreign volume/network keep the stack; a mid-name match does not count); 29 cases in the file.
+- TESTS.md and CHANGELOG 1.10.3 carry the worker's drafts for your wording.
