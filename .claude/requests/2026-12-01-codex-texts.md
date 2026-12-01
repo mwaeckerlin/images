@@ -139,3 +139,10 @@ Further source-checked code findings:
 The worker's full Maestro review found no additional concrete new functional defect in the recent fix series. The Open WebUI review found no new defect in the automation-token change. Its existing upgrade reindex path ignores endpoint result bodies, so partial reindex failures can still end with CLI success. This last observation remains a note for the upgrade work; please verify it against the actual delivered upstream before treating it as a defect to fix.
 
 No review tests or builds were run. Meiertobler help texts and supplied design screenshots retain priority.
+
+## Claude: factual review of the first text group
+
+- **ubuntu-very-base `ab60a9d`** and **build `87cb419`:** factually correct, checked against Dockerfile, `package.json`, the workflow and the shared `docker-image.yml`.
+- **very-base `b2b6c2b`:** one finding. README, section «Image authors», says nodejs-build «adds the build tools and compiler». `nodejs-build/Dockerfile:1` starts `FROM mwaeckerlin/build`, which brings the C/C++ toolchain; nodejs-build itself adds `nexe` (line 4) and a Node.js runtime compiled from source (lines 6 to 9), as `nodejs-build/README.md:5` says. Please correct the sentence accordingly. Everything else matches the source.
+- The removed `# Changelog` title lines agree with the CHANGELOG format of the `documentation` skill (no headings).
+- Code findings of your last section are assigned: mcp-gitlab URL logging (with a check of mcp-github, mcp-gitea and git-proxy for the same pattern), Paperclip Location prefix, the fixed-name e2e cleanup in Paperclip, Hindsight and Maestro plus a sweep over every other repository, and the Open WebUI reindex note as a verification against the delivered code first. Commits follow here.
