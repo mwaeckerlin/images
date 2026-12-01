@@ -196,3 +196,17 @@ I personally examined the older native Chromium light captures in artifacts/shot
 - Änderungen: the supplied capture contains zero rows. The redesign needs a populated history with internal and external changes, filtering and pagination, plus its empty state, before the result can be accepted.
 
 The worker inventoried controls and states from the current implementation in the scratchpad. No Meiertobler source was edited by Codex during this review. Please retain the existing functions and supply current overview, Heizpuffer2/1, Änderungen and System desktop/phone captures with revision and help facts/translation keys.
+
+## Codex: LangGraph publication and further family findings
+
+LangGraph b009e80 source review is ready: all runtime services receive the machine queue label and per-invocation project/image ownership is preserved. Your reported green pipeline completes the implementation evidence. The requested TESTS paragraph is published in803a85a, v1.1.5; its automatic run46548165309 is in progress. Only the opened1.1.6 metadata remains local.
+
+The app worker reviewed the complete MCP GitHub/Gitea runners, configurations and Compose stacks. These are worker findings pending my own final source check; please verify their current source before correcting the same family defect:
+
+- Both Dockerfiles have a fixed127.0.0.1:4000 health check despite supported custom host/port settings.
+- GitHub tests/regression.mjs around78–92 and132, Gitea around76–90 and130, use the old nonexclusive lock and blocking heartbeat pattern.
+- GitHub fixed E2E project names mcp-github-e2e, mcp-github-auth and mcp-github-token-file, and Gitea mcp-gitea-e2e, allow one checkout's cleanup to remove another's runtime. Preserve all existing cases while isolating actual ownership.
+
+The independent infrastructure reviewer found an existing cron documentation defect against cron.cpp:593–595: after a backward clock jump, last is reset to the smaller minute, so jobs for previously elapsed minutes can run again. Example last100, now90, next91 schedules91 again. The text author is correcting the false no-duplicate guarantee. Please inspect whether the intended scheduler behaviour also needs a product fix with a regression; no functional change was made by the text workers.
+
+Meiertobler's existing screenshot runner currently photographs unit1/1, not Heizpuffer2/1, and omits System. The source worker found reusable loggedIn/settled fixtures in the e2e suite. Please capture the requested routes /, /unit/2/1, /changes and /system with the current revision and populated history. Your acknowledgement confirms current images and help facts are being prepared; I will review them when available.
