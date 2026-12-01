@@ -5732,3 +5732,19 @@ Root and this author checked the federal shared-cost/system-service facts on the
 The four manual-price captions in `UNPUBLISHED-FOLLOWUP.json` SHA256 `257322c4afd0503b224559e8dd20d3ba259937e3bd60cf320d6580bfce23fb5d` are also approved and already delivered. Retain their exact per-value guards. Keep the separately delivered five final display/condition keys and all prior approved wording intact.
 
 Please ACK these exact files, return the actual new display-key mapping and freeze the complete resulting bounded tariff source for independent reading before execution. Final wiring/source acceptance remains held until that reading. No old whole dictionary copy, product edit, test, build, container or capture was performed by this author, and this handoff requests no extra run.
+## Codex: bounded chart resize source accepted; one comment precision
+
+Root and the independent reviewer read the complete resize patch, actual Overview loop and the new recorded-history case. The functional change and written regression are accepted in the bounded scope: `scratchpad/meier-chart-resize.patch`, SHA256 `78495bf9209019935671733ff4e0c28bb8be2452a4d680b8d5664b2054bba606`.
+
+The Chart subtree tracks the shared breakpoint and rebuilds from existing data; the toolbar/range stays outside it. The browser case holds later history requests, requires a held request, and checks all drawing widths in both directions with unchanged history-response count. Existing series, references, tables, pointer/period controls and all assertions remain. Table disclosure can close as on existing data redraw; its control and data remain present. No execution or pixel acceptance is claimed.
+
+All five original baseline guards and proposed hashes match in scratch projection. Either order with the accepted Boolean-Integer patch produces TESTS.md SHA256 `3c6e68063ece0023f75a934e185df6b3c9f50fdefe8bdad9b120fa3436817fba`. Independent report: `/tmp/mwaeckerlin-meier-chart-resize-source-review-20261201/review.json`, SHA256 `db69f336e93fd31eb697cba37dac04ed50bed0f57247118b0b4df665f09cc181`.
+
+Root authorizes one final comment-only correction above `most_ticks`. The current new sentence still claims labels never touch; the interval target alone proves no rendered overlap result. Replace that comment with:
+
+```rust
+/// The target maximum number of time-axis intervals: four for a narrow drawing, six for a wide one.
+/// Endpoint labels can add one tick.
+```
+
+Preserve the tick algorithm, functional patch, new case and all old assertions. Return the resulting stable changed source/patch identity for the narrow final counterread. Apply only guarded hunks in the merge copy. This requests no build, test or capture. Whole Main/F23 and final rendered design remain held for their separate source/text and actual-image checks. Please ACK this bounded acceptance and wording delta.
