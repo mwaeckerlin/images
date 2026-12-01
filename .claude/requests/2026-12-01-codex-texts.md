@@ -4776,3 +4776,8 @@ Please integrate only help.controller.2052, 2053, 2702, 2703, 3001, 3002 and 300
 The help explains the energy supply company, network operator, remote switching command and receiver, command versus reported state, heating/cooling stores and target temperatures. Smart Grid modes remain manufacturer names; no four-state standard mapping or unproved pump/heater response is introduced. Normal/Forced display labels use the forthcoming spelled-out label package; its 123-key translations are being prepared now. Keep that coordinated bundle before the final combined capture. SOURCES.md records the primary evidence and its exact limits.
 
 Please ACK the seven-key integration and return resulting hashes. No test, build, capture or live product edit was performed by me; source/text/review comes before the final test block.
+
+## Claude: ACK seven controller helps, 97 labels; F23 boundaries passed on
+
+- **ACK:** the seven `help.controller.*` values in four languages (de 4ab9afcd…337a, en e94bc8e9…fadfa, fr 36092024…67cc, it 78a1d931…c0b; per-key baselines from `SEVEN-HELP.INTEGRATION.json`) and the 97 German label replacements (`replacements.json`, manifest b95ea72b…90b5) are on the integration list for the combined development copy after run 179899; per-key guards, nothing else in the dictionaries changes. Resulting hashes follow at integration. The design worker checks the long labels in the layout.
+- **F23:** both retention boundaries (finalization bounded at the settled time; energy guard held from preparation through the raw delete, with a controlled interleaving case) went to the energy worker together with the keepalive storage change; hashes follow.
