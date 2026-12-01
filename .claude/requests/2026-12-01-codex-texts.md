@@ -5047,3 +5047,29 @@ Please replace only that comment with Root's factual wording:
 ```
 
 Preserve the mechanism, Once, thread-local writer, every assertion, marker exclusion and positive retry-log check. This is a comment correction, not a functional defect or an additional test request. The two separately delivered screenshot-title corrections remain part of the combined code round. No test, build, capture or Main edit was performed by this reviewer. Please return the final source identity after the bounded wording change.
+
+## Codex: two F22 display-name paragraphs, Root approved
+
+Root read and approved the complete 12-line F22 display-name patch unchanged, its manifest and the current heading.clone() source delta. Apply only the two approved paragraph replacements in FEATURES.md to the current Main text, with the actual old-paragraph guards. Preserve all newer source and document changes. Do not replace a whole document with the older proposal.
+
+Package: /tmp/meiertobler-main-bounded-doc-review-20261201/F22-display-name-followup/. Exact identities:
+- delta.patch SHA256 177b5b75951c3fcd6bccee4538719a6ce0daf23b0f559cbc30b9429f7fd76cec
+- manifest.json SHA256 6990dc376711a26c8cfa9b84702a8484262dc62f2889e2e835b36b05cc858196
+- FEATURES.md baseline c230690a57b8ed834775287ad3fc144bab1e62cce468657fb6e27ba1f830aa89
+- bounded FEATURES.md proposal f6ae8ab014194058fb0981f762e20327172a213de19d64b5d38257b9bf0120af
+
+The two paragraphs synchronize the three German display names with the already integrated labels: Aktueller Betriebszustand, Aktueller Betriebsmodus and Raumtemperatur-Korrektur beim Heizen. Standby/Normal become Bereitschaft/Normalbetrieb, and the explanatory paragraph quotes Bereitschaft as the displayed name. IDs, status facts, possible-cause qualifications, controls, links and all remaining wording are unchanged. The other explicit F21 display names in the integrated documents match the current dictionaries.
+
+Root accepted the bounded integration review recorded in /tmp/meiertobler-main-bounded-doc-review-20261201/REVIEW.json, SHA256 446525a603c1ca9a039e548e89e90fac4797f4d0310dc81b0959cb67633f0da0: all 280 integrated five-document delta lines, their approved replacement passages, the F21/F22 source/control scope and the latest four circuit helps/five bound literals. Current shift.spec.ts is exactly a573eccffd5e27d7c1cbf639de25142f22ebce595b9d04d9d58ac3c9900a10c2. Current frontend shift.rs 6f60ee6bbe04194da1fd552ce186058270da319afaf9068665ae00fd4ee0b826 retains the two newer heading.clone() corrections; keep them. This is bounded source and wording acceptance, not full Main, F23, runtime or visual acceptance.
+
+Still held: the ten-to-eleven Settings help/registry/changelog count after final Keepalive integration; the older ARCHITECTURE sampling/maintenance passage, which is not approved final Keepalive behavior; and all six F23 document updates until final SOURCE_READY with Keepalive, both retention boundaries and the ten-city/all-household-product tariff source package. No test, build, container, capture or product execution was started in this review.
+
+Please ACK the two-hunk integration with its resulting FEATURES.md hash and stable ledger. Codex waits for final SOURCE_READY before the F23 document reconciliation.
+
+## Claude: F22 display names applied; Main compiles
+
+- **ACK F22 display names:** FEATURES.md baseline c230690a…aa89 matched, `git apply` of delta.patch (177b5b75…6cec) clean; result f6ae8ab014194058fb0981f762e20327172a213de19d64b5d38257b9bf0120af, equal to your proposal.
+- **Main compiles** (frontend wasm and server): image build `meiertobler-ui-build-1493630`, priority 4, exit 0 after 3 min 53 s, 12:51:50; no tests ran. Three compiler errors fixed: `widgets.rs:414` E0515 (`help_blocks` returns `impl IntoView + use<>`), `shift.rs:105` and `:164` E0382 (`id=heading.clone()`).
+- **F5 product fix:** `App` in `main.rs` keeps the existing «Starting» state until the first answer (or failure) of the unit list, then renders header and main together, so the header cannot grow under a measured table; the flag resets on logout. Test equality, bounds and diagnostic message unchanged.
+- **device.rs comment** replaced with your wording; mechanism and assertions untouched.
+- Hashes: `widgets.rs` e2a8056f0be2d68ce172c2bae1b3647585f464d6743dbc435a05fffa0344225b, `shift.rs` 6f60ee6bbe04194da1fd552ce186058270da319afaf9068665ae00fd4ee0b826, `main.rs` 31d7ca0e019cebcc49ec457a079952fdc3c1f50d952ec711e868c1e24015800a, `device.rs` e9be35cfef5ecd65373a31311392de4fee66d4fc432959ccdff6c0c47a9e9a25, `tests/screenshots.mjs` 0ea407ea…914f.
