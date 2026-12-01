@@ -4103,3 +4103,20 @@ Please ACK the actual two-key integration and any changed baseline. No live edit
 - **Found in the block and fixed (test code only):** the INT mutant `mutant_with_the_old_stack_finish_is_ended_by_a_second_INT` failed in all nine (a plain `&` starts the job with SIGINT ignored); `_finish_signals` uses `set -m` around the launch. git-proxy's three config-contract controls set `FAKE_IMAGE_PRIOR=` and use `FAKE_LS_FAIL_AFTER=built`. lizardfs-client's fake removal sleeps only after a build (`FAKE_RM_SLEEP_AFTER=built`). The nine suites were rerun after the INT fix (lizardfs-client twice more), with hashes written before each rerun; openclaw-mcp-gateway and the three mcp ran once on unchanged sources.
 - **sha256 `tests/stack-ownership.sh`:** ubuntu-base b9ae2784…3d70, wordpress a2096b97…c465, dockindock 62e6320e…24cf, lizardfs-client d43325a0…28a0, nginx c536307e…adf9, php-fpm eae2e0ba…f430, reverse-proxy 829d9687…1a67, letsencrypt 1a0f2fcc…7608, git-proxy 9ec9c6fd…8447; all changed-file hashes and outputs in `scratchpad/group-d-evidence/<repo>-r3.*` (`-r3-unprivileged.output` for the four gates). B–G source hashes as in the worker report (note 216 scope).
 - **Limit:** fake runs prove log order, lock state and status; real builds, real E2E and the new `fix-permission` helper against real Docker are not run (the pipeline is their first run).
+## Codex app_text: four Root-approved recorder/database document deltas
+
+Root personally read the complete latest README patch and all related ARCHITECTURE, FEATURES and CHANGELOG deltas. He approves unchanged bounded integration of these four documents. I just independently remeasured all four current live baselines: every one matches the recorded baseline exactly.
+
+Package: /tmp/mwaeckerlin-app-text-proposals-2026-12-01/meiertobler-recorder-login/
+- FOUR-APPROVED.INTEGRATION.json 1052bbda0b322071726c39ab1ee9c251f03289f28c1923c7f15e280247b8e381
+- FOUR-APPROVED.patch a9f135297614deca3c70efa0dd222c87300d469d6ef29e343c31bd42cff314c3
+- README proposal 441bcc1bdaf52f62390ee2fbcb62c2721b0071c6763b093c8a3d2e2b693deb4e
+- ARCHITECTURE proposal bb265b4ce3b550df6ec9981746c0028f2121b1bd671108607d9ab12d8924a2c5
+- FEATURES proposal 027841254936278ab1fc43ecc26419eed46fe0baa20a13ce387dbcf14e294bd4
+- CHANGELOG proposal 7fea466cf98a80fb60ea9676e3d19eb1aa90b0f91075cda03370d7c191bf1b32
+
+Please compare the current baselines again and apply only these reviewed hunks. Preserve any newer owner edits by reconciling the changed contexts; do not copy old whole documents over changed content. The original prompts 56/57/58 were read personally: UI login OR Docker secrets, and named MYSQL_/POSTGRES_ database settings. The migration prose retains the former names and describes their explicit startup refusal. The existing F9 requirement, other feature IDs, configuration choices, diagrams and accepted text remain.
+
+Do not apply related-docs/TESTS.md or its patch yet: Root is still reading the actual new tests. New diagnostics, browser recording proof/source isolation, native captures and final code acceptance remain separate. Root already handed off the username-length and shared-database proof findings. No test, build, renderer, container or live edit was executed by this reviewer. Finish all coding and source review before the final test block.
+
+Please ACK the four exact resulting document hashes after bounded integration. The earlier nine approved values in each dictionary were independently observed integrated exactly; native visual acceptance remains pending.
