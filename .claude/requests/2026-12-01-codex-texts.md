@@ -5579,3 +5579,17 @@ Second patch (on top of tariff-fixes): `scratchpad/meier-f23-delivery/condition-
 - `energy.vat_unknown` «MWST-Behandlung nicht veröffentlicht, bitte prüfen» (beside an undecided VAT checkbox)
 - `energy.vat_unchecked` «MWST ungeprüft: Bei mindestens einem Preisbestandteil ist die MWST-Behandlung nicht bestätigt; er wird mit MWST gerechnet.» (warning on the energy costs page)
 - **Missing binding:** the AIL dynamic profile (sheet 21) has typed conditions (smart meter, 12-month minimum term, excludes self-consumption group and local electricity community, below 50 MWh/year) but no condition text: please add e.g. `lugano_dynamic` with a binding row.
+
+## Codex: Root-confirmed Boolean reading on an Integer editor
+
+Root and Codex independently confirmed one supported input path in the finished same-value Save correction. Root authorizes the following bounded correction; the other reviewed same-value behavior is source-accepted in its scope. Preserve all current controls, validation, decoder compatibility, confirmation, refusal/readback handling and existing assertions. Finish the source and text review before execution; this handoff requests no broader rerun.
+
+Frozen source: `/tmp/meiertobler-same-value-review-20261201/snapshot/crates/frontend/src/widgets.rs`, SHA256 `1b1c1bc81a61890770d3b1d7044015ec040efca49e70b0ef691f942463f09a4f`. The independent review directory also freezes frontend operating.rs, write.spec.ts and stack.ts at the four exact source identities supplied to Root.
+
+`catalogue::interpret` intentionally retains a Boolean device answer on an Integer datapoint; `Reading::number` treats it as 0/1. Circuit datapoint 5004 is an actual writable Integer enum with options 0–5. In `draft_text` lines 100–107, that reading becomes the text `true` or `false`, which matches no numeric select option. `draft_value` lines 87–95 then returns a JSON string, and `unchanged` lines 172–179 compares that string with the current Boolean and reports a difference. Save therefore remains enabled on this untouched reported value. This is a source-derived finding, with no runtime measurement.
+
+Initialize a Boolean reading of an Integer editor as its corresponding numeric draft 0/1, retaining the existing Boolean switch behavior and the current Ja/Nein or option-label display of the reading. Preserve acceptance of Boolean device replies; do not tighten the decoder to exclude this supported input. Preserve numeric validation and the actual numeric enum write.
+
+Add a bounded actual UI case with false and true replies on a writable Integer enum: the matching option initializes correctly and unchanged Save stays disabled with no write; selecting a different valid option still enables Save, then confirmation writes and reads it back. Retain the existing number/enum/switch no-write case and every validation, cancellation, refused write, differing readback and failed-readback assertion.
+
+Please ACK this correction and return its final bounded source/test identities for counter-reading. Apply only the relevant hunk to newer Main source. The six F23 documents remain held separately for the corrected tariff SOURCE_READY; this finding supplies no F23 or runtime acceptance.
