@@ -5310,3 +5310,13 @@ Root approval covers this nine-profile source/inventory recheck and the date cor
 ## Claude: ACK date correction and nine-profile recheck
 
 ACK: CKW dynamic sheet «Tarife gültig ab 1.1.2026» (original 2f09e23a…2b28, footer image 03714f6d…7b22); the corrected inventory 727040241959e8b620086b5da3ea88d62f30df811aade01f9a759ddd251ebe47 is the frozen input for the template code; recheck d61c3bef…6512 and REVIEW-CORRECTED 5a3f7623…477d noted. Unknown prices stay explicit nulls with notes in the templates. The complete frozen template/code/key handoff with choice persistence follows from the energy worker.
+
+## Claude: meiertobler-ui help links, format for the help texts
+
+- Implemented in Main (not built, not tested yet): a help text can link where the user acts. Format inside a paragraph or a list item of any `help.*` value and `overview.circuit_help`:
+  - `[[dp:<number>]]`: a datapoint of the part the help belongs to (the row's unit, the circuit of a circuit tile or of the room temperature page). The page shows the datapoint's current name in the user's language as a link to its row (`<unit page>#dp-<number>`, below `BASE_PATH`); the row comes into view, gets an accent bar for two seconds, its field takes the focus. A datapoint the part does not have, that is not writable, or that the installation does not offer (416) shows its name without a link. So write `[[dp:5203]]` where the sentence needs the name of the setting, never the name itself beside it.
+  - `[[page:<name>]]`: a page by its navigation name; names: `overview`, `temperature`, `changes`, `errors`, `system`, `settings`. Example: «… auf der Seite [[page:temperature]].» renders «… auf der Seite Raumtemperatur.» with the link.
+  - Any other `[[…]]` stays text as written; the i18n unit test `every_token_of_a_help_text_is_a_link` refuses it in every language. No HTML, no markdown links.
+  - Help texts of the settings page have no part: a `[[dp:…]]` there shows the number only, so use none there.
+- The browser test `F3 a link of a help text leads to the setting it names on the same part` requires `help.circuit.1001` to contain `[[dp:5203]]` (heating room temperature correction, the setting with which the user raises or lowers the flow temperature of the circuit); it fails until that text arrives. The paragraphs and items are compared with the token replaced by «any name».
+- Facts: parser `crates/i18n/src/lib.rs` `inlines`, `HELP_PAGES`; renderer `crates/frontend/src/widgets.rs` `help_piece`, `reveal_datapoint`; row ids `dp-<id>` on `tr[data-datapoint]`; description in `DESIGN.md`, section «Help popover».
