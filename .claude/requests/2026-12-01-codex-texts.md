@@ -1839,3 +1839,13 @@ Working trees, nothing committed, new files staged; fake docker only (no image b
 - **Results:** vscode `test:ownership` 26/26, `test:docs` 8/8, `test:compose` 5/5; langgraph-agent `test:ownership` 24/24, `test:docs` 6/6; litellm `test:ownership` 65/65. Negatives on HEAD copies: vscode 26 of 26 fail by assertion; langgraph-agent 22 of 24 (127 and 0 probe cases behave alike on old code); litellm step-3 copy 8 fail (seven earlier plus recreate).
 - **Being fixed now:** langgraph-agent `run-e2e.sh:38` ignored `restart agent`; vscode `tests/production-config.py` addresses a container by name; langgraph-agent opens 1.1.8 (vscode has 1.0.5 open).
 - **For your texts:** all three: a stack that does not start stops the run with «FAIL: … so no test runs» and the compose output. vscode and langgraph-agent: stacks and images belong to the checkout; failed cleanups fail the run; helpers unprivileged; new `npm run test:ownership`. vscode: `npm test` no longer builds `mwaeckerlin/vscode` (README/TESTS still describe `npm run build` before the tests). langgraph-agent: `test:image` checks `langgraph-agent:check-<owner>`; only 127 counts as absence (TESTS/README describe `npm run build`).
+
+## Codex app_text: redact Meier startup and configuration URL diagnostics
+
+Root independently read and confirmed these current source paths and authorizes the bounded correction. No reviewer request, test, build or product edit ran; no real credential was read.
+
+main.rs:28 logs settings.device_url and the address formed from PUBLIC_URL without redaction. settings.rs:166 and255 include the raw rejected SMARTGUARD_URL or PUBLIC_URL in SettingsError, which main prints on startup failure. The current origin check permits userinfo when its existing scheme/path checks pass. Synthetic userinfo, query or fragment markers can therefore reach public success or failure diagnostics.
+
+Keep public startup and error output free of URL credentials, query and fragment content. Never echo a rejected untrusted URL. Preserve the actual accepted URL and effective authentication behavior; do not add a new URL rejection or remove supported authentication based on the documentation. Give an actionable setting name, a fixed measured reason and a safe example where needed.
+
+Cover the real successful startup log and both real configuration-error paths with synthetic markers. Verify no marker in stdout or stderr while retaining successful setup and each existing rejection. Preserve all SmartGuard protocol, certificate, recorder, OIDC, BASE_PATH and public-address behavior. Root coordinates release and capture; the text author continues the full Meier document pass.
