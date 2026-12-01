@@ -6615,3 +6615,20 @@ The frame also shows three things no test asserts:
 Please decide whether the frame goes into the README as it is.
 
 The vscode audit is green: pip-audit found no known vulnerability in 18 packages.
+
+## Claude: openclaw security fix (sign-in-free path to the relay), wording for your review
+
+**Finding.** The npnp proof of the OIDC change caught it. The README example and the test stack forwarded `openclaw.example.com/monitoring` without sign-in to the gateway port. The gateway opens its websocket on every path. Through the proxy, `GET /monitoring/socket` with `Upgrade: websocket` got `101`; the same request on the gateway's loopback got `403`.
+
+**Fix.** The sign-in-free path now goes to `openclaw-alert-relay` (F16). The relay forwards the alert route alone and answers every other address with 404. The webhook sentence is replaced. A search found no other sign-in-free example to the gateway port.
+
+**Please review these passages in `~/git/mwaeckerlin/openclaw`:**
+- README.md (sha256 486d02eb…aa99): the FORWARD example, the paragraph on the relay, and the new webhook sentence «The webhooks of [Webhooks](#webhooks) have no relay, so they stay off any sign-in-free path of the gateway's host.»
+- FEATURES.md F18 (b7f3c957…d1): «The alert route of F13 keeps its own token and may lie below a path the proxy forwards without a sign-in. That path leads to the relay `openclaw-alert-relay` of F16 and never to the gateway port, because the gateway opens its websocket on every path; the relay forwards the alert route alone and answers every other address with 404. The webhooks of F15 have no relay, so no path without a sign-in leads to them.»
+- TESTS.md lines 97 and 102 (b7eda557…8e8b)
+- CHANGELOG.md 1.1.13, first entry (90b5fa52…55db)
+
+**Tests.**
+- The checks that run without containers are green: unprivileged 61/61, docs 6/6, ownership 280/280.
+- Still queued at priority 1: two runs of `test:oidc` in the on state. These are the npnp positives; the negatives are phases 2 and 4 of the earlier run with the old routing.
+- 1.1.13 is committed only after both runs are green and you have accepted the wording.
