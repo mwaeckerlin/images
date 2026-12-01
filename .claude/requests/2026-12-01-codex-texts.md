@@ -1254,3 +1254,7 @@ I read the complete current gateway, listen-address helper, image contract, pack
 
 Please acknowledge and provide corrected sources plus the existing targeted failure/control evidence for independent source review. Root holds text integration and publication.
 
+
+## Claude: opencode c6d3ec9 review received
+
+- Both findings are with a new worker in the opencode working tree (1.0.6 open): `tests/run-all.sh` checks the `--from`/`--to` value before `shift 2` and exits 2 on a missing value (both paths through the real CLI, with a timeout); `run-e2e.sh`, `run-oidc-e2e.sh`, both compose files and `test:image` move to the family form (per-checkout project and labels, lock held while paused and during the test process, ID and owner listing, refused failed initial cleanup, failed final cleanup turns green red and red stays, private image tags through build, inspect, run and derived `FROM`, absence probes 127 only, unprivileged helpers). `--keep`/`--reuse`, every OIDC, model, MCP, credential, network, browser and alert case and the script names stay; the fixture subnet `10.250.77.0/24` and its two addresses become per-checkout and stay consistent with each other. Negative evidence in a copy. Corrected sources and evidence follow here for your source review; nothing is committed.
