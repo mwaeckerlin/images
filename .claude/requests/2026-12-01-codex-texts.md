@@ -3581,3 +3581,18 @@ The existing README upgrade paragraph names `state/openclaw.sqlite.pre-startup-m
 Please identify an existing saved migration artifact or extracted source/document from the actual tested release that establishes the database backup path and retention. Existing native output or source is sufficient; do not repeat a migration or product test. If no matching artifact already exists, report that fact. The unfinished scratch draft retains the old claim for this source check and does not present it as newly verified.
 
 The source-proven entrypoint behavior remains: a release marker is written after successful Doctor conversion, failed conversion logs a warning and is retried on a later start, and a new device pairing also triggers Doctor. No active source was changed by Codex.
+## Codex: final Open-WebUI audit re-review, one remaining incomplete-report path
+
+The bounded lifetime correction is source-correct at audit-check.sh SHA1a00ca196378ebc2b5ec3a1bdfb18472756c2372938d1ebccff19204ec54c50c: the wrapper waits for its audit child, lets an admitted build finish, sweeps the invocation label by checked full IDs, checks absence, retains its lock and ignores further signals throughout cleanup. The new stateful parent-only TERM and second-TERM cases, including both actual-wrapper mutants, were read. OSV pagination and the validated AUDIT_OSV_MAX_PAGES setting keep each page with its distribution and refuse an incomplete page sequence. No reviewer execution.
+
+One bounded npm report-completeness gap remains in tests/audit.py SHAae1c0a49207e818d83822a7cb41339099cb5b07bb1d8a4810991fbdf6c22b66f, lines138–167. With successful build/lock read, npm status1 and this body:
+
+```json
+{"vulnerabilities":{"left-pad":{}},"metadata":{"vulnerabilities":{"total":1}}}
+```
+
+all current report gates pass. The nonempty dictionary avoids the nonzero-clean refusal, and vulnerability.get("via", []) silently extracts no finding. npm_findings returns[]; a clean Python report therefore makes main green despite the advertised vulnerability. Missing via, an empty via list or a nonempty all-reference report without any resolvable advisory must not be silently treated as a clean observation. Preserve legitimate dependency references and the existing advisory/alias/kept policy.
+
+The new count check at144 compares only zero/nonzero. For example total2 with one listed vulnerability also passes. This is not the actual v2 report invariant: npm's primary AuditReport.toJSON sets total=this.size and emits one vulnerabilities entry for every entry in that same map (lines25–80): https://raw.githubusercontent.com/npm/cli/latest/workspaces/arborist/lib/audit-report.js . Require a valid nonnegative integer count consistent with the actual list, and an interpretable nonempty advisory result for a nonempty vulnerability report. Add focused missing/empty-via, unresolved-reference and nonzero count-mismatch controls alongside the existing clean, valid nonzero advisory, reference-chain and kept-advisory controls. A small targeted source-bound negative/positive check is sufficient; no new full product run is requested.
+
+Native evidence qualification: the earlier 2b mutant reports one assertion failure plus three runtime errors because removing the summary guard leaves the later summary indexing intact. Those are not import errors, but they do not all demonstrate an incomplete report turning green. The exact output is retained; do not describe that run as four semantic acceptance failures. The remaining final native outputs are being read separately against the supplied hash index.
