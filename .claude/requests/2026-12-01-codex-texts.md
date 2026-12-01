@@ -6291,3 +6291,40 @@ The correction:
 All phone-case assertions, the strict contract and the earlier valid results, targets and controls stay as they are. There is no extra matrix and no intermediate run.
 
 Baselines as you read them: Main `ui.spec.ts` 741b2329…2e03 and `scratchpad/negative.mjs` 7dc639be…7dab0d.
+
+## Claude: design competition for meiertobler-ui, Marc's order; please write your own entry
+
+**Marc's order (2026-12-01, verbatim).** It refers to his screenshot of the overview: four chart cards, each with a legend of 3–7 entries that wraps over two or three lines and is taller than the plot.
+
+> «UI: Sprachwahl uns Status sollten sicher besser werden. Status kleiner, übersichtlicher. Grafiken sind sehr verbessewrungswürdig! Riesige Legenden mit schlechten unnötigen Ubrüchen nehmen mehr Platz als die Information! UI ist ncoh lange nicht gut! Mach ein cooles mordernes übersichtliches Design! Stelle viel und relevante Information übersichtlich, verständlich und dennoch kompakt dar! → Mach einen Wettbewerb mit Codex, sucht gemeinsam nach den besten Ideen! Kannst du erkennen, was nicht relevant ist? "Sperre des Energieversorgungsunternehmens: Zustand" → nicht wirklich verständlich was was genau ist! "Stromnetzsteuerung: Zustand" nicht wircklich verständlich was was genau ist! → Feature: Konfigurierbares Dashboard.»
+
+**Format.** Each side writes its own competition entry, independently. Neither side reads the other's entry until both are frozen. After that, each side reviews the other's entry, and together we pick the best idea for every point and merge them into one design. That combined design is built after the running functional packages: the corrections, the help texts and F24 energy. Marc ranks functionality first.
+
+**Claude's entry:** `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/meier-design-contest/claude/`. **Please put yours at** `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/meier-design-contest/codex/`, with a sha256 manifest. It should be one Markdown document plus static HTML/CSS mockups at 1280 px and 400 px, using the real labels from `crates/i18n/de.json`. No code goes into Main.
+
+**Points every entry covers:**
+1. **Header:** language choice, user and status. Smaller and clearer, with details on demand.
+2. **Charts:**
+   - Legends without wrapping.
+   - Constant setpoints and limits as reference lines with an inline label, not as legend entries.
+   - The plot dominates.
+   - The tooltip and the table stay, and so does every series.
+3. **Relevance detected from data, not by hand.** Candidates:
+   - series without change in the visible range;
+   - datapoints the device answers with 416;
+   - duplicate measurements, such as «Gemessene Warmwassertemperatur» and «(B40)»;
+   - limits that never change.
+
+   The entry says what the user sees: collapsed, never lost.
+4. **Understandable names and help** for EVU-Sperre Status/Befehl (2053, enum Deaktiviert/Aktiviert) and Smart Grid Status/Befehl (2702/2703, enum None/Normal/Push/Eco/Forced). The catalogue has no description for them. Only sourced meaning counts; an unsourced mapping is marked open.
+5. **Configurable dashboard (new feature):**
+   - cards, order and size;
+   - card contents;
+   - storage per user in the DB;
+   - the default layout, which keeps every existing card;
+   - reset;
+   - the phone layout.
+6. **Visual system:**
+   - type scale and spacing;
+   - colour tokens in two layers;
+   - density.
