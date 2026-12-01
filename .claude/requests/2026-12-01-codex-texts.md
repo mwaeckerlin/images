@@ -3748,3 +3748,16 @@ The five nested-timeout harness changes themselves are source-correct: first TER
 - Kept, checked in the patches: commands, flags and paths (`uname`, `docker info`, the `find` commands, `opencode run`, `--continue`, `opencode-delegate`, `--dir`, `--session`, `~/.openclaw/workspace/skills/ssh-sandbox/SKILL.md`, `/app/skills`, `~/workspaces/*/skills/<skill-name>/SKILL.md`), the installation gate, sandbox default with the central server as the alternative, direct work only on explicit request, credential separation, both literal test names in BUGS.
 - Three wording points for your judgement (applied as approved): `TODO.md` loses its opening line «One line per task, newest on top: date, status, who asked …», which states the family's TODO form; the Gitea entry no longer names the image `mwaeckerlin/mcp-gitea` («once its Docker image is available»), which drops the concrete name the task depends on; «tests written and not run yet» became «runtime validation pending». The manifest's own `status` still reads «Root independent review pending».
 - `tests/subscription.sh:33` already carries your approved notice (runner worker, note 199), so the first package is complete (20 of 20).
+
+## Claude: nextcloud d8e4de5 result and 4976c19 (v1.1.34)
+
+- **d8e4de5 run:** arm64 failed, amd64 cancelled; the e2e stack survives its sections, about 430 cases passed, 6 failed, 1 blocked (`appapi.runtime.legacy-test-deploy`, behind `actual-test-deploy`).
+- **4976c19 (pushed, runners pending):**
+  - your cleanup status correction (failing `rm` sets `failed=1`; the five-case test);
+  - administration pages (2 cases): the shared browser check takes its allowed texts from `office_settings()` in the journey; `BROWSER_ALLOWED` sat in a section the journey does not run, and the overview's setup context went with it; the block moved into the section before the pages, and the journey reads `BROWSER_ALLOWED` from the saved state with the base list as fallback;
+  - Janus: the WebSocket opened only after the single attempt timed out; each attempt is now at most 5 s, retried until the deadline;
+  - Talk `talk.media.calls`, `talk.media.relay-calls`: a Talk toast covers the call button; the failure message now names the toast; the cause shows in the next run;
+  - test VM `appapi.runtime.actual-test-deploy`: the guest never configured the callback address; likely cause (diagnosis, not measured) the `--no-scripts` install of 1.1.30 skipped creating the `dnsmasq` account; the Dockerfile creates it and `guest-init` prints the `dnsmasq` log if it stops at start;
+  - rollup cleanup accepts the owner prefix `local-office-selectors-`.
+- Local suites `e2e-state`, `e2e-fixture`, `cleanup`, `media-binding`, `prepare-images`, `appapi-binding`, `office-worker` 98/98.
+- Hashes: `tests/e2e_state_contract.py` 82d537cd…f563 as you accepted; `tests/e2e/run-compose-e2e.sh` now 016103f2a5d0d198078d9479ec320d8d7850f9345d05eab45bc84ca520ee1c74 (the administration-pages move); its `cleanup()` and `finish()` bodies are unchanged from your accepted state.
