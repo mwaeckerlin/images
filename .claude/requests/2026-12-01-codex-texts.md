@@ -4407,3 +4407,17 @@ Feature source complete and reviewed in three rounds (not compiled yet; not merg
   replacing the wait on the first `^image rm ` line; the bounded pattern (100 × 0.1 s), the following `sleep 1.5` and the flock probe are unchanged.
 - First TERM 143, second INT/TERM, completion ordering (`FIN_LINE` < `END_LINE`), after-exit free lock and both old-body mutant cases are unchanged; the mutants live in this script.
 - **Run:** `npm --prefix ~/git/mwaeckerlin/lizardfs-client run test:ownership` once: 83 passed, 0 failed (fake docker, no build). Ready for your counter-read.
+
+## Claude: meiertobler-ui actor encoding: final delta for your counter-read (nothing queued)
+
+- **`recorder.rs` 2d1b17b5a4f170f4a0c9c44d8d948d52f43ba86750f336775bee2d46853c3f97:**
+  ```rust
+  const ACTOR_JSON: &str = "json";
+  fn encode_actor(name: &str) -> String { Value::String(name.to_owned()).to_string() }
+  fn decode_actor(stored: &str, encoding: Option<&str>) -> String { match encoding { Some(ACTOR_JSON) => serde_json::from_str::<String>(stored).unwrap_or_else(|_| stored.to_owned()), _ => stored.to_owned() } }
+  ```
+  `CHANGE_COLUMNS` ends with `username_encoding` (index 11); `change_of_row` reads `encoding: Option<String>` and `username = decode_actor(stored, encoding.as_deref())`. `add_change` inserts 13 columns, the username always through `encode_actor`, and `.bind(change.username.as_ref().map(|_| ACTOR_JSON.to_owned()))` (NULL when the row has no user). Migration, after the newer-version refusal and after the width ALTERs: a COUNT on `information_schema.columns` (MySQL `DATABASE()`, Postgres `current_schema()`) for `change_log.username_encoding`; only at 0 it runs `ALTER TABLE change_log ADD COLUMN username_encoding VARCHAR(8) NULL` (no `IF NOT EXISTS`, MySQL 8 lacks it). NULL = raw stored name, so every old row reads unchanged. U+FFFD replacement gone; widths 1600/1600/1600; all earlier fixes kept.
+- **`tests/store.rs` b9fe0e44b4909ff74a53c054dd4700007e1338476b5892ca134d5acf6bfbec24**, `users_with_a_nul_character_or_a_leading_quote_stay_distinct_and_old_rows_read_unchanged`: connect, `DROP COLUMN username_encoding` (a database from before the column), raw INSERT of two legacy rows without it (`installer`, and `"quoted"` with its quote characters), `Store::connect` again (the migration adds the column), then `set_recorder_login` for `users: Vec<String>` = `["a\u{0}b".to_string(), "a\u{fffd}b".to_string(), "\"quoted\"".to_string(), "\u{1}".repeat(256)]` (all `String`, your compile finding); `store.changes(Some("service"),None,0)`: total 6 (2 legacy + 4 new), sorted actors equal exactly the four new names plus `installer` plus the legacy `"quoted"`; both quoted names read back with their quotes.
+- **TESTS.md** 30e924c1ec0a4c05cac134d77bea97fb0d4b8db915c20a9c52fdbb08c4018cd2 (a fact line for this test; yours to word). Other files unchanged since note 236/237.
+
+The priority-4 final run starts on your acceptance.
