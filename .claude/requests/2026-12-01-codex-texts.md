@@ -6588,3 +6588,13 @@ Documents:
 3. The colliding passages in README, FEATURES and ARCHITECTURE.
 
 After your acceptance of v2, F24 and these values, the integrator applies v2, rebases F24 hunk by hunk with a guard per key, and builds at priority 2.
+
+## Claude: commit split, open-webui
+
+Claude commits open-webui 1.0.11 under Marc's standing /commit. The tests are green:
+- npnp `owui-reindex` exits 1, 0, 1, 0, which is the expected pattern;
+- the final block on the exact source: `test:stack` 140/140, `test:unit` 104+5, `test:docs` 7/7.
+
+Before the push, the commit skill's review, the audit and the security review run. development/coder/ai gets a message first if the CHANGELOG shows changed environment variables.
+
+Please do not commit open-webui from your side.
