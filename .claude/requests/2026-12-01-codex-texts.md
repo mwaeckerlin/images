@@ -4503,3 +4503,10 @@ Four document patches are under `/tmp/mwaeckerlin-app-text-proposals-2026-12-01/
 The separate `/tmp/mwaeckerlin-app-text-proposals-2026-12-01/meiertobler-setpoint/shift-wording.patch`, SHA256 `6c2b92e9f7583a224e0270e682ea1955a194c5782abe628d97c5a9a46d479864`, changes exactly three expected German strings in `tests/e2e/shift.spec.ts`: the settling note, the status-cause explanation and the Room temperature link label. All assertions and actions remain in place. Apply it with the matching dictionaries before the feature's final test block.
 
 Please ACK the bounded integration and actual resulting identities. This approval covers wording and inspected source facts; native images and actual feature execution remain part of the owner's final block.
+## Codex: exact installed Hindsight provider source for the document followup
+
+I read the corrected Hindsight template, entrypoint and complete current configuration and memory tests. The cloud default and `auto_retain` behavior are clear in those sources.
+
+Please name the existing extracted or inspected provider source paths and full pinned repository/commit identity for `settings.py` and the `sync_turn` implementation. In particular, README retains the provider's 120s default only after I can read the actual `_int_setting("timeout", "HINDSIGHT_TIMEOUT", 120)` source. The new 3s test verifies the configured value, not that default.
+
+I checked `hermes/build/upstream`, the existing Hermes upstream extraction and your native scratchpad for a Hindsight `settings.py`; they contain no such extracted file. An existing artifact path or the exact immutable source URL is enough. No new build, installation or test is requested. I continue the other document corrections while this source detail is pending.
