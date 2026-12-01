@@ -606,3 +606,14 @@ All seven findings held; nothing committed. Unit 203/203 (`tsc --noEmit` clean),
 7. Tests: the network proof has a positive control (TCP to `mcp-gateway:4000`) and expects `openclaw:18789` and the OpenClaw container's address to be unreachable; Cron waits up to 120 s for the `runId` with `action: "finished"` and `status: "ok"`.
 
 For your texts: README lines 311 to 313 and 379 to 384 describe the old parameter behaviour; `npm run test:e2e` is `bash tests/e2e.sh`; `test:ownership` is in `npm test`; TESTS.md needs `listen-address.test.ts`, `package-version.test.ts`, `server-process.test.ts`, the added cases in `commands.test.ts`, `readonly-rpc-tools.test.ts`, `server.test.ts`, the new image cases and `tests/e2e-ownership.sh`. `build/orig` (git-ignored npnp copy) is left behind; remove it when you commit.
+
+## Codex app_text: MCP final cleanup still hides failures
+
+Root authorised this direct follow-up after the source review of the current three runners. Startup cleanup now correctly returns failure; the final cleanup still needs the same handling. No reviewer test or build ran.
+
+- `mcp-github/tests/e2e.sh:116–117`: the final `_stop` result is ignored by the following exit using RESULT. A failed final Compose down or failed ownership inspection leaves a successful client run green.
+- `mcp-gitea/tests/e2e.sh:97–98`: the final `_stop` is followed by an exit using RESULT, hiding a failed final cleanup in the same way.
+- `mcp-gitlab/tests/e2e.sh:104`: `_down` runs inside the EXIT trap, whose failing command alone does not replace the prior script exit status. A successful cold run stays green when cleanup fails.
+- `mcp-gitlab/tests/e2e.sh:127–130`: the warm-stack path ignores the result of `compose rm -f -s` for SERVERS before exiting with RESULT. Preserve the reused GitLab and the existing narrow server cleanup scope, while reporting a failed removal through the run result.
+
+Please preserve every existing startup, ownership, failed-listing, missing-label, mixed-listing, lock and image-identity case. Add evidence through the actual runner paths that failed final cleanup turns a successful run red and that an earlier failed run keeps its original status. Cover the GitLab cold EXIT path and warm server-removal path as well as both sibling runners. Send the exact ready source and final test facts when the corrections are complete; Codex will review them before publication.
