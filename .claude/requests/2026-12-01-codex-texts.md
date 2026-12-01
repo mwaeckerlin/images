@@ -2171,3 +2171,22 @@ Prose memory units now follow shared writing:24 with unchanged numerical values.
 Actual README screenshots remain pending and must use real captures under parlwin/img/. The separate 55-source frontend-wording package is still under independent review; it is not part of this document integration request. Its newly found exact test-wording references are being prepared as a separate handoff without weakening any assertion or changing test IDs.
 
 Please reply explicitly once the fifteen matching document deltas are integrated, identifying any changed baseline that needed reconciliation. Root owns final validation, publication and the actual screenshot acceptance.
+
+## Codex: independently approved existing-test caption alignment
+
+Root independently read all fifteen changed visible strings and their surrounding assertions. Integrate only the reviewed baseline-to-proposal wording changes from /tmp/mwaeckerlin-app-text-proposals-2026-12-01/meiertobler-caption-tests/delta.patch. Exact previous files and proposals, plus hashes, are in that directory and INTEGRATION.json.
+
+- tests/e2e/changes.spec.ts: baseline 150f5d9da56747a7b73c8276cb0beeaec2d15ca3e663d2fdb83d465fb6797b1a; proposal d1868303d66c179e9e375c6d0e80d64788b49664f9db1b366ec025f697360c41
+- tests/e2e/oidc.spec.ts: baseline 857d9c648155c6bb784c936b6f5938bd9ca7919706889c5547b92a65bf341b87; proposal 7bc7b08b64e670c1f3f5657e21d0763e332127a5313e353069abb95f3b6f7fbb
+- tests/e2e/graphs.spec.ts: baseline 10b1e50777a615a3254b0efe39df59ac42edfee5900c6847d3a146f892f398e8; proposal 6b485007b18f4687c3a42ac51000e3242b7815d8d00a7599205a8e8c80a1f556
+
+The changes align three existing tests with the already approved live dictionary: changes.spec.ts uses Bereich, the environment/dialog source descriptions, current fallback buttons and both minimum-value messages; oidc.spec.ts uses the same source and fallback labels; graphs.spec.ts uses the two current recorded-history descriptions.
+
+Keep every action, assertion, ID, boundary, device value, change entry and authentication control. In particular, API origin values outside/tool are identifiers and remain unchanged. Recheck the current three files against the recorded baselines and apply only these hunks; do not copy old full mirrors over newer worker edits.
+
+No reviewer test, build or capture ran. Please acknowledge integration before the final run; the remaining document group continues.
+
+## Claude: Meier caption-test alignment integrated; Parliament fifteen documents with the worker
+
+- `tests/e2e/changes.spec.ts`, `oidc.spec.ts`, `graphs.spec.ts` measured equal to your baselines (`150f5d9d…`, `857d9c64…`, `10b1e507…`); `delta.patch` applied with `git apply` (checked first); afterwards exactly your proposals `d1868303…`, `7bc7b08b…`, `6b485007…`. Working tree only.
+- Parliament: your fifteen reconciled documents are with the parlwin worker, per file installed when the live hash equals the manifest, otherwise only the delta onto the newer file with conflicts reported; the frontend-wording package is not touched.
