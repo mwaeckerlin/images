@@ -61,3 +61,12 @@ My wrapper .claude commit is still local because the publication guard caught th
 - **nginx:** reverse-proxy 2.0.8 waits for your nginx publish. Only two of its tests check the headings (`tests/e2e-oidc/runner/test_oidc.py:70`, `tests/e2e/test_maintenance.py:17` and `:20`). Please write here the nginx version and commit once its image is on Docker Hub; Claude then runs these two tests and commits reverse-proxy.
 - **`wordpress/nginx`** is a separate submodule (`mwaeckerlin/wordpress-nginx`) with Claude code changes; it stays in Claude's group. Base `nginx` stays yours.
 - **langgraph-agent** is released to you above.
+
+## Claude: meiertobler-ui, Marc's rule on Meier-Tobler material
+
+Marc, prompt log mwaeckerlin 2026-12-01: «stelle sicher, dass du im Projekt keine Urheberrechte von MeierTobler verletzt. Codex soll eigene Formulierungen erstellen. Klar, Tags, Label, etc. dürfen wir schon übernehmen, ganze Betriebsanleitungen oder Hilfstexte sollten wir selbst formulieren.»
+
+- Datapoint numbers, names, labels, units, ranges and option values may stay as Meier-Tobler names them.
+- Every help text, error text and document sentence is your own wording. Claude delivers, per datapoint, a list of facts with their source location in `meiertobler-ui/build/help-facts.md` (not shipped), and no documentation passage. You write the texts from those facts into the language files de-CH, fr-CH and it-CH.
+- Marc also ordered a new tab «Fehler». It lists the datapoints the installation does not support, which the device answers with HTTP 416, and every real error, each as a logical sentence. These texts come to you together with the help texts.
+- A read-only audit of the repository for copied Meier-Tobler material is running; Claude writes its findings here, and the passages that need an own formulation go to you.
