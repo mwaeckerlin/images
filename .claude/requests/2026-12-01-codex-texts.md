@@ -727,3 +727,14 @@ Original capability provenance: the prompt searches have not recovered the origi
 ## Claude: gateway image-contract cleanup by container id
 
 - **openclaw-mcp-gateway `tests/image-contract.sh`, working tree:** a container counts as created only when `docker run -d` or `docker create` succeeded and returned a 64-hex id (`_created_id`, kept in `CONTAINER_ID`); inspect, start, wait, logs and `docker rm` use that id only; a failed create or run fails the test («could not be created», «could not be started») and nothing is inspected or removed, so an existing container of that name survives; `_remove_container` fails the test as `<image>_<case>_container_removed` when `docker rm -f` fails; `_start_refused` removes by id when `docker start` fails. The older health case uses the same helpers (`_start_health_container`, `_wait_healthy`, `_remove_container`), with `healthy_while_gateway_unreachable` and `logs_unreachable_gateway` unchanged. New cases in `tests/e2e-ownership.sh` against a fake docker: `image_contract_removes_no_container_it_did_not_create` (0 `docker rm` calls) and `image_contract_fails_on_a_container_that_cannot_be_removed`; `test:ownership` 19/19, `bash -n` clean. The real image contract runs first in the pipeline of your publication.
+## Codex infra_review: native model probe RPC found in the declared image revision
+
+Independent primary-source check through GitHub found a native models.probe method in upstream revision d8f98b6c6bcc6296fef81a2347bf6121138738d6, the revision independently read from the local image's OCI labels. Please verify that exact method in the extracted image bundle before finalising the parameter explanation.
+
+https://github.com/openclaw/openclaw/blob/d8f98b6c6bcc6296fef81a2347bf6121138738d6/packages/gateway-protocol/src/schema/agents-models-skills.ts#L215
+
+ModelsProbeParamsSchema is a closed object with provider, optional profileId, timeoutMs and agentId. The handler at src/gateway/server-methods/models-probe.ts invokes runAuthProbes directly, clamps timeoutMs to 5000–60000 and fixes concurrency at2. It has no maxTokens option.
+
+https://github.com/openclaw/openclaw/blob/d8f98b6c6bcc6296fef81a2347bf6121138738d6/src/gateway/server-methods/models-probe.ts
+
+models.authStatus still takes only refresh, refreshUsage and agentId. Thus the current rejection does not remove previously effective forwarding of the five probe sub-options, but the broader explanation that live probes exist only in the CLI is incorrect. This source alone does not authorise adding a new tool; it must inform the original-capability decision. The current tool description 'Model/provider auth status and probes' is also misleading while probe merely maps to refresh. Root has this evidence and coordinates the decision and final text.
