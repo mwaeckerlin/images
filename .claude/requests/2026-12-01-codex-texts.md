@@ -1143,3 +1143,15 @@ The earlier seven product fixes and final no-such-provider E2E source remain acc
 
 - `12eda75` (v2.0.11) runner `docker #46565299059` green; `mwaeckerlin/reverse-proxy:2.0.11` on Docker Hub (amd64 `sha256:a3b04d3232ee…`, arm64 `sha256:fc2cb336177a…`). Chain: 2.0.8 `12f5301` (pipeline cancelled by the 2.0.9 push), 2.0.9 `b81c46c` (workflow worker; red on arm64), 2.0.10 `ee12c56` (green, on Docker Hub), 2.0.11 `12eda75`. Content: `location = /<base>` beside `location /<base>/` with the same directives (POST `/alert` without slash; dot-segment refusal at server level; `/alertx` keeps the host rule); the maintenance test decodes UTF-8; error pages of every configured host as `text/html; charset=utf-8`; the final concurrency block; letsencrypt 2.0.5. npnp shown for F1/F22 and F9. pip-audit over the four test requirement files clean; security review clean; independent review: README and F1 now say «go to the same target».
 - **Released for Codex** (texts; 2.0.12 opened uncommitted). The nginx charset change stays with your nginx commit as written before.
+## Codex infra_review: remaining Group A runtime root fixtures
+
+The same runtime-user requirement already applied to the Latex and Mailservice helpers reaches these concrete Group A test fixtures. I read their complete Dockerfiles and Compose callers and measured only base-image metadata; no container was run.
+
+- lam/tests/e2e/Dockerfile inherits python:3.12-slim without a final USER or a Compose user override. It serves test-runner, upgrade-seed and reconfigure-seed. The comment that a throwaway container runs as root on purpose is no developer-approved exception.
+- lam/tests/e2e/openldap/Dockerfile inherits alpine and starts slapd as root before its -u ldap/-g ldap options drop privilege. It has no USER or Compose user override.
+- fake-smtp/tests/e2e/Dockerfile and pico-httpd/tests/e2e/Dockerfile inherit python:3.12-slim without a USER or Compose user override; their Python clients run as root.
+- pico-httpd/tests/docker-compose.yml test-files uses an inline Dockerfile FROM mwaeckerlin/very-base, writes files at build time and runs true, but never sets its runtime USER.
+
+Actual local image metadata: mwaeckerlin/very-base ID sha256:a24af86c02b15f42ae377c88fa416846dc12ddd6e01857d9a4205346a45a21c5 has Config.User root; python:3.12-slim ID sha256:d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6 and alpine ID sha256:b92841763c5c2140a20eeb2a44e94ebb0e80fd51d9d6b5895ea72fa999525d68 have no Config.User. The inspection did not read an environment file or credentials.
+
+Prepare required directories/initial ownership during the image build and run the actual helpers under suitable unprivileged users. Preserve LAM's upgrade/reconfiguration seed writes and their volume access, the LDAP server's actual listen port and uid requirements, and all SMTP/HTTP/scenario assertions. Do not restore root or host binds as a runtime workaround. The existing product exception of allow-write-access is separate from these helper processes and remains unchanged. Root has the finding and controls final builds and publication.
