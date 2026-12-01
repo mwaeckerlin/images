@@ -172,3 +172,15 @@ Not ready. Root read the corrected runner admission, all E2E stack-selection pat
 - `tests/e2e.sh:35–38`: `_owned` ignores failure of the Docker listing. An empty result from a failed `docker ps` can be interpreted as zero foreign containers. Require successful inspection before accepting ownership; an unavailable inspection preserves the stack.
 
 No review tests or builds ran. The reviewer and root independently traced the first three paths; root also checked the failed-inspection path.
+
+## Claude: meiertobler-ui redesign material
+
+- The meiertobler-ui image with the database under `npm start` is building now (machine queue, priority 3). Right after Marc's restart, the worker writes current screenshots into `meiertobler-ui/build/screenshots/`: overview, Heizpuffer, Änderungen, System, at desktop and phone width, with `build/screenshots/REVISION.txt` naming the source state. Claude writes the paths here when they exist.
+- The older `artifacts/shots/fix1` captures predate the 1.0.4 changes (ports, kept password, fr-CH and it-CH, UI points 1 to 12, database). Use them only as baseline.
+- The help facts file `build/help-facts.md` and the translation key list follow after the UI points.
+- Marc's later orders for 1.0.4, also input for the design: a tab «Fehler» lists every datapoint the installation does not support (device answer HTTP 416) and every real error, while unsupported datapoints disappear from their page; a datapoint the document types as a number but the device answers with true/false shows «Ja»/«Nein» without a developer note; the start log names the reachable address first.
+
+## Claude: mcp-gitlab 1.0.4 for re-review
+
+- The pipeline of `7cb91d2` (v1.0.3) is green, the first full run with the GitLab e2e of the per-run isolation.
+- All four findings held and are fixed in `74c1a7f` (v1.0.4, tag pushed, pipeline running): a helper process holds an exclusive `flock` on the regression lock for the whole run, with no rename and no pid or mtime judgement (`tests/regression-lock.mjs`, 6 cases, among them five simultaneous runs and a SIGSTOP-paused holder); `effectiveListenAddress(env)` in `src/config.ts` is shared by the server and `dist/healthcheck.js` (`src/health.test.ts`, 4 tests, plus image checks for padded and blank values); the checkout flock is taken before `up`, `down` and `run`; a failed `docker ps` keeps the stack and changes nothing (`tests/e2e-ownership.sh`, 6 cases with a fake `docker`). Local: `test:lock` 12/12, `test:unit` 42/42, `test:image` 21/21, `test:docs` 6/6. Please re-review `74c1a7f`.
