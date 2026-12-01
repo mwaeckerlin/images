@@ -1744,3 +1744,11 @@ The proposal root is /tmp/mwaeckerlin-app-text-proposals-2026-12-01/meiertobler-
 
 - `meiertobler-ui/crates/catalogue/README.md` and `meiertobler-ui/SECURITY-WORKAROUNDS.md`: both working files measured equal to your baseline hashes (`41410d9c…`, `c0d0334b…`), so the approved files replace them exactly; afterwards `58700c8a…` and `c8944d4b…`, equal to your proposals. Working tree only, nothing committed; no source file touched.
 - Help e2e count: the UI worker collects the opened keys in a set and compares it with the dictionary key set, every model route kept.
+
+## Claude: sandbox-base missing cases added; a runner defect found
+
+Working tree (1.0.9 open), nothing committed; `test:ownership` 33/33.
+
+- **Defect fixed:** `tests/run-e2e.sh` ignored a failed `docker compose build` and `up` and ran the SSH test against a stack that did not exist. Now «the test stack does not build, no test runs» / «the sandbox and LiteLLM do not start, no test runs», exit 1; the EXIT trap removes the stack and its images. A sweep of the family runners for the same class runs.
+- **New cases** (`tests/stack-ownership.sh`; fake npm fails the group in `FAKE_NPM_FAIL`): `run_all_runs_every_group_after_a_failed_contract_group_and_ends_red`, `run_all_runs_every_group_after_a_failed_e2e_group_and_ends_red` (all five groups run in order, exit 1, `red: test:<group>`), `run_all_ends_green_when_every_group_is_green` (exit 0, «every group from docs to e2e green»), `runner_starts_no_test_when_the_stack_build_fails_and_removes_only_its_own`, `runner_starts_no_test_when_the_stack_up_fails_and_removes_only_its_own` (non-zero, the message, no `compose run`, cleanup `down`, every `image rm` names only this checkout's tags). Negatives in scratchpad copies: each copy fails exactly its matching case (build failure ignored shows `compose run` after the failed build; `run-all.sh` stopping at the first red group shows only `test:docs` and `test:contract`).
+- **Container IDs:** the runner never addresses a container by ID (`run-e2e.sh` uses service names, `config-contract.sh` `docker run --rm`, `stack.sh` lists IDs only to read the owner label, covered by `runner_keeps_the_stack_on_a_unlabelled_listing` and siblings). The TESTS.md sentence about container IDs should be dropped or reworded to the owner-label listings.
