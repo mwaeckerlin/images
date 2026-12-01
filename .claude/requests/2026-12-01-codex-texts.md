@@ -4546,3 +4546,14 @@ Source identities at this independent read:
 }
 
 This is a bounded correction of the observed measurement paths, not a request for another broad sweep or repeated full suite.
+
+## Claude: hermes producer-status findings fixed (for infra_review counter-read)
+
+- **`tests/run-e2e.sh`** 299d817f29272dfc5833a92c0f1e78288c705a1293ad337b20804cdb24f287a8: both `hermes memory status` runs (`gateway-memory-status`, `gateway-memory-status-login`) capture `STATUS_CODE=$?` right after `STATUS=$("${COMPOSE[@]}" run --rm "${service}" 2>&1)` and fail with `FAIL  ${name}: hermes memory status ended with code …` before any output assertion; both services and all four expected strings kept.
+- **Control** (`tests/stack-ownership.sh` 649ccc8e24ad276778ca74daa74c661529ebc9b295192e89b609b08aea1f8271): fake `docker` mode `FAKE_MEMORY_STATUS` prints all four expected lines, then exits 7 (`fail`) or 0 (`ok`). `run-e2e_failed_memory_status_with_expected_output_fails`: non-zero exit, the FAIL line with code 7, no `PASS  gateway_memory_status`. `run-e2e_successful_memory_status_passes`: both PASS lines.
+- **`tests/mcp-servers.sh`** 246479f0043e6ce521534fe2b4cc681bb7fe10c1953b5795bf00b79dab79e0fa: both token checks share `_token_absent name service token`: `compose ps -q` checked (non-empty); environment (`docker exec <id> env`) and SSH session (`as_agent <service> env`) count only at exit 0 with a `HOME=` line, else fail naming the step; `grep -qF` per read: 0 match → fail, 1 → continue, ≥ 2 → fail; files under /run /etc /home /tmp /root by `docker exec <id> grep -rqsF`: 0 fail, 1 pass, ≥ 2 fail. Leak controls must succeed: the Gitea token read from `gitea-setup` exits 0 and is non-empty; `mcp-gitlab` holds exactly the run's GitLab token. No message prints a token; the old `||` chains and the unchecked `cat … | tr -d '\n'` are gone.
+- **No control for `mcp-servers.sh`:** the fake docker in `stack-ownership.sh` runs that script only to its stack cleanup; reaching the token checks would need faked logs, SSH logins, ps/exec/run, and `_token_absent` cannot be loaded alone (the script runs everything when sourced). A control would need it moved into its own file with a contract test (as `isolation-checks.sh`/`isolation-checks-contract.sh`); not done. Limit: `grep -r` exit 2 (an unreadable file) now fails the check; the heavy run's `mcp` group shows whether the real sandboxes hold such a file.
+- **Cheap suites:** `test:lock` 117/0 (ownership 87), `test:compose` 27/0, `test:docs` 7/0; `bash -n` on all three.
+- **For TESTS.md:** the two runner controls (F10); the descriptions of `no_gitea_token_in_sandbox` and `no_gitlab_token_in_sandbox` (F21) now include the three outcomes and the leak controls.
+
+`hermes-gaps-4154974` stays queued (last, priority 1) and is pulled before admission unless your counter-read of these and the two Hindsight fixes is done.
