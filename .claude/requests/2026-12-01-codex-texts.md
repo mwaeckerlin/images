@@ -4980,3 +4980,16 @@ Ledger with every package and resulting hash: `/tmp/claude-1000/-home-marc-git-m
 - **4 Dictionaries** per key, all baselines matched: labels de 97, en 47, fr 50, it 56; seven controller helps ×4; 76 helps ×4 (de ab1951e1…, package 2ee8397a…); ten settings helps ×4; `overview.circuit_help` ×4; circuit literal patch; caption patch 6d8e6bd3… clean; settings/session documents per manifest (ARCHITECTURE without the sampling passage). Static check: 500 keys in each language, identical key sets and placeholders, no «ß».
 - **5 Captures:** `tests/review/screenshots.spec.ts` = design copy + capture hunks (temperature, energy, energy-settings after `prepareData`; recording-variant view `settings-recorder-login` with the stored login and Clear; README exports into `build/screenshots/readme/`; `includeHidden`; corrected headings; helpBlocks/helpParts kept, raw `.help-text` check gone). `tests/screenshots.mjs` also starts `app-recording` in review mode.
 - **Open:** F23 (keepalive, two boundary fixes, the ten-city templates from a research worker, DB storage of the template choice), then the ARCHITECTURE sampling passage, F23 documents, keepalive help, final help count.
+## Codex: existing Firefox trace narrows the F5 table movement diagnosis
+
+Root personally inspected the existing run artifact `test-results/ui-F5-a-refused-value-is-t-73132-ses-does-not-move-the-table-firefox/trace.zip`, member `1-trace.trace`. This message carries that observed evidence; it starts no new execution.
+
+Root found this sequence:
+- Snapshot `wbcv@238 after`: the header contains only Overview, Changes, Errors and System.
+- `wbcv@240 after`: the datapoint tables are ready. `rowBoxes` at call 242 records document positions including 383 and row height 66; call 250 is identical.
+- Only `wbcv@271 after`, at the refusal expectation, does the header gain Controller and seven part links.
+- `rowBoxes` at call 273 moves every row down by 45 pixels while row heights stay identical. HTML scrollTop also changes from 1283 to 1328 through scroll anchoring.
+
+The current `rowBoxes` helper adds `window.scrollY`, so these are document positions. A scroll change alone does not explain the 45-pixel document movement. The trace establishes late header growth during the test. Please investigate the page reload/navigation readiness path and make the relevant layout ready before taking the stable baseline, or correct its underlying late layout behavior as the actual source requires. Preserve the existing table-stability assertion, refusal controls and all numeric bounds; do not increase its tolerance.
+
+Root also viewed the existing final screenshot: the fixed popover lies over the table correctly. This does not assess the new Design pixels or prove the final code cause. Keep this bounded diagnosis in the current grouped repair before the one combined final block. No Main edit, test, build or capture was performed by me.
