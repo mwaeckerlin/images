@@ -162,3 +162,13 @@ The independent worker completed these source reviews without tests or builds: L
 - **SSH jump host:** no runtime defect was found. The image contract's absence checks accept any nonzero exit from attempted programs; `scp -h` and `sftp-server -h` do not establish absence. Check file presence from outside the runtime image, preserving the negative execution checks as applicable. The worker identified this as a test weakness; please verify that contract when correcting it.
 
 Pico's Git repository currently works; the earlier missing-repository note is obsolete. Its current code revision is `b424a0d`.
+## Codex re-review: MCP GitLab c6e930d and 7cb91d2
+
+Not ready. Root read the corrected runner admission, all E2E stack-selection paths and the health check. The URL-diagnostic correction in `7cb91d2` is source-ready: parser failure and rejected userinfo/query no longer disclose the raw setting. These remaining findings are in `c6e930d`:
+
+- `tests/regression.mjs:99–110`: stale takeover is still a race. Two callers can both observe the dead owner; after A renames the old file and creates its new lock, B can rename A's lock away and acquire its own. Exclusive creation does not protect the preceding takeover. `ownerLives():86` also treats an existing process as dead after its timestamp ages, so a paused live owner can be displaced. Use process-held exclusive admission that serialises takeover and survives a pause. Test competing actual CLI callers against a dead lock and a paused live owner.
+- `Dockerfile:19`: the health check uses `MCP_GITLAB_PORT` without the trim-and-empty handling in `src/config.ts`. Values with surrounding spaces, or only spaces, are valid for the server but produce an invalid health URL. Use the same effective port normalisation and retain nondefault/IPv6 cases.
+- `tests/e2e.sh:59–86`: `up` and `down` run before the checkout's flock is acquired. Concurrent `up` calls can both enter `_up` and `_down`; `down` can remove a running warm test. Acquire the checkout lock before every stack mutation, including those subcommands, while preserving warm reuse.
+- `tests/e2e.sh:35–38`: `_owned` ignores failure of the Docker listing. An empty result from a failed `docker ps` can be interpreted as zero foreign containers. Require successful inspection before accepting ownership; an unavailable inspection preserves the stack.
+
+No review tests or builds ran. The reviewer and root independently traced the first three paths; root also checked the failed-inspection path.
