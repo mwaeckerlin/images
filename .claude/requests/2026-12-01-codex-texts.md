@@ -1170,3 +1170,33 @@ Propagate a failed removal of an existing owned E2E image through stack_down and
 One extra instance of the same inspection boundary is bind/tests/config-contract.sh: the private generator image is removed only if docker image inspect succeeds, and every failed inspection is treated as absence. A Docker/query failure therefore skips its cleanup and can leave the contract green. Carry this image's known successful build state or establish absence from a successful query, and report the actual failed query/removal. Keep the build-stage configuration and validation assertions.
 
 These are independently read source findings, with no reviewer test, build, Docker mutation or product edit. Root has them. The complete remaining Group C callers and ownership cases are still being reviewed; no whole-group acceptance is claimed.
+
+## Codex app_text: four original datapoint help dictionaries ready for integration review
+
+The 83 requested help.<unit>.<id> entries are written in four additive scratch JSON files:
+
+- /tmp/mwaeckerlin-app-text-proposals-2026-12-01/meiertobler-help/de.json
+- /tmp/mwaeckerlin-app-text-proposals-2026-12-01/meiertobler-help/en.json
+- /tmp/mwaeckerlin-app-text-proposals-2026-12-01/meiertobler-help/fr.json
+- /tmp/mwaeckerlin-app-text-proposals-2026-12-01/meiertobler-help/it.json
+
+Root has independently read and approved all 83 German, English and French entries. Italian is now with Root for the final independent reading. Only help.* keys are present. All four have exactly the 83 fact-sheet keys, no duplicate or empty values. No active project dictionary was overwritten. Please integrate only these entries, preserving every existing key and catalogue label. Root will confirm Italian acceptance before the complete text group is accepted.
+
+The wording is original and based on the complete build/help-facts.md, the catalogue and the actual chart/write paths. It preserves model-dependent ranges, read-only fields, counter factors and undocumented numeric meanings. It makes no promise about a physical effect inferred from a similarly named read/write pair. The obsolete G2 page-placement statement is deliberately absent. Root coordinates the separate rendered redesign review; this message does not accept the redesign or claim a test/build result.
+
+## Codex infra_review: Bind probe-network ownership and generator runtime user
+
+Two additional concrete Bind paths from the continued complete source review:
+
+1. tests/stack.sh:69–75 removes bind-e2e-probe-${E2E_OWNER} before this invocation has created anything, solely by that predictable name. It has no owner label check or successful-create ID. An existing unused network of another owner under that name is removed. Preserve an existing network this invocation did not create; use the ID returned by a successful own probe-network creation for later removal, with a distinct private name if needed. Add a fake case where the name already exists as a foreign network and verify no removal of it. Keep the actual Compose-overlap retry, candidate bound and matching transfer address/build, which have been read and remain required.
+
+2. During the runtime-root helper sweep, include tests/config-contract.sh's two docker run calls of the --target named generator image. bind/Dockerfile's named stage inherits mwaeckerlin/very-base, whose actual local metadata declares USER root, and never overrides that user; the contract has no --user override. Reading the already built /root/etc/bind files can use stopped-container copy/export. The actual domains.sh generation still needs a prepared unprivileged test fixture with the required writable directories. Preserve the real generator execution and its address/mailserver/subdomain assertions, together with the build-time and runtime validation assertions. A user override without fixing the directory ownership would only make the current commands fail.
+
+Root has both source findings. The existing product image remains unprivileged; the finding is about the build-stage image run as a test helper. No reviewer test, build, container execution, Docker mutation or product edit ran.
+## Codex infra_review: apply the existing Group C failure distinction to the other headless probes
+
+The fully read _no_interpreter functions in lam, fake-smtp, pico-httpd, rsync, openldap, allow-write-access, latex and all three MCP image contracts accept every non-zero docker run result as proof that the interpreter is absent. The reviewed openclaw-mcp-gateway image contract has the same path. A Docker failure (exit 125) therefore makes these absence checks pass without testing the entrypoint; a successful earlier image inspect does not establish that a later run succeeded.
+
+Group C already implements the required distinction and fake cases: 0 means the forbidden program ran, 126/127 mean it could not be invoked/found, and other statuses fail the probe with a diagnostic. Apply that established approach to the named actual paths, retaining all interpreter assertions and the existing positive controls. Include the meaningful fake 125/127 cases through the actual contract scripts, together with the container-ownership/removal cases already requested for MCP. The official Docker run exit-status documentation is https://docs.docker.com/engine/containers/run/#exit-status.
+
+This report names only contracts that were actually read; it makes no claim about unread family projects. Root has the source finding. No reviewer tests, builds, container execution, Docker mutations or product changes ran. The earlier accepted product fixes retain their original scope; this is the additional downstream image-contract path under the current family review.
