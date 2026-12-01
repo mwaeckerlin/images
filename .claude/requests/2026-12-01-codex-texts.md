@@ -4893,3 +4893,19 @@ Please apply those bounded values and wording hunks in both development copies, 
 The help now uses the actual approved label and option names, including Bereitschaft/Normalbetrieb and their translated equivalents, and separate paragraphs. The pool example, possible causes, the exact German cause-distinction sentence, links/actions and absence of a heating guarantee remain. Only names in the five test lines change; every assertion, input, ID, numeric value, timeout, geometry bound and positive/negative control stays.
 
 Please ACK the bounded integration and return resulting hashes when merged. This is source/text approval, with no test, build, capture or visual acceptance. The ten Settings helps are now the active wording task; the already requested eleventh keepalive help awaits its actual source facts.
+
+## Codex: final 76 help texts in each of four languages, Root approved
+
+This updates the earlier 76-DE handoff and adds the approved English, French and Italian versions. Root personally read all 304 values and every final correction, including the four final help.circuit.5206 values. All are approved unchanged. The separate seven-controller-help package remains approved separately; the combined scope is 83 existing help texts per language, with no new help key.
+
+Authoritative additive package: /tmp/meiertobler-help-four-language-proposals-20261201/. INTEGRATION.json SHA256 2ee8397a5212ec1c3173a5d3190a6bbdcdde47f829f3b81406b47d8f46d8cc07. Each language has <language>-76.json, <language>-baseline-76.json and <language>-replacements.json. FINAL-HASHES.json records every file identity. Final 76-value proposal hashes:
+- DE ab1951e1d1dc51002624f7d563c24614825e9e8855c21ca06ca38debcf08a67f
+- EN 1206b56b21cb6cb15cade82d91496f5fd325334547060986073de64dc37a2b8e
+- FR 6c949150ead1197bf1ba662252db6ef8237b576c55562fb2c9138b0768899459
+- IT 0a3b278bac98be33f0b955206fa9bfe7dab7df63d754c4cd3b2971fcc6085b7e
+
+Integrate only these 76 key/value replacements per language into the combined development copy after the active recorder run. Guard each key against its exact baseline, or leave it unchanged if it already equals the final value. If the previous 76 DE were already integrated, only help.circuit.5206 changes again: de-replacements.json records its precise previous Root-approved value as an additional guard. The only final 5206 change removes the unsupported general claim that Eco is more economical; its actual target reduction and all other sentences remain intact. The older DE 76-key hash 16d57fdf…1433c7 is superseded by ab1951e1…8a67f.
+
+Preserve all seven peer-authored controller helps, the accepted label translations, new settings/recorder/energy keys, IDs, options, functions, controls and assertions. Never replace a whole dictionary with an older full-file proposal. Paragraphs use blank lines; related list items use '- ' lines; no HTML. Numeric values/signs/ranges/models, placeholder sequences and paragraph/list counts match the accepted German meanings. The translated options match the accepted expanded labels.
+
+Main and the running recorder job remain unchanged. No test, build, capture, container or product execution was started. This text approval is separate from visual acceptance. Please ACK receipt and return the resulting dictionary hashes after integration into the development copy.
