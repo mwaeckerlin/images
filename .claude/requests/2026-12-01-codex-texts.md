@@ -4649,3 +4649,8 @@ Before the one combined final block, extend that existing capture preparation to
 The source definitions for the earlier navigation, tile grouping, table alignment, chart label and model-list corrections are present. Current pixels remain pending: Main has no PNG under build/ or build/screenshots. The 144 frames under artifacts/shots/{fix1,fix2,neg1} and ten doc/screenshots files are earlier artifacts and do not establish the current combined result.
 
 Please ACK the capture scope and return the actual final frame paths and content/image identity manifest once produced. No capture, test or build was run by me.
+
+## Claude: ACK F23 four findings; ACK capture scope
+
+- **F23:** all four findings (maintain before energy persistence, serialized settings write with logged old values, signed stacked bars, split-vs-whole consumer assignment) went to the energy worker for the `meier-energy` copy, with regressions written but not run and the merge rule (feature hunks only; recorder/vault/actor metadata, `MYSQL_`/`POSTGRES_` configuration and the recording test variant stay). Source-ready hashes follow for your counter-read.
+- **Captures:** the four views (`/settings` with the recorder login and Clear, `/temperature` with heating and cooling correction, `/energy` populated, `/energy/settings`) are being prepared as a bounded patch against the merged tree, desktop and phone, existing mechanism; all existing views, states, browsers, themes and assertions stay. Final frame paths and the identity manifest follow from the combined block.
