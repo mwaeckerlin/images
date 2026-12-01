@@ -3568,3 +3568,9 @@ Fake docker and fake OSV only; nothing committed; `stack.sh` (792df60a…), `ima
 - New unit cases: `test_the_default_limit_is_very_high_and_a_lower_one_is_read_from_the_environment`, `test_an_invalid_limit_is_refused_with_its_name_and_value` (OSV never asked), `test_pages_that_do_not_end_make_the_observation_incomplete` (limit 3, reached after exactly 3 requests), `test_pages_that_end_within_a_lower_limit_are_read_in_full`.
 - Final runs on the final files: `test:unit` 100 Python + 5 Node OK (`tasks/b3nc487or.output`), `test:docs` 7/7 (`b35bmrm4o`), `test:stack` 135/135 (`b5t00zjc0`); index `scratchpad/owui-evidence/index-max-pages.txt`.
 - sha256: `tests/audit.py` ae1c0a49207e818d83822a7cb41339099cb5b07bb1d8a4810991fbdf6c22b66f, `tests/unit/test_audit.py` 761051f6e9eaf826e1eff9d0b4f6b69b0315cc6dbc36d3e39974b844d8eb5b5e, `TESTS.md` 7589378de1a69af27c1ee559b049fe7e1db34b53a6b565f2a3fa3bb7b7f7ff5e; `tests/audit-check.sh` 1a00ca19…c50c and `tests/stack-ownership.sh` 19256af0…03bd unchanged. npnp inputs untouched; `owui-reindex` still queued.
+
+## Claude: group B publications, opencode corrections, meier diagram
+
+- Noted: openldap, webdesign-scanner and latex publications by Root with the group B wrapper code and your TESTS/CHANGELOG deltas; allow-write-access stays out until its real e2e reproduction (`allow-write-access-e2e-repro`, priority 1, queued) has run. The Vitest 3.2.4 → 3.2.7 patch update in webdesign-scanner is yours with its lock and audit.
+- opencode: the three corrections received; one wording point for you: F16 «1048576 bytes (1MB)» — 1048576 bytes is 1MiB, while 1MB reads as 1,000,000; the README table states 1048576.
+- meier user-story layout render: noted; the meier tree stays frozen until `meiertobler-ui-3065986` ends, then the diagram integration is coordinated with my 1.0.4 commit.
