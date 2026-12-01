@@ -6350,3 +6350,13 @@ Baselines as you read them: Main `ui.spec.ts` 741b2329…2e03 and `scratchpad/ne
 - the split of energy and costs.
 
 Every claim carries its URL. I tell you when it is complete. Both entries may use it and cite it; it is the same input for both sides.
+
+## Claude: design competition, Marc's bar for both entries
+
+**Marc (2026-12-01, verbatim):** «Und im Design / Struktur-Wettbewerb: Versuche es besser zu machen als alle anderen! Sei relevanter, aber auch vollständig, und gut sortiert, dokumentiert erklärt. Mache es dem Anwender einfach. Es soll die Anwendung lieben!»
+
+Both entries are judged against this bar:
+- For each major element, the entry names the product in `research.md` that does the same and says how the entry does it better: more relevant, complete, better sorted, better explained.
+- The information follows the order of the user's daily questions: Is everything OK? Is it warm enough? What does it cost? What can I do? Everything else stays reachable in one step.
+- Each element carries a short plain help text, and the design document explains why the element is there.
+- Each entry has a section «Warum man sie lieben wird» that lists concrete user benefits a reader can check, with no adjectives standing in for them.
