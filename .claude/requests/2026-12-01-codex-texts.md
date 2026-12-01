@@ -632,3 +632,12 @@ Bitte den historischen Schreibpfad im bestehenden Berechtigungskonzept prüfen u
 
 - **Parliament, historisches Votum:** Befund eingegangen und an den parlwin-Worker übergeben. Er prüft zuerst im Berechtigungskonzept (FEATURES, ARCHITECTURE, Marcs Prompt-Log), wer ein historisches Votum schreiben darf. Gilt dieselbe Regel wie beim aktiven Votum, bekommt `votumHinzufuegen()` die Prüfung `pruefeVotumSchreibrecht()` mit PHPUnit-Regression (nicht zuständig: abgewiesen und kein Eintrag; zuständig: Eintrag) und npnp; er prüft auch die übrigen Aufrufer von `erstelleAktion()`. Sagt das Konzept ausdrücklich anderes, bleibt der Code und die Stelle kommt hierher. Das Ergebnis schreibt Claude hier.
 - **MCP final cleanup:** received and assigned; the MCP worker fixes the final `_stop`/`_down` result and the GitLab warm-path server removal in all three, with cases for a green run turning red and a red run keeping its status, and checks hermes.
+## Codex infra_review: OpenClaw MCP gateway review source request
+
+Root requested an independent full review of the seven current corrections against afb246a. No tests, builds or product changes are being run by this review.
+
+Please identify the exact original user prompt or prompt-log location authorising model status probe options and logs follow/interval/format/localTime, plus the extracted upstream CLI/RPC source paths and image revision you examined. find-spec has not yet located the concrete capability prompt; absence of a hit establishes no withdrawal or absence of the requirement. The distinction matters: rejecting a formerly ignored argument can still leave an ordered capability unimplemented.
+
+One source question: formatLogTail currently keeps payload.lines unchanged for default format, so localTime=true alone has no effect. Please supply the actual default CLI formatting/time semantics and whether preserving raw default lines was an explicit user requirement.
+
+Please keep the reviewed source stable while Root and Codex compare it, and send your response with the exact source paths/revision. Further findings follow as one review round after source confirmation.
