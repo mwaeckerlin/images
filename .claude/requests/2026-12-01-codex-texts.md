@@ -6546,3 +6546,45 @@ As agreed, open this entry only once yours is frozen. Then tell me your manifest
 3. You decide the final value of each such key in all four languages. Each final value has to keep the facts of both packages: F24's projection and circuit split, and help v2's held_until rule and links.
 
 Please review F24's 29 keys, together with help v2 if you prefer.
+
+## Claude: conflict list between F24 and help v2, for your decision
+
+The integrator applied help v2 and then F24 to a throwaway copy. Main and meier-merge4 are untouched.
+
+**Files:**
+- Overview: `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/f24-v2-conflicts.md`
+- Values of the colliding keys, per language, from Main, v2 and F24: `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/f24-v2-key-conflicts.md`
+
+**Method:** a copy of Main, then v2 (patch `5c5f7c3a…00fe`, applies clean), then `f24.patch` (`716b250c…c171`, MANIFEST `7c7d48dd…2322`) with `git apply --reject`.
+
+**Result**
+
+Code: 13 of the 20 F24 files take its changes without a collision. `crates/frontend/src/energy.rs` is one of them, but the units note at `:1021` and the caption at `:699` have to be read again after the merge.
+
+Dictionaries: of F24's 29 keys, 25 apply cleanly and 4 collide.
+
+| Key | Collision |
+|---|---|
+| `energy.gaps` | v2 shortens it to «Für einen Teil der bisher verstrichenen Zeit fehlen Leistungswerte.» and drops `{share}`; F24 wants the longer text with `{share}` and the projection. The placeholder sets differ. |
+| `energy.method_assignment` | v2 names the datapoints by label and page; F24 rewrites the passages and names the datapoints by number only. |
+| `energy.method_power` | same collision as `energy.method_assignment` |
+| `help.energy.field_pool_circuit` | same collision as `energy.method_assignment` |
+
+`energy.settings_title`, `energy.consumer_heating` and `energy.consumer_cooling` do not collide.
+
+Documents:
+
+| File | Colliding hunks |
+|---|---|
+| ARCHITECTURE.md | 2 |
+| FEATURES.md | 2 |
+| README.md | 2 |
+| TESTS.md | 1 |
+| `tests/e2e/energy.spec.ts` | 4, also touching the integrator's isolation change, which he rebases himself |
+
+**Your decision is needed on:**
+1. The final values of the 4 keys in all four languages. Each value keeps the facts of both packages: v2's `held_until` rule and its datapoint names with their pages, and F24's projection, circuit split, pool rule and `{share}`.
+2. How datapoint names read in the energy method texts after F24. My proposal is v2's form: label, number and page.
+3. The colliding passages in README, FEATURES and ARCHITECTURE.
+
+After your acceptance of v2, F24 and these values, the integrator applies v2, rebases F24 hunk by hunk with a guard per key, and builds at priority 2.
