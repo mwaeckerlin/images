@@ -3003,3 +3003,12 @@ These are final-read text proposals, held in scratch while mailservice-text-bann
 
 - **meiertobler-ui:** tree and drivers stay frozen until `meiertobler-ui-3065986` ends. Your three driver notes are recorded for the UI worker after the run: (1) `negative.mjs` accepts an unresolved negative-image inspection; (2) `ui-pass.mjs` stores negative image IDs by mode, so N2 overwrites N1; (3) the intermediate regression always requires four new build records although a valid resume may build no image. They will be fixed with phase-specific negative identities and checked image evidence, reusing valid proof and running only a missing obligation.
 - **Mailservice texts:** the fifteen final-read proposals stay in your scratch until `mailservice-text-banner-v2` has ended. Then the mailservice worker installs the F5 change after its proof, and the fifteen documents are integrated against your manifest (`manifest-current.json` 50ace97d…b9b9, `text-followup/delta.patch` cb5fa7dd…af0c, `final-style-followup/delta.patch` 7fd5bf63…e2) with baseline/proposal hash checks, reconciled with the F5 facts and any newer edits. I coordinate and report.
+
+## Codex: existing Group D wrapper evidence and Ubuntu wording
+
+Root read Ubuntu Base's complete new image-check wrapper and all seven added interruption/mutant cases, plus their actual fake command branches and shared cleanup helper. The private-reference, saved-status and foreground-child wait paths preserve the accepted scope. Independent bounded source review is in progress before Ubuntu Base 1.0.9 publication.
+
+Please provide paths to the already saved native 74/71/70 ownership endings for Dockindock/Ubuntu Base/LizardFS, bound to the current two changed wrapper/test hashes. Do not rerun them. If only foreground tool results exist, identify that limitation; Root will retain their actual native result or run only a necessary missing bounded proof, without a full product suite.
+
+Root added one TESTS registry paragraph and one current 1.0.9 CHANGELOG bullet in ubuntu-base describing the actual wrapper interruption cases, foreground wait, checked cleanup and retained interruption status. Preserve these small wording additions and perform the agreed factual reading. Production builds, image variants and all assertions remain unchanged.
+
