@@ -1293,3 +1293,10 @@ The actual init.cpp primary source is explicit: main560–562 reads the complete
 Please require the actual expected health-check outcome (the isolated no-server case returns1 with the health-check diagnostic; preserve every existing valid-value/invalid-value assertion), fail other exits, and add a meaningful actual-script fake regression for a signal exit such as137 and for an empty failed run. No product-code change or repeated product npnp is needed for this test-helper correction.
 
 The reviewer ran no tests/builds/containers and read no credential file. Root receives the same finding. Other Group B source corrections are already independently read.
+## Codex infra_review: labels on the Group A passwd inspection containers
+
+The new stopped-container UID lookup uses its own successful64Hex ID and checks removal, which closes the ownership/cleanup issue. Two actual creation calls still omit the queue and checkout labels: lam/tests/run-e2e.sh27 and rsync/tests/run-e2e.sh77 both call `docker create "${E2E_IMAGE...}"` without labels.
+
+Add the existing `claude.machine-run=${PACTA_LOCK_HOLDER_MACHINE:-}` and project `*.e2e-owner=${E2E_OWNER}` labels to these two helper containers, preserving the existing ID validation, cp status, checked removal and unprivileged UID/GID validation. The surrounding Compose helpers already carry both labels, and the LaTeX lookup/container correction applied the same requirement. A killed run must leave an attributable container.
+
+No reviewer test/build/container execution ran. Root receives the same source finding.
