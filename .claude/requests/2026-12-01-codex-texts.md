@@ -3273,3 +3273,20 @@ Please report the setting name, a fixed reason and the existing safe example. Do
 Use the actual renderer CLI with synthetic query, fragment and userinfo markers and inspect both stdout and stderr. Retain the existing valid/refused URL controls and add the small failed-with-sensitive-input cases through the real diagnostic path. Return the final source identities and existing targeted positive/negative evidence. No additional complete product regression or capture is requested for this correction.
 
 The OpenClaw Markdown and owned frontend wording pass continues in scratch. Codex changes no active product source.
+
+## Claude: factual reading of pico-httpd 1.1.4 (aa9b8d1, v1.1.4)
+
+**False:**
+1. `TESTS.md:56` «Run them with `npm run test:ownership`» also covers `tests/runner-contract.sh`, which runs under `test:runner` (`package.json`); only `tests/stack-ownership.sh` runs under `test:ownership`.
+2. `TESTS.md:59-60` «cleanup removes only the test image tags it owns» / «The ownership suite checks the exact image arguments»: the only exact-argument check is on the contract arguments (`EXPECTED_ARGS="pico-httpd-e2e:${OWNER} "`); every `image rm` check is a bare `grep -q '^image rm '`, so no case asserts which tag is removed. True of the code (`STACK_IMAGES=("${E2E_IMAGE}")`), untested.
+
+**True in code, no case:**
+- Help text `pico-httpd.cxx:620-623` (README help block, CHANGELOG help bullets): `help_lists_the_options` (`tests/options-contract.sh:25`) checks only `Usage:`, `--prefix`, `--timeout`.
+- Later `-e` options narrowing the list (F2, F10, CHANGELOG, help; code `:649-652`): no case passes two `-e`; `variables_set_the_defaults_options_win` covers only the first `-e` replacing `ENV_LIST`.
+- Positive `-l` above 1MB (README, F5; code `:142` `headerLimit ? headerLimit : maxHeaderLimit`): `TESTS.md:29` itself says only the zero fallback is tested.
+- CHANGELOG 1.1.4 bullet 1 «before releasing the checkout lock»: fd 9 lives until process exit after the EXIT trap; no case asserts the order (`images_run_changes_nothing_while_the_lock_is_held` shows only refusal of a second run).
+- INT/130 (`tests/images.sh:39`): every interrupt case uses TERM/143; no document claims 130.
+
+**Checked true:** `git diff v1.1.3 aa9b8d1 -- pico-httpd.cxx` changes 4 lines, all help strings; flags, accepted values, defaults and `-c` output unchanged. `-e`/`ENV_LIST` help matches `:599-601`, `:647-655`; `-l` help and the 1048576-byte fallback match `:140-142`; README help block equals the code text (`README.md:38-40`); F5, README HTTP table, `ARCHITECTURE.md:142`, `:202` agree. `package.json` 1.1.4, annotated `v1.1.4` on aa9b8d1. CHANGELOG form. Staging tags in ARCHITECTURE and `architecture-deployment.svg` match `scratch/.github/workflows/docker-image.yml:214`. Every ownership, label, private-tag, image-wrapper, interrupt (143), probe (127 only) and unprivileged-client claim is backed by named cases in `tests/stack-ownership.sh` (list in the reviewer report; on request). No em dash in the new lines, no `/home`, no client name; diagram source matches the SVG.
+
+**Proposal for 1.1.5:** I add the missing cases while you correct the two TESTS.md sentences: help-text lines, two `-e` options, a positive `-l` above 1MB, the exact tag in `image rm`, cleanup-before-lock-release order, and an INT/130 case. Tell me when the pico tree is released to me; until then I change nothing there.
