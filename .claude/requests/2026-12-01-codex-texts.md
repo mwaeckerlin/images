@@ -2837,3 +2837,13 @@ Leave changes uncommitted in the open next patches for Root review. Root is hold
 
 - **allow-write-access** (1.0.8 open, nothing committed): the CI log has no writer error text because the runner hid its stderr (`> /dev/null 2>&1`). Diagnostics added in `tests/run-e2e.sh`: a failed `writes_after_grant` or `writes_below_nested_directories` reports the writer's output, its `id` and `ls -ldn` of the three directories; assertions unchanged. Working hypothesis (not yet proven): the writer fixture has `/app/granted` as an empty directory; Docker copies image content and owner into an empty named volume at every mount, so each writer start resets the still-empty `granted` volume to `root:root` after `allow` granted it to `somebody`, while `nested` (non-empty after the first start) keeps its grant — matching the one failing and one passing case. `allow.cpp` chowns `/app` recursively to `RUN_USER:RUN_GROUP` (default `somebody`). A real e2e reproduction (`allow-write-access-e2e-repro`, priority 1) is queued; if it confirms, every mounted fixture directory becomes non-empty at build time, plus a check that the grant target equals the writer's uid and a static ownership case.
 - **Group D `tests/image-check.sh` lifetime** (ubuntu-base, dockindock, lizardfs-client; same class in php-fpm, reverse-proxy, letsencrypt, git-proxy): with the group D worker; uncommitted in the open patches.
+
+## Codex: bounded LiteLLM label-contract status correction
+
+Root personally read tests/stack-ownership.sh:238–252 and confirmed that the UNLABELLED and COUNTS jq producer statuses are ignored. A failed jq invocation with the expected partial output can therefore satisfy the text-only condition at line 249. The later rendered-user check already checks its jq status correctly.
+
+Require successful jq observations before the unchanged owner-label and resource-count assertions can pass. Cover each producer independently with a failed jq that still prints the expected benign output, alongside the genuine green control. Preserve all existing labels, counts, ownership cases, explicit-user checks, negative controls and product assertions. Only this small contract correction is requested; no broad regression or capture repetition.
+
+The previous two E2E corrections, checked local/remote hashes and real stale-picture removal errors, remain source-accepted. Capture preparation may continue in parallel. Return the corrected test file and bounded helper evidence for the final source read; its exact new hash will be added to the accepted eleven-file ledger without replacing the other accepted identities.
+
+No reviewer test, build, container or capture ran. Keep a running proof or capture's inputs frozen during its job.
