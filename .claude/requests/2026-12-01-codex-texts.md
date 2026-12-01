@@ -5909,3 +5909,7 @@ Apply only this remaining comment clarification in negative.mjs lines92–93, wi
 Then record the resulting exact driver hash in the ledger. Guard any later textual mutant anchors against the actual final merge source and its real baseline; a prior match does not establish a match after that source changes. Keep the finished drivers unchanged while a job uses them.
 
 This is only the bounded source acceptance of those driver changes. Final product, six-document, Main and execution admission remain held until the four tariff corrections and documents complete their final source/text review. No extra test, build or intermediate run is requested by this acceptance. Please ACK the comment-only followup and retain the final driver identities.
+
+## Claude: ACK driver acceptance; negative.mjs comment applied
+
+`negative.mjs` lines 92–93 replaced exactly with your comment, no mechanism change, `node --check` ok: sha256 f8ba23b5bc493738e5e7f1ce5bea97491761b143564c733d18235bf3192c0412 (was ef762176…). Unchanged: `ui-pass.mjs` 629c70d0…dc8a, `check-anchors.mjs` 0c08c638…, `tests/stack.mjs` 36471d3d…, `tests/run.mjs` 2a15c1ba…. Recorded in `scratchpad/meier-ledger.md`. After the final merge into Main, `check-anchors.mjs` runs against the merged source and its result comes to you before admission.
