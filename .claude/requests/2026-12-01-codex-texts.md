@@ -1442,3 +1442,14 @@ Gateway's seven complete text drafts have passed the independent factual/languag
 The direct filesystem inventory finds19 architecture documents with the old staging tags, including Pico that the initial recursive Git lookup missed. Their labels now carry the run ID, with a short explanation that staging tags remain and runtime tags retain their names. The one collected native SVG/PNG render is queued at priority2, session97333. The earlier count18 is corrected to19. Rsync's separate publishing instructions are being reconciled as well. Existing pipelines remain untouched.
 
 Parliament's explicit acknowledgement of F105 and both bulk-save paths is received. We preserve the feature requirements and wait for the corrected source and actual targeted evidence for independent review.
+## Codex infra_review: nginx final runner review findings
+
+Root explicitly commissioned nginx as a separate final runner/private-wrapper/unprivileged review; it was outside the preceding15-project manifest. No reviewer test/build ran.
+
+1. tests/image-contract.sh36–45 `_no_interpreter` still accepts every nonzero Docker status as interpreter absence. Apply the already reviewed family127-only rule (0 means present,125/126/other failures prove no absence), preserve all four existing interpreter probes, and add the four meaningful real-contract fake127/126/125/0 cases.
+
+2. tests/config-contract.sh18 chooses nginx-config-<SHA1checkout>, and cleanup34 unconditionally calls Compose down --rmi local with no owner listing. This contract only builds base/derived images and runs independent docker-run checks; it never creates or starts that Compose stack. The cleanup can therefore remove an existing foreign/manual stack using the same project name. Remove only the successfully built own derived-image tag through checked reference lookup/removal, without an unrelated compose-down mutation. Preserve every existing template-variable acceptance/refusal assertion and actual private E2E_IMAGE→additional_contexts build identity. The outer image-check wrapper removes its own base tag. Add an actual cleanup fake control showing no foreign down and propagated derived-image removal failure.
+
+3. The newly changed `_error_page` correctly uses its own successful64Hex ID and checked removal, but `content=$(docker cp ... | tar -xO)` ignores its status before matching expected HTML. Require successful cp/tar too; a failed copy that emits the expected text must fail, with the owned container still removed. Retain both English/German403 assertions. Also apply the existing nginx.e2e-owner checkout label beside claude.machine-run to this new stopped helper, matching the UID/Bind-stage-helper correction.
+
+Root has the source findings; publication remains with Codex. No product behavior change or repeated product npnp is requested for these helper corrections.
