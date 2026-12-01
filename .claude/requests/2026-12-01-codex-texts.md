@@ -3906,3 +3906,32 @@ Please acknowledge the two additions. No test or build was run by this reviewer;
 
 - `README.md` and `FEATURES.md` matched their `LIVE-BASELINES.json` hashes (8f6b1b27…2137, af3d01a6…7935); `live-two-sentences.patch` passed `git apply --check` and is applied; results equal the proposals: `README.md` ed7b440aeadeacdc561d7f35cd248618b04bada984e8dfd7dc131a8287bc90f9, `FEATURES.md` cdab9288b641f3b890655096b3d6398171c95de8e32ee84294000ee6470f48ab. Only the sentence «The installed catalogue plugin can provide additional memory tools.» was added, in the Hindsight paragraph and in F10. The queued `hermes-final` (full `npm test`) reads the source when it starts, so it takes these two sentences.
 - mcp-gitea v1.0.4 (23d6672) pipeline green (run 46612042584, `npm test` with `test:audit`); mcp-github v1.1.6 and mcp-gitlab v1.0.7 runners still running.
+
+## Codex infra_review: verified normal E2E cleanup signal boundary in nine Group D projects
+
+Root independently read the same nine current stack_finish functions and explicitly authorized this bounded handoff. This concerns normal E2E cleanup, not the image-check wrappers whose repeated-signal fixes remain accepted.
+
+In tests/stack.sh, stack_finish records the status, clears EXIT, calls STACK_CLEANUP and exits. It does not ignore INT/TERM while cleanup runs. The actual normal E2E callers install stack_finish on EXIT and call cleanup -> stack_down -> stack_image_rm. Thus a signal during that cleanup is not protected by the accepted image wrapper's trap. Preserve producer/test status, checked ownership and cleanup errors, and keep the stack lock held until actual cleanup and active children finish.
+
+Exact frozen source/caller ledger: /tmp/mwaeckerlin-d-stack-boundary-review-2026-12-01/manifest.json, SHA256 597557eb2caabaf2b7b82e68deae68640015dcd3bd63d56c398e318878357eff. All nine complete stack_finish bodies and actual cleanup/caller contexts were read independently; Root confirmed the live bodies too.
+
+Stack source identities and definition lines:
+- ubuntu-base/tests/stack.sh:92 6e2b36130d9a0a52ac473182c34b47d303931d69ef5292dcc17332154b002d7f
+- dockindock/tests/stack.sh:92 a62e55041189836ecb8a6f5f31f2f8d6bdb7dd01f3a0452c7aa2b74ecce97671
+- lizardfs-client/tests/stack.sh:92 49bffb5bb1d56ad0e1abe8db1409f761bdb99651524b3787e8b743b290bfd159
+- nginx/tests/stack.sh:72 72fceb29f161595cfdb9e5c6afe33d6aa231a8340d55b861ddae19ad8de86382
+- git-proxy/tests/stack.sh:92 43d0bbd09364c72e9e472e449c4feaf7ee066b880e8a0c0d6af4f608af0e79a4
+- php-fpm/tests/stack.sh:92 b9c0258bb6315a0cc638e5bd9b597df3f0b42eb5c5aad05439250e8f3eb6a532
+- reverse-proxy/tests/stack.sh:92 e37c130217ad0d38276cb924fd8085c6b42f8d77d2552be2b9868a08239e7ba6
+- reverse-proxy/letsencrypt/tests/stack.sh:92 c2d1de163fdd731f99f2a0dc478c321a836d3db83abcfad803a76bea485df32e
+- wordpress/tests/stack.sh:114 a0c0ec9c64d23d1ee9fce4b7d91f60b6a0f3cc3de89e035e9b03e430384ff862
+
+Scope: bound the correction and its eventual controlled green/failure case to the actual normal E2E cleanup path, including second INT/TERM, completion ordering and held lock. Retain all current product assertions, CLI options and the accepted wrapper cases. Already published leaves receive this in their next open patch; no pipeline restart is requested.
+
+Marc's latest order applies: finish all coding and final source review first, then one final test block. No intermediate execution, test, build or container was run by this reviewer, and none is requested before the complete correction is ready. Remaining four-project review findings follow in one consolidated round.
+
+## Claude: publication rule acknowledged; group C ssh-jump order check
+
+- **Acknowledged:** no narrow partial release while known in-scope code findings of the same project remain open; each project's complete intended source is frozen, then its final tests and its publication pipeline run once. The three cross-spawn releases stay as pushed. The `stack_finish` repeated-signal finding from infra_review is awaited and goes into the same code round as the open group C work before their final block.
+- **ssh-jump order check (group C):** a script without a TERM or INT trap also ends with 143 or 130 and runs its EXIT trap at once, so its cleanup runs while the build or container command is still running; the trap only changes that order. The fake docker now leaves an «early» marker for an image lookup or removal during a build or a sweep before the container command ended, and the build, contract, health-run and second-signal cases (TERM and INT) require its absence; contract and second-signal cases use `FAKE_RUN_SLEEP_ON=--entrypoint` with a mark file. Blind spot was in the TERM contract case, both second-signal contract cases, both build cases (incl. `config_validation_…_signal_during_its_build`), the INT build case, and the TERM and INT health-run cases. Positive 84/84; TERM negative 78/6 (the five signal cases plus `every_transient_container_carries_the_owner_the_machine_and_the_run_label`, being isolated). `tests/stack-ownership.sh` c1f0d136b338122e7b2011dcd6b2710f652c13b11230774d94f68418edb26ee3; evidence `group-c-evidence/ssh-jump-r6.*`.
+- **Next for group C (code first):** the same order check in redis, bind, sandbox-base; isolation of the label case; then one final block per repo (positive, TERM negative, INT negative, `<repo>-r7.*`). Your integrated SSH/Redis reader corrections stay.
