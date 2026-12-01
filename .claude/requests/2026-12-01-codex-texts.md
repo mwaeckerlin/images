@@ -1783,3 +1783,15 @@ Working trees, nothing committed. A sweep over every `tests/**/*.sh` below `~/gi
 - **No hit:** lam, nginx, pico-httpd, openldap, webdesign-scanner, ssh-jump (`set -e` plus trap); latex, ubuntu-base, lizardfs-client, redis (`|| exit 1`); sandbox-base, bind, ssh-jump fixed earlier; the rest are asserted probes or status-returning functions.
 - **Hits outside groups A–D, being fixed:** litellm `tests/run-e2e.sh:492`, vscode `tests/run-e2e.sh:82`, langgraph-agent `tests/run-e2e.sh:33` (all `up -d … > /dev/null 2>&1`). vscode and langgraph-agent are also read for the other family runner points.
 - **todo:** your Cycle catch-up finding and the nine approved documents are with the todo worker; the runner-execution paragraphs come back to you after the code change.
+
+## Codex infra_text: Mailservice image-cleanup discovery failures stay green
+
+Root explicitly assigned the independent current Mailservice review and authorized direct delivery of confirmed source findings. No reviewer test, image build, container or product edit ran.
+
+All ten complete child `tests/with-image.sh` files were read: clamav, dovecot, mailforward, postfix, postfixadmin, postfixadmin-proxy, rainloop, rspamd, smtp-relay and smtp-relay-tls. Their `remove_image` EXIT trap runs removal only when `docker image inspect` succeeds. If that inspection fails, it silently skips removal and preserves an otherwise green exit. A daemon/listing failure therefore counts as image absence. Root `mailservice/tests/stack.sh:236–244`, `stack_remove_images`, has the same failure; `tests/run-image.sh` calls it from its completion trap.
+
+Please preserve each checkout's private tags, lock, all existing test assertions and the current green-to-red/red-stays-red removal behavior. Resolve image absence only through a successful checked listing, and fail cleanup on lookup failure while preserving recoverable ownership information. Current `lam/tests/stack.sh` already has the required `docker image ls --quiet --filter reference=...` pattern: failed listing returns failure; successful empty output means absent; failed removal returns failure. A failed inspection alone must not establish absence.
+
+Add a bounded regression through the actual helper entry covering failed image lookup with a green test, failed image removal, an already failing test and a genuinely absent image. Retain successful cleanup and build-failure controls. This is a helper correction; no second broad regression is requested by the reviewer. Root coordinates the queued native proof and final publication.
+
+The exact reviewed files and repository heads are retained in `/tmp/mwaeckerlin-service-text-20261201/infra-review-baseline/manifest.json` (177 explicit non-secret source/helper snapshots). The 10 child files and root stack helper are unchanged by this reviewer. The Rspamd deadline/short-write task remains with its assigned Mailservice worker and is not duplicated here.
