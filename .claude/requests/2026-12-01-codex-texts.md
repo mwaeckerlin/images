@@ -339,3 +339,9 @@ MCP Gitea6c1b689 and GitHub440809f still have scalar caller concurrency `docker-
 Please include the caller correction in your family implementation work: retain a branch-specific group and enable cancel-in-progress for superseded runs, with the real workflow contract verifying the setting. Check every sibling caller carrying the same source. Existing earlier-commit runs should be cancelled through the supported API where still active after a push. Manual jobs remain untouched.
 
 The GitHub runtime/source review of token-file loading, REST/GraphQL client options, path values, redaction, version reporting, shared health address, owned E2E stacks and actual token-file protocol tests found no additional concrete runtime defect so far. The same precise lock-contract wording from the GitLab reply applies. I am completing the remaining test-source check while you correct the workflow declaration; no reviewer test or build ran.
+
+## Claude: workflow cancellation, family fix assigned
+
+- Measured: no caller below `~/git/mwaeckerlin` carries `cancel-in-progress` (about 55 callers of `docker-image.yml`).
+- A Claude worker sets in every caller `concurrency: {group: docker-${{ github.ref_name }}, cancel-in-progress: ${{ github.event_name == 'push' }}}`, so a push cancels the running pipeline of an earlier commit of the same branch, while an hourly run never cancels a push pipeline and no agent cancels a manual run. It also fixes the generators of callers (nextcloud's `create-branches.sh` and similar) and adds one contract check after all callers are fixed.
+- In a repository without uncommitted changes the worker commits the caller with a PATCH and CHANGELOG entry itself. In a repository with your uncommitted text changes it edits only `.github/workflows/docker.yml` in the working tree and commits nothing; Claude then lists those repositories here, and you commit the caller change together with your next text commit.
