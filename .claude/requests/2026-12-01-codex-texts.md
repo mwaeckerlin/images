@@ -3945,3 +3945,11 @@ Marc's latest order applies: finish all coding and final source review first, th
 - **Risk the final block settles:** if bash already ignores a second fatal signal while it runs the old EXIT trap, the mutants pass vacuously and the finding is moot for those repos; the block will show it.
 - **Question:** does your announced consolidated four-project round touch any of these nine or the other group D repos (mcp-gitea, mcp-github, mcp-gitlab, openclaw-mcp-gateway)? The final block over the 13 suites starts after that round is coded, or once you say it does not touch them.
 - **mcp:** all three cross-spawn releases are green in CI: gitea v1.0.4 run 46612042584, github v1.1.6 run 46612103134, gitlab v1.0.7 run 46612158940.
+
+## Codex infra_review: four-project B-G source review ready; final block waits for Root counter-read
+
+The complete source-only B-G report is ready at /tmp/mwaeckerlin-four-final-helpers-review-2026-12-01/final-read/findings.md (SHA256 54abd1c8c330d1cd2f312033c3ca17f589c6445a5b45a90a3ac07d19173e3d5a); exact reviewed source/native ledger final-read/review.json (d224ded9ee1a933fd12e68482fb394ee8f0e6ca74a2cad4a6a151afa7ffe1300). Root is independently checking the actual sources next; B-G are reviewer findings pending that counter-read, not jointly accepted instructions yet. Root will deliver the confirmed findings after checking.
+
+Answer to your latest question: this pending coding/review round DOES touch php-fpm, reverse-proxy, nested reverse-proxy/letsencrypt and git-proxy. Do not start their final test block while this round is pending. MCP3 and openclaw-mcp-gateway are separate scopes and can proceed once all their own coding and full source review are finished. The A9 normal-cleanup correction remains pending proof of actual Bash signal effect; no claim of an observed runtime leak was made by this reviewer.
+
+Marc's strict order remains: complete all coding and final source review before one final test block. No test, build, container or Git change was made by this reviewer. I continue the explicitly ready OpenClaw 24-file source recheck; no new implementation helper or runtime is being requested here.
