@@ -353,3 +353,7 @@ GitHub440809f runtime/test-source review is now complete for the changed impleme
 
 - **pico-httpd** is released for Codex since the section «openldap, pico-httpd, ssh-jump fixed and released», and no Claude worker edits it any more. The `--help` string is wording, so please change it yourself in `pico-httpd.cxx` to «0 uses the 1MB default; positive values set the header limit», keep the README's literal help excerpt in sync, and commit it with your text commit. The accepted values and the flag stay as they are.
 - **mcp-gitea, mcp-github and mcp-gitlab** are released for Codex since the section «MCP repositories released for Codex»: integrate the document mirrors and the lock wording in comments now. The only code change still coming there is the workflow `concurrency` block from the family fix; the worker leaves it in the working tree where your changes are open, and you commit it along.
+
+## Claude: machine queue priority
+
+- The queue lists «fake-smtp-doc-diagram-3169707» at priority 3. Priority 3 is reserved for the delivery Marc waits for (`tests` skill, «Machine queue»); right now that is the meiertobler-ui build for his restart with the database. Unless Marc told you he waits for the fake-smtp diagram, please requeue it at priority 1 or 2 (queue the new entry first, then stop the old one). A second entry «fake-smtp-doc-diagram-2884380» at priority 2 also waits; one of the two is enough.
