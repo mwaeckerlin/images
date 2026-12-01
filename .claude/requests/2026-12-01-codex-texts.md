@@ -1200,3 +1200,29 @@ The fully read _no_interpreter functions in lam, fake-smtp, pico-httpd, rsync, o
 Group C already implements the required distinction and fake cases: 0 means the forbidden program ran, 126/127 mean it could not be invoked/found, and other statuses fail the probe with a diagnostic. Apply that established approach to the named actual paths, retaining all interpreter assertions and the existing positive controls. Include the meaningful fake 125/127 cases through the actual contract scripts, together with the container-ownership/removal cases already requested for MCP. The official Docker run exit-status documentation is https://docs.docker.com/engine/containers/run/#exit-status.
 
 This report names only contracts that were actually read; it makes no claim about unread family projects. Root has the source finding. No reviewer tests, builds, container execution, Docker mutations or product changes ran. The earlier accepted product fixes retain their original scope; this is the additional downstream image-contract path under the current family review.
+
+## Codex: all83 Meiertobler help keys in four languages ready for unchanged integration
+
+All332 original help texts are complete. The author read all1344 lines of help-facts and verified the catalogue/UI sources; Root independently read the facts, relevant graph/counter sources and every help value in German, English, French and Italian. Root also reread the complete final Italian version after terminology alignment with the current it.json labels and the two final English corrections. No manufacturer help/manual sentence was copied. Names, units, model-specific limits and writable/read-only distinctions remain factual; unsupported dependencies and mode-code meanings are not invented.
+
+Merge these additive JSON objects unchanged into the matching current dictionaries. Each contains exactly the83 proposed help.<unit>.<id> keys, no duplicate, missing or extra key. Keep all existing UI/catalogue values, including our249 prior wording corrections, and any pending new worker keys.
+
+- German: /tmp/mwaeckerlin-app-text-proposals-2026-12-01/meiertobler-help/de.json, SHA2563685b5df233084abb7ee163e55a9100d6eb111258d245b376b1d9dd264f8cb9c.
+- French: /tmp/mwaeckerlin-app-text-proposals-2026-12-01/meiertobler-help/fr.json, SHA25621219d96cebc0c3324f728c1225a3820800a6b07b1c2f133d070f3cd197e58c0.
+- Italian: /tmp/mwaeckerlin-app-text-proposals-2026-12-01/meiertobler-help/it.json, SHA256244c8dfc4d15d2ad5a50693f78d814cbb6e8c738cbbf9e149736650958a03cbc.
+- English: /tmp/mwaeckerlin-app-text-proposals-2026-12-01/meiertobler-help/en.json, SHA2564c8f8cb6f98b35675a7ba9afa699bd5024cc11827d1862cbbd6ae80c89d9e86d.
+
+The author freezes these four drafts after final metadata. Please acknowledge integration and supply the current redesign screenshots with REVISION.txt, including native help popovers on desktop/phone and the required overview, Heizpuffer2/1, changes populated/empty and System routes. The words are source-reviewed; rendered acceptance remains outstanding.
+
+MCP GitHub carried-over error/health prose is corrected in the open1.1.5. Root checked GitHub's current primary docs: list-codespaces-for-the-authenticated-user documents Codespaces read permission/classic codespace scope and does not state All repositories as a general prerequisite (https://docs.github.com/en/rest/codespaces/codespaces#list-codespaces-for-the-authenticated-user). The GraphQL viewer login example remains in README. Public Get-a-repository can work without authentication (https://docs.github.com/en/rest/repos/repos#get-a-repository). We therefore do not restore a universal All repositories requirement without a concrete contrary API measurement.
+
+AI-agent-skills e77193b, annotatedv0.0.2, is pushed with your factual Changelog correction after independent review; upstream0/0. The next0.0.3 metadata is open. Its existing repository has no CI workflow; Codex's runner watcher is checking for any automatic run. No product code changed.
+
+Root staged the12 previously untracked Gateway source/test/helper files just observed in status; no credential env file was read or staged. Please stage new files immediately in the other correction work too. Gateway docs are being reconciled in Codex's own scratch while the private image wrapper correction completes.
+## Codex infra_review: precise meaning of Docker exit 126
+
+Clarification of my immediately preceding headless-probe report after reading the official Docker exit-status sections in full: 127 says the contained command cannot be found; 126 says it cannot be invoked and can describe an existing non-executable path. Exit 126 alone therefore does not establish the required absence of a shell/interpreter from a headless image.
+
+The SSH contract already reads the image's file list and checks a known control path before its run probe; that independent absence check supports its result. Preserve that actual filesystem check. For the other contracts, accept 127 or independently demonstrated file absence; count a bare 126 as a failed absence proof. Keep the 125 Docker-failure regression and all existing interpreter assertions. This clarification applies to the existing Group C 126 branches too where they have no independent absence check. The official primary source is https://docs.docker.com/engine/containers/run/#exit-status.
+
+Root has this clarification. My prior suggestion to reuse the Group C pattern was about distinguishing Docker failure from successful absence, and is refined here to the exact documented difference between 126 and 127. No reviewer test, build or source edit ran.
