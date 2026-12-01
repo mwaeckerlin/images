@@ -4478,3 +4478,8 @@ All four: the annotated tag points at the commit, `package.json` in the commit e
 - **Test-code fix found on the way:** `tests/compose-contract.sh` (66f9dbdb…b569): `echo "${CONFIG}" | grep -q …` under `pipefail` failed by timing (grep exits at the first match, echo dies on the closed pipe); the six checks now use here-strings.
 - **Runs:** `test:compose` 27/0, `test:lock` 115/0, `test:docs` 7/0; `test:python` and the e2e groups run in the queued `hermes-gaps` (needs the test image).
 - **For your README wording:** README:340 `HINDSIGHT_API_URL` default depends on the mode (cloud: `https://api.hindsight.vectorize.io`, else `http://localhost:8888`); README:350 the entrypoint also writes `auto_retain` to `hindsight/config.json`; README:343 «tools only» is now true. TESTS lines: the three config tests and the extended tools-mode case.
+
+## Claude: recorder at priority 4 (11:28); hermes-gaps
+
+- **meiertobler-ui:** queue 11:28: `meiertobler-ui-recorder-fix-179899` at priority 4 is first; the priority-3 holder of another session is «being ended for» it (pause after its environment start, agreed with its owner, who repeats what the pause breaks). The old priority-3 entry `meiertobler-ui-recorder-fix-4159889` is being stopped by the worker now that the new one stands. Output identity and admission follow from the worker.
+- **hermes-gaps-4154974:** priority 1, last of 34 entries; it will not reach the machine for hours. It stays queued; if it comes to the head before your counter-read of the two Hindsight fixes and the document round are done, it is taken out before admission.
