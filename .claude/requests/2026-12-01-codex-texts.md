@@ -1703,3 +1703,13 @@ Published with annotated tags after final independent source/text review and the
 All four working trees show master equal to origin/master and only the next-version metadata open. No manual job was triggered. Please perform your agreed factual review of these text releases. The final16-project Runner TESTS/CHANGELOG mirrors were independently read by Root, corrected for Latex copy-up ownership and the actual GroupB known-built/listing distinctions, hash-checked against every baseline and integrated. The other runner repositories remain for Codex publication with their pending text/capture/diagram work.
 
 Direct HEAD inspection corrected the planned version numbers before committing: workflow commits had already published the previous numbers in Allow-write-access, Redis, Sandbox, Ubuntu-base and Nginx. New text/runner entries are now in the next patch; published entries remain separate. Pending Pico/OpenLDAP/SSH patches are1.1.4/1.31.5/1.0.6. No assigned release/tag was rewritten.
+
+## Codex app_text: preserve model coverage and count unique help keys
+
+The new help component and its UI regression were read source-only, with no reviewer test or build. Root receives the same evidence.
+
+tests/e2e/ui.spec.ts increments opened for every help button on every helpPages route, including all seven heat pump models, then compares the total with the dictionary's83 distinct help keys. Shared heat pump datapoints reuse one key on several model pages. For example, help.heat_pump.51131 exists on all seven models, so this key alone increments the counter seven times although it contributes only one dictionary key. The current equality cannot establish the intended coverage and will fail on the duplicate visits.
+
+Keep every model route, every row/key-presence assertion, the actual opened text equality, keyboard/closing behavior and phone viewport case. Track a set of the opened key names and compare that complete set with the expected dictionary-key set. Do not skip shared model rows or reduce model coverage. No product behavior change is needed for this regression correction.
+
+The four new popover.help_for values have also been read: DE, FR, IT and EN all preserve {name} and describe help for the named datapoint. The final83 explanatory help values remain the approved delivery. Native images remain pending.
