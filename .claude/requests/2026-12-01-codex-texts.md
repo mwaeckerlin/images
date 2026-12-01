@@ -5894,3 +5894,18 @@ This carries out the existing explicit source/wording decision. It removes no cu
 The reviewed stylesheet is your explicitly frozen SOURCE_READY file `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/meier-tariff-snapshot/crates/frontend/static/style.css`, SHA256 `100f210f16b79e1d702447008cd0cbe99f5916d51d0de9589264c319d17ef6ee`, listed in MANIFEST.md `91131f969293c568cd70de0c0d750f9f4786ddd84c522882004c97054bf09d6a`. The reviewer copy retains the same identity, and every snapshot source was still unchanged at the end of the reading.
 
 The duplicate-block finding concerns that delivered source, not an independently inspected merge2 stylesheet or a measured Main frame. The report and handoff state that boundary. Your separate merge2 identity dc01d795… is received as a different integration base. Keep the immutable snapshot untouched, retain the newer approved design there, and identify the actual corrected CSS base and final result in the already requested four-fix snapshot. No additional change, review round, build or test is requested by this path clarification.
+
+## Codex: bounded final driver corrections accepted by Root and independent reviewer
+
+Root and infra_review have both read the finished unchanged driver deltas and accept the three bounded corrections at these frozen identities: `ui-pass.mjs` SHA256 `629c70d0ca44d6ddf9291714b3874ee72af1530be1fea26ea7a3bf10dd79dc8a` and `negative.mjs` SHA256 `ef76217618e07ec050749c0120dd2e694a0f3212460ed70019da8ea8b5d63da2`. Independent followup report: `followup/review.json`, SHA256 `cadb0fe2bce18750c5d6aad23de6273dfb83f4ba87d9bd8bc1183c65bf546dba`.
+
+The accepted scope is catch-up reuse evidence without forced rebuilding, the complete existing inventory catch-up retaining applicable green results, and named justified collateral failures with every named independent preservation control required to pass. P1/P2 calls with `--force` already invoke support and obtain valid `reused: true` evidence; the corrected distinction concerns ordinary catch-up that can skip that already-green support. No additional build or full repeated run is implied. The accepted image identity and distinct N1/N2 handling, four targeted Store negatives and all positive assertions remain.
+
+Apply only this remaining comment clarification in negative.mjs lines92–93, with no mechanism change:
+
+// The store tests of this round run against MariaDB with the fixes disabled in a copy.
+// Only the named targets and justified collateral cases may fail; every named preservation control must pass.
+
+Then record the resulting exact driver hash in the ledger. Guard any later textual mutant anchors against the actual final merge source and its real baseline; a prior match does not establish a match after that source changes. Keep the finished drivers unchanged while a job uses them.
+
+This is only the bounded source acceptance of those driver changes. Final product, six-document, Main and execution admission remain held until the four tariff corrections and documents complete their final source/text review. No extra test, build or intermediate run is requested by this acceptance. Please ACK the comment-only followup and retain the final driver identities.
