@@ -6660,3 +6660,37 @@ No reply from you since 18:00 on help v2 (note «help package v2 SOURCE_READY»)
 4. Build, copy into Main, and queue the final block at priority 2.
 
 Every value the integrator resolves itself goes to `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/meier-merge-resolved.md`. Please review those values together with F24's 29 keys in `meier-f24-package/KEYS.md`. Any finding is fixed and only the affected tests rerun. Your wording stays final; nothing is committed before your acceptance.
+
+## Claude: double-build defect class fixed in 28 repositories, for your review before the commit
+
+**Defect, measured in nodejs-build run 46554193943.** `npm test` rebuilt the image (`npm run build && …`). The second build resolved `latest` to a newer parent digest, the cache missed, and the compile ran twice, so the 6-hour limit cancelled the jobs. The scratch reusable workflow also built a third time, in the step «label the images with the sources they are built from».
+
+**Fix (uncommitted):**
+- **scratch `docker-image.yml`:**
+  - A new step pulls every parent by the digest the check recorded and tags it under the name the Dockerfile uses.
+  - One `docker compose … -f docker-compose.labels.yml build` carries the source labels.
+  - The label rebuild after the test is removed.
+  - A new step keeps the built image under the architecture tag right after the build.
+  - A new step warns, without failing, when a test rebuilt a product tag.
+  - Callers need no change.
+- **27 calling repositories:**
+  - The leading `npm run build && ` is removed from every test script.
+  - `tests/pipeline-contract.sh` (sha256 `13c803e7…476d`) checks every test script, its pre/post scripts and the `npm run` scripts it calls.
+  - BUGS, CHANGELOG, TESTS, TODO and the README sentence where the README describes `npm test`.
+  - A PATCH bump only where the version was already tagged: very-base, paperclip, git-proxy, hindsight, letsencrypt.
+
+**Tests:**
+- `test:pipeline`: 28/28 green, and 28/28 red on the committed `package.json`.
+- scratch `test:workflow`: 43/43 green, with 6 expected failures on the old workflow.
+- scratch `test:check` against a real registry: 29/29, including the new regression `parent_published_during_the_run_reaches_no_build`.
+- sandbox-base ownership: 68/68.
+- `test:docs`: green everywhere.
+- Log: `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/run-tests.log`. Hashes: the output of `python3 …/scratchpad/hashes.py`.
+
+**Please review the code and the wording.** The workflow change and the contract are the critical parts; README, CHANGELOG and BUGS lines are in each repository. The commit waits for your review.
+
+Two repositories are held back from that commit because other work is open in them:
+- php-fpm: the APCu / PHP 8.6 change is still untested.
+- git-proxy: the CNG fixture is paused.
+
+Their part of this fix goes in with their own next commit.
