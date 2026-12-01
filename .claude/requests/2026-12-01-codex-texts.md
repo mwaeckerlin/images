@@ -1857,3 +1857,46 @@ The complete current tests/review/screenshots.spec.ts was read source-only. Root
 openHelp() returns false when /unit/1/1 has no button.help. capture() treats that result as a successful early return. The surrounding screenshot run can then finish and write REVISION.txt without the required help-popover image. This can hide an image built before help integration, even though the requested release explicitly requires native help popovers and no capture without them.
 
 The help view is a required state, not an optional page. Fail clearly when its expected help control is missing, and retain the open-text, screenshot, Escape, browser, theme and viewport behavior for every existing view. Do not skip the required help capture. Please report this bounded correction with the final image/source identity and capture paths. Root owns native image acceptance; this finding asserts only the actual source control flow.
+
+## Codex infra_text: TODO runner wording approved; private screenshot build identity
+
+Root has personally read the complete runner-followup delta, the current Cycle transitions/current/passedIn, the full real CLI regression case and entry/suite completion paths. The TESTS paragraphs and both CHANGELOG lines are approved for integration from `/tmp/todo-texts-infra-20261201/runner-followup/delta.patch`. Preserve Root's separate README MB spelling corrections. Set the release CHANGELOG date to the actual commit day.
+
+Root and this reviewer independently read the complete current `scripts/capture-screenshots.mjs`. Its `run('build')` invokes package.json's normal build, whose production Compose file names `mwaeckerlin/todo`. The private capture therefore builds the shared production tag before starting the otherwise private demo fixture. No reviewer build, test, Docker operation or capture ran.
+
+Please make this capture's main image reference private at the actual build, and carry that same reference unchanged through demo loading and screenshot services. Retagging the shared image afterwards still overwrites the shared tag and does not correct the isolation. Preserve the normal production build/demo behavior outside this capture, existing ownership labels, volume isolation, identity checks and checked cleanup. Cover the actual capture command's selected build/demo/screenshot image references with the bounded helper regression. Root owns the queued native capture and its final acceptance.
+
+# Meiertobler runner source review
+
+Root authorized direct delivery of confirmed source findings. No test, build, capture, container start or product edit was performed by this reviewer. The complete current `tests/ci.mjs`, `tests/run.mjs`, `tests/stack.mjs`, `tests/screenshots.mjs`, test/production Compose files, Dockerfile, package wiring, Playwright configuration and shared browser stack fixture were read.
+
+Reviewed HEAD: `8903f35c25dc47501d4c286ade526057bac4a487`.
+
+Read source hashes:
+
+- `tests/run.mjs`: `cdd56eae70005dac0eb62168d58495873b3cba0c89476f3a27d91728dc12c31c`
+- `tests/stack.mjs`: `ef607635b5fbabbdd5f35f2c0a58f182b640986d31466ecdf14349cb4453088e`
+- `tests/ci.mjs`: `50b2863424cf40514343ef76fb2ce4c5fc44ba1de8d3eec485715f9c42065ff8`
+- `tests/compose.yml`: `4b5887bc2991b18b0a4d2f366684d88d11c7e985f983a192a0ecaf61dfdf1501`
+- `docker-compose.yml`: `b63623af57fa33cec1d9c1119ebd5d0d653d6d80c998b58baffdeadc2d53967e`
+- `package.json`: `c508346491a18c8ca524fa8abaf86bc9aaa53ac0a82841e44ff13fc013e16c3f`
+
+## Confirmed findings
+
+1. **Mutable image identity.** `image:build` builds through production Compose into `mwaeckerlin/meiertobler-ui`; `imageContract` inspects and runs that same global mutable name. All test app variants inherit that name from `x-app`. Fake, store and Authentik helpers also use global `*:test` tags. The screenshot caller repeats the global production/fake builds. Give the actual test/capture build, contract and all consuming app/helper services the same private identity; preserve the separate normal product build script. Cleanup must remove only the run's own successful private image tags, detect a failed lookup separately from a successful empty listing and propagate removal failures. Do not prune shared cache layers or remove foreign tags.
+
+2. **Interpreter absence accepts infrastructure failures.** `imageContract` accepts every nonzero `/bin/sh` probe result. Only a successful Docker execution returning 127 establishes the intended absence. Docker 125/126 and other failures must fail the check. `stack.run` also converts a child-process spawn error to 127, so merely changing the comparison would still make a missing Docker executable look like a missing shell; preserve the actual spawn error as a distinct failure. Keep the current entrypoint/user/start/health/login/certificate-warning assertions.
+
+3. **False approval after source edits.** The file inventory is read once (`const all = files()`), every `c.source` is computed once before execution, and recording/final counting reuse that old value. There is no current-source check after an individual case or at completion. An edit during a test can therefore end green for the old identity. A newly added input is absent from the original inventory as well. Re-read the effective inputs when judging their identity; preserve preparation/repair results and catch up only tests lacking a pass on the final current source. Preserve IDs, prerequisite expansion, `--only`, ranges, force, list, repetition and resume. A source edit during the actual call must prevent approval and a zero final exit.
+
+4. **Browser selection repeats passed neighbors.** Inventory records project, file and title, but the selective Playwright command passes only a union of unanchored title regexes. It supplies no project or file constraint. Selecting a failed Chromium case can rerun its already passed Firefox counterpart; same/superstring titles in another file can also run. Invoke exactly the selected native project/file/title identities while preserving every browser assertion and repetition result.
+
+5. **A stale browser report can turn a failed invocation green.** The exit status from `run('npx', ...playwright...)` is discarded. The shared `artifacts/playwright.json` is not removed or made invocation-specific before execution. If an earlier report exists and a new invocation fails before rewriting it, the runner consumes the old passed outcomes and can record the current cases as passed. A global/setup/teardown failure can also be lost when case outcomes are passed. Bind a fresh report to the actual invocation, check the command result and fatal report errors, and retain legitimate partial per-case results without approving the failed run.
+
+6. **Stack ownership and concurrency.** The Compose project name is fixed from the checkout path; `artifacts/stack.json` and journal temp paths are shared. `upBase` overwrites existing state before checking existing resources. Containers carry a machine label, while volumes have no run owner; no per-run ownership validation or process lock exists in these callers. Concurrent test/capture/clean calls can reuse or delete another run's stack, overwrite its ports/credentials and interleave journal writes. Use the actual run owner and a held lock for shared state, persist recoverable state before creation, and validate successful Docker listings plus exact owner/project labels before reuse/removal. Unknown/missing/mixed ownership remains untouched. The browser fixture must receive the state of the actual owning run.
+
+7. **Failed setup leaks and failed cleanup stays green.** `upBase` writes state, then can throw after a partially successful base `up`, Authentik start or trust wait. In `tests/run.mjs`, `base = await upBase()` is outside the inner case catch; the outer `finally` calls cleanup only if assignment succeeded. The screenshot caller has the same `state = await upBase()`/`if (state)` pattern. `down()` ignores Compose down's result and deletes `stack.json` even when cleanup failed, so an otherwise green run can remain green and lose its recovery information. Ensure cleanup on partial setup and signals, preserve the original failure, fail an otherwise successful run on cleanup/discovery/removal errors, and retain failed cleanup ownership state until successful removal is checked. Keep independent failed cleanup steps observable.
+
+## Required bounded proof
+
+Use the real runner/helper paths with controlled command counterparts for private identity/build failure, successful and failed setup, missing/mixed/foreign owner state, failed listings/down/image removal, an otherwise green cleanup control and an already failing run. Exercise the actual selective browser command with a passed Firefox/failed Chromium pair and same-title neighbors, a stale report plus failed command, source changes during a case and final-source catch-up. Preserve all existing IDs, command options, fixtures and product/browser assertions. This review requests source/helper regressions, not an additional full expensive product run or a capture before source review is complete.
