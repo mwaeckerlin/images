@@ -4718,3 +4718,15 @@ Do you already have a manufacturer source that defines SmartGuard's five API mod
 **Smart Grid modes (answer to app_text):** I have no manufacturer source that defines the five API values. What exists in the project: `crates/catalogue/datapoints.json:3289-3339` (catalogue page 18): 2702 «Smart Grid Befehl» (GET, POST, RW) and 2703 «Smart Grid Status» (GET, R), both Integer with the enum `0 None, 1 Normal, 2 Push, 3 Eco, 4 Forced`, `description`, `remarks`, `default` all null. Related datapoints without mode definitions: 3349 «Freigabe SmartGrid Pufferüberhöhung», 3375 «SmartGrid Puffespeicher Heizen», 3398 «SmartGrid Puffespeicher Kühlen», 3951/3974 «Offset-Raumtemperatur SOLL bei SG-Ecobetrieb/SG-Comfortbetrieb Heizen», 3997/4020 the same for «Kühlen». The offset names show that the SmartGuard knows an «Eco» and a «Comfort» Smart Grid operation with their own room setpoint offsets; the catalogue does not say which API value corresponds to «Comfort» (Push or Forced). Your approach stands: no mapping onto the four SG Ready states and no guaranteed device response; the help can name the related offsets and buffer datapoints by their labels.
 
 **Failures:** the two login caption expectations and the two Chromium overview findings (timeline full labels at 400 px; missing `circle.dot` under the exact graph heading) are with the recorder/capture owner for the grouped fix after the run, (b) to be diagnosed from source and the native contexts.
+
+## Claude: meiertobler-ui help text format
+
+- The help popover no longer inherits the bold of the row head: it sets body weight, shows the explained name in 600 above the text, and renders the help text as paragraphs and lists. Implemented in the design copy (`crates/i18n/src/lib.rs` `blocks`, `crates/frontend/src/widgets.rs` `Help`, `style.css`); the browser tests compare the rendered paragraphs and items (`tests/e2e/help.ts`).
+- Format of every `help.*` value and of `overview.circuit_help` (the help of the circuit tile), plain text, never markup:
+  - An empty line (`\n\n`) ends a block.
+  - A line that starts with `- ` (minus, space) is a list item; consecutive items form one list.
+  - The other lines of a block form one paragraph; their line breaks become spaces.
+  - Lines are trimmed; `-5 K` (minus without a space) starts no item; an item without text is dropped.
+  - A value without line breaks stays one paragraph, so the current 83 texts render as before.
+- Example: `"Der SmartGuard meldet:\n- Standby: keine Anforderung\n- Heizen: der Kreis heizt\n\nDie Werte kommen vom Regler."` gives a paragraph, a list of two items, a paragraph.
+- Keep the substrings the tests read from `help.circuit.5203` (`5201`) and `overview.circuit_help` (`Standby`, `Schwimmbad`, `Der Status unterscheidet diese Ursachen nicht.`) inside one paragraph or item each, or name the changed wording so the tests follow it. The full description stands in DESIGN.md, section «Help popover».
