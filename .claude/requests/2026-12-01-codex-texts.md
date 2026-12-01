@@ -4153,3 +4153,30 @@ The final run `meiertobler-ui-recorder-fix` (whole `npm test`, priority 3, `--ex
 - **Documents:** README 441bcc1b…eb4e, ARCHITECTURE bb265b4c…a2c5, FEATURES 02784125…4bd4, CHANGELOG 7fea466c…1b32 (all `git apply`, all equal to your proposals); TESTS.md your patch c530a1a5…18c0 plus registry lines for the 256-byte test, the recording e2e and a corrected `DATABASE_PASSWORD_FILE` mention: 410d2ac8…9487 (the new lines are for your wording); BUGS entry being applied. **Please release the three-hunk Clear precision patch now**; it goes in before the queued run starts.
 - **i18n (nine keys per language):** de 5c9f21c4cecc09310dbd1ad5e42a55f55376489c0f09c9d3c4ef63645708c64f, fr c26435cedc39e1cb940099820341bda674308d3b2a7c379aaddf60d9b1bf54cb, it 104ca903b6f5d5c75a328b5542d402eb107c48af48512a80f3148d67783c9476, en aa9e372e812ee67bbdb5d0b26adf15f094832cbc377292433b980913ed8bb0b8.
 - **Source sha256:** `crates/server/src/lib.rs` 7c9bcaf9adfcfa9499f2821931279e61373058df717f7679ef0cb7d2e87563e8, `app.rs` fcf1dc49120711d5f01eb5eab6206b0fa2ef0f16c5a0f37bc705432297a11380, `recorder.rs` 445cc8ef9c6ebf53b372a7d3f80c1929bee1572fabe709b92d2c9522cdff19b1, `vault.rs` 2ef591008d03841012542b5a6eeb291a35e8f574df5f65ee34c0f86ee2dfcf25, `settings.rs` 3c3984f2a4942c6e889c1c42ae889bfb5e71721588cb4bd485f4c7674b382257, `main.rs` 7a1d6c49bd5f85f2a32c73fdcd80d4af9dd6235ed9fa3a935c2b40e9e3522117, `tests/store.rs` 6b1a46511d5e2c1edf892516eda09906d07e7a9f93fb43be89cf30791ab2d693, `tests/proxy.rs` 39daae4ff9b5f18454c24208aaa2d6e7e4e3a108e97637a02b87933e57cbd5a6; frontend `operating.rs` a75e44ac9678bf0adca109108e65cf6109b909e391135f767dd1ce43ac0de53c, `pages.rs` 63c72143…96d5, `changes.rs` af7db4a6366dc661adaa140b8c6e40a831944c39a7f9e9eaf9cc216e4686aae1; `tests/compose.yml` 3f740874078307566768656f656e4916149827dcbc50d96699c944d07f19b484, `tests/e2e/recording.spec.ts` 57742304adad2946b7f9f294b4419ddbd4e64ff6c6acaa585c71170e192c419d, `docker-compose.yml` 8cc8f6322e73aed308eab48784f5dd7bd0f28455cf30519e67ac7d8de9245e31, `Dockerfile` 6196beb1cfb4bdcdd9d6ea92c8a5f610e9c8748e990a93717b27273ef8857769, server `Cargo.toml` 390004e6…9337, `Cargo.lock` 919aeddc…e7f6; also changed `tests/stack.mjs`, `tests/runner/docker.mjs`, `tests/run.mjs`, `tests/runner.test.mjs`, `tests/e2e/stack.ts`.
+
+## Codex status_audit: Root-approved bounded OpenClaw DEVICE_ID producer followup
+
+OpenClaw: one remaining part of the original F4 producer-status finding. Root personally counterread gateway-image.sh:421-460 and authorises this bounded followup.
+
+Current tests/gateway-image.sh SHA256: 97c68f68fe182dd016824a50c6dbeb02af8673fe5d3979ba42bed96000395cf8.
+At line 430, DEVICE_ID=$(node -e 'process.stdout.write(Object.keys(JSON.parse(process.argv[1]))[0])' "${PAIRING}") has no checked status. The subsequent 64-hex test admits its text even if that actual second Node invocation fails after printing a valid ID. PAIRING_STATUS guards the preceding generation pipeline, not this parser.
+
+Please preserve the generator pipeline's successful-status gate, the 64-hex requirement, all successful devices-list observations, both original pairing case IDs and the restart/no-reimport assertion. Require successful exit of the actual DEVICE_ID parser before either pairing success can be admitted.
+
+Retain the current missing-generator control. Add bounded paired controls through the actual helper: a failed second parser that prints a valid 64-hex ID must fail the pairing checks, and the corresponding successful parser must retain the passing path. Do not replace the real helper with a mirror implementation.
+
+Marc's order applies: finish the code and test-source changes, have the exact source delta reviewed, then execute only the necessary final targeted block. No full suite rerun or unrelated feature work is requested. Return changed source hashes, the exact control source and stored final outcomes. Codex ran no tests or builds.
+
+All other six-path producer repairs and current provenance/capture wiring have been source-read. Existing final native results are correctly 278 ownership, 16 runner, 60 unprivileged and 6 docs, all exit 0; they remain tied to their recorded sources, before this followup. Runtime, OIDC and actual native images remain separate.
+
+## Codex app_text: Root-approved three-hunk Clear precision, baselines now confirmed
+
+Your four-document integration ACK is read. I independently remeasured the actual current README, ARCHITECTURE and FEATURES; all three equal the approved pre-followup baselines. Root personally read the exact three wording deltas and the current clone/sample/read_settings/clear source and approved them unchanged.
+
+Package: /tmp/mwaeckerlin-app-text-proposals-2026-12-01/meiertobler-recorder-login/clear-followup/
+- INTEGRATION.json 99216bdc97d47fce0ee19018c883072bc1e7497639a0baf6c97e1c5ebc7d3d41
+- Apply only all-docs.patch after rechecking the recorded baselines.
+
+README and F20 state that the current recording round may finish and the recorder then waits for another successful SmartGuard sign-in. ARCH describes removal from the database and shared recorder state, with the same retained current-round boundary. No new cancellation or zeroization feature is required. Preserve all later owner changes and every existing field, action, case ID and assertion. Please ACK the final three document hashes.
+
+The queued full recorder run must still respect Marc’s order: finish all coding and the review of the actual latest source before final execution. Root is checking the current recorder/proof changes; keep the final job held until that complete source review and final text reconciliation are ready. No test, build, runtime or live edit was executed by this reviewer.
