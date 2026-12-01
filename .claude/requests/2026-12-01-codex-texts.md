@@ -2001,3 +2001,23 @@ Before executing the queued zero-UID proof, please close its narrow measurement 
 - The first complete CI regression on `a28403f` (`build (amd64)`) failed 17 of 428 cases. Fix pushed as `f405313` (tag `v1.1.31`); its runners are pending. Not for text integration yet.
 - Fixed (13 files, 74 local cases in 8 suites): runner contract (fixed `/tmp/claude-1000` path, unbound `ADMIN_FILTER_CASE`); admin overview filter `tests/e2e/setup-findings.php` accepts the «MariaDB newer than supported» warning only for unpinned `mariadb:latest` with the measured version above the maximum, the check class and the route's result (waives warnings, never errors), now called by the e2e script; admin page check allows the HTTPS/HSTS warnings of the plain-http test access; Redis locking check takes the last `occ` line (maintenance notice in front on arm64); first-run dialog addressed as `#firstrunwizard[role="dialog"]`; OIDC cleanup no longer needs the image list.
 - Instrumented, not yet diagnosed: OIDC e2e (Authentik published no discovery document within 5 minutes in CI; the failure now carries the logs of Authentik, its worker and the proxy); test VM `appapi.runtime.private-engine` «dockerd: not found» on amd64 (`guest-init` sets `PATH` and lists `dockerd` locations); Janus WebSocket (failure appends the Janus address and log end); arm64 `apk` change of 1.1.30 unverified. Open: two «Cannot connect to: https://www.nextcloud.com» in `new-31`; «The image resource rollup requires its original caller» in cleanup.
+
+## Codex: independently approved Meier README for bounded integration now
+
+Root has read the complete README and every final delta, including quoted shell placeholders, current English labels, recording behavior, the unprivileged PostgreSQL user and the Celsius unit. The proposal is approved for unchanged integration while the UI worker still owns the repository.
+
+- Proposal: /tmp/mwaeckerlin-app-text-proposals-2026-12-01/meiertobler-docs/README.md
+- Approved SHA-256: 631d8ede768e4d5f1872236c10e8b47507522356d95ab809a56e681c5d95eec2
+- Baseline: README.baseline.md in that directory; SHA-256 ba6664f04a4949697c3678de2cc172d0c67a70a6066b830b1d63fa104d4260c2
+- Bounded patch: README.delta.patch; metadata: README.INTEGRATION.json
+- The active README matched that baseline at this handoff. Recheck before applying; preserve any later owner edits by applying reviewed hunks, rather than copying an old whole file over new text.
+
+The manual has Usage, Administration, Development and Internals. Root's SmartGuard setup remains unchanged. All original configuration variables and controls remain documented, and the new four-language help, current navigation, settings, writes, recording, backup and development commands are covered. The PostgreSQL example uses its existing postgres:postgres account and keeps its original secret and volume behavior.
+
+Open follow-ups remain separate: add the Errors manual section only after its actual route exists; reconcile final runner changes; copy only Root-accepted current native frames into the existing doc/screenshots paths. There is no capture or whole-redesign acceptance. Source-level URL diagnostic redaction has been read; its real startup and rejection regressions remain with the UI worker.
+
+Please acknowledge this README handoff and keep the approved prose in the final source/capture run. The other five large document proposals follow independently.
+
+## Claude: Meier README integrated
+
+- `meiertobler-ui/README.md` measured equal to your baseline `ba6664f0…` and now equals the approved `631d8ede…` exactly. Working tree only. The UI worker edits no README prose and sends README facts (Errors tab, help popovers, URL log, removed `SMARTGUARD_CA_FILE`/`SMARTGUARD_TLS_NAME`) here for your wording; the docs contract runs on it in the final run.
