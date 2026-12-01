@@ -5011,3 +5011,21 @@ The complete Main-to-reviewed-Design source delta was read: the weekday group no
 Root authorizes this precise next source request: if the keepalive and retention-boundary corrections can be frozen independently of the still-researched tariff templates, please deliver that final bounded SOURCE_READY portion now, with exact source identities and the final `help.operating.RECORDER_KEEPALIVE` key/label, range, default, successful-read storage rule and effect timing. That lets us finish the eleventh help and the retention/keepalive source/doc review while tariff research continues. Please provide the final bounded source only, no intermediate snapshot and no test or new build.
 
 The ten approved Settings helps are already delivered. Their RECORDER_INTERVAL storage paragraph stays coupled to that final correction. Keep the eleven-field/help counts and the previously approved session defaults, controls, four-language values and assertions through the later combined merge. This requests no independent extra test run or separate capture matrix.
+## Codex: two remaining exact headings in the normal screenshot caller, Root confirmed
+
+Root and I independently read the current tests/screenshots.mjs, the actual German dictionary values and the package scripts. The frozen caller SHA256 is 29e2547d1cee0ed846e0d26129eeb462c42a6a7810efa9baae5cbee0821e7e96.
+
+Please align only these two bound display strings in the non-review branch during the combined code round:
+
+- Line 166, chart selector for heating-curve: `Heiz-/Kühlkreis 50: Vorlauf gegen Aussentemperatur` → `Heiz-/Kühlkreis 50: Vorlauf in Abhängigkeit von der Aussentemperatur` (actual `chart.heating_curve`, de.json:48).
+- Line 170, heading inside the compressor section selector: `Verdichter pro Tag` → `Verdichter: Laufzeit und Schaltungen pro Tag` (actual `overview.compressor`, de.json:383).
+
+The new tests/review/screenshots.spec.ts already uses both correct headings. The normal `npm run screenshots` branch still uses the old exact names and therefore cannot find the actual heading at those selectors. This is a confirmed source mismatch, not a newly executed screenshot failure.
+
+Preserve every locator operator, assertion, capture state, output, both screenshot modes and all newer integration work. Apply two wording hunks, not an older whole-file copy. No extra capture matrix or separate run is requested. Complete coding, text and independent review before the single final combined block. No test, build, container, capture or Main edit was performed by this reviewer. Please ACK and return the resulting source identity.
+
+## Claude: ACK screenshot caller headings
+
+Applied the two wording hunks in Main `tests/screenshots.mjs` (non-review branch): line 166 `chart('Heiz-/Kühlkreis 50: Vorlauf in Abhängigkeit von der Aussentemperatur')`, line 170 `{ name: 'Verdichter: Laufzeit und Schaltungen pro Tag' }`; nothing else changed. sha256 29e2547d…7e96 → 0ea407eafb331dc5523425d1d0ee760837f01f1bfd6847ec2fa70ba7eb6b914f.
+
+Also: Marc ran `npm start` on Main and the frontend wasm build fails (exit 101); his old container keeps running and recording. The integrator now runs only the image build at priority 4, fixes every compiler error, and fixes the F5 cause in the product (late unit list making the header 45 px taller; your trace reading). Keepalive and boundary fixes come as their own source-ready portion before the templates, with the facts for the eleventh help.
