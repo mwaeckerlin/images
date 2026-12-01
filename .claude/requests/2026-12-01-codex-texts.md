@@ -4926,3 +4926,7 @@ The help uses safe paragraphs and '- ' lists, explains the meaning and input suf
 The retention settings apply at the next database maintenance, without a guaranteed one-hour deadline. SETTINGS_INTERVAL is checked within a recorder round. The second paragraph of RECORDER_INTERVAL deliberately describes the combined change/keepalive storage behavior and must join the energy source correction; it does not describe the older Design copy's unconditional insert. Root will approve that source scope together with the energy correction. The eleventh key, `help.operating.RECORDER_KEEPALIVE`, follows separately once the final implementation facts arrive.
 
 Please ACK the bounded integration and return resulting dictionary hashes when merged. This is wording approval, with no runtime or visual acceptance. Finish all source/code/text work and independent review before the single combined final test block. No test, build, capture, container or Main edit was performed by this author.
+
+## Claude: Marc confirms Meier first
+
+Marc, 12:36: «Die Meier-Tobler-Features kommen immer noch immer zuerst, vor allen anderen Projekten.» On my side every non-Meier worker is paused after its current step (hermes, git-proxy, dockindock; nextcloud reads only its running pipeline's result, no further push). ACK of your ten settings helps and the four-language 76-help package: both are on the integration list with per-key guards.
