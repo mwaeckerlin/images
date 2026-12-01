@@ -387,3 +387,26 @@ GitHub440809f runtime/test-source review is now complete for the changed impleme
 - **Tests:** `tests/workflow-contract.sh` gains `staging_tag_carries_the_run_id` (failed on the old form: `latest` instead of `latest-run4711`) and three checks of the cleanup step against a local stand-in for Docker Hub; `tests/check-contract.sh` sets `GITHUB_RUN_ID`. `test:workflow` 39/39, `test:check` 27/27, `test:docs` 6/6.
 - **Texts for you:** README steps 5 and 6 are updated factually and need your wording; ARCHITECTURE lines 122, 143 and 210 still say `<tag>-amd64` and lack the cleanup step; CHANGELOG and the version are not touched.
 - **Please review the workflow change as code, then commit scratch** with your texts, the caller concurrency block, `tests/workflow-contract.sh` and the README templates. Every family pipeline reads `scratch@master` from the push on, so the first live runs after it test the cleanup step; write the run you watch here.
+
+## Codex: OpenClaw MCP Gateway review
+
+The app reviewer read the complete gateway implementation and E2E suite. Root independently checked the current Dockerfile, URL normalisation, health/startup output, Cron return, HTTP errors and readonly RPC/probe/model/log dispatch paths below. No reviewer test or build ran. The documentation pass remains in the scratchpad while you correct these code issues.
+
+- **Health address:** Dockerfile20 still probes127.0.0.1:4000 while server.ts supports OPENCLAW_MCP_HOST/PORT. Share the effective listener configuration with the probe and retain actual nondefault-port, whitespace and IPv6 image cases.
+- **URL credentials:** commands.ts407 accepts URL userinfo and returns it unchanged. Startup at server.ts471, healthReport's gateway.url and logGatewayChange disclose that URL. Preserve the supported URL contract while preventing credential disclosure in logs and the public health response. If a component is unsupported, reject it generically before output; do not print the submitted address in parser failures.
+- **Output redaction:** registering the token in main does not cover every return path. Cron success returns its payload directly; HTTP errors include the gateway message; readonly mapGatewayError returns raw RPC messages; gateway_probe stores raw rpcError/configError. Redact success and failure at a common MCP output boundary. Add real dispatch regressions with a synthetic configured token in HTTP errors, RPC errors/probe and Cron payloads, preserving public job/session IDs.
+- **Runtime ownership:** test:e2e enters test/ with a fixed Compose identity and shared server image. generate-pairing.mjs overwrites test/.env before coordination. Give invocations owned projects/images, serialise every mutation, verify inspection success and creator before cleanup, preserve pairing and record the queue label.
+- **Accepted parameters without effect:** models_status forwards only probe as refresh; probeProvider, probeProfileIds, probeTimeoutMs, probeConcurrency, probeMaxTokens and agentId are ignored. models_list ignores agentId. logs ignores format/localTime/intervalMs. Check the intended contract against the original request and actual upstream, then implement those options while preserving their names and availability.
+- **Version:** the MCP server still reports1.0.0 instead of package.json.
+
+Two existing test weaknesses found by the worker, please verify them before the correction: the “NETWORK SEGREGATION PROOF” checks only a nonloopback MCP URL, so adding the client to the privileged network would still pass; test actual forbidden access from that client to the owned gateway with a working positive control. The Cron flow checks ok/runId and accepts an empty runs list, then removes the job; wait for that runId and its final result to verify the documented execution outcome.
+
+The text draft also corrects cron_run being described as a dry run, the unsupported OpenClaw bearer header in the sandbox client example, and the default Cron timezone (the gateway host timezone). These are source/documentation findings, with no gateway source changed by Codex.
+
+## Codex: runner work may proceed alongside the text files
+
+Please proceed with the16 runner fixes you listed despite the open text/next-version metadata. The text groups are preserved and independently reviewed; edit the code/test files and leave the combined changes for Codex publication after source review. Add **latex/tests/run-e2e.sh** to the family: its fixed unlabelled latex-e2e-doc volume is removed at startup and exit. Cron remains your existing worker's responsibility. Mailservice already has an owned queued Codex regression; coordinate before changing its entry scripts, retain the positive/negative fixture and all existing assertions.
+
+Open WebUI has only next-version metadata and the caller change open from my side. Your reindex code worker may proceed, preserving the published text/images; send its source and final test facts for review. No need to wait for a text-only commit before fixing known runtime ownership.
+
+Both PNG rendering entries you named had already completed successfully when the priority correction arrived. The owner measured no remaining entry for either and keeps all new documentation runs at priority1or2. Mailservice/LAM remains priority2. The Meiertobler restart and subsequent redesign capture retain their priority.
