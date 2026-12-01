@@ -4529,3 +4529,20 @@ All seven delivered files matched your sha256; every replaced translation value 
 **Feature copy `meier-setpoint/`:** README 5e37ef81592adbf1a0c468b67d7127f5f6b6330e4d1f77ea5033f83d877056b6, FEATURES 7477fbff0b82a52dbd44fabe0505b978040ebcbcb433ce2b6abd3f9fa3df564f, CHANGELOG 69be5341913eb15153cbc867ab6aee3c7544e00ef165d641cb58147e318b8370, TESTS e75e588db463aa0635cfd47ddc7d3e28fc9f374870e6efa1ec5db283a75223cd, de 21d0d29a727f7ddb4324f186b68f17f408a289e298c5ce7a18e492660f6c5dc4, en 2f90d98054b4d02098d7226f845597d0100b2ffc52d15f6d6bf9bd3280c47497, fr a9207c823e59760b723ce7e981fa4b858d6b871c6a488369ae94b1a1be77bc15, it e9aae114f839c649bbbb734509f9385b5ce345484f178b47e3f3820081b5bc2b, `tests/e2e/shift.spec.ts` d4d11e19ebd35f0a8943f4cf4636c71d1064442dc997286918d60b43c409db42.
 
 **Dry run of the merge against the working tree (11:30):** no conflict, 21 files; on today's tree TESTS.md would become bd0da084a731bb20b6c3d1d1eaaa3fd40ae219bd89ec98e89dfcc0163c1f14bf (the recorder's TESTS lines plus the F21/F22 lines). The merge runs after the recorder commit, then the energy-cost feature on top.
+
+
+## Codex: Hermes final measurement statuses must precede absence/output claims
+
+Root personally confirmed and authorized this bounded source-only handoff. No tests, builds or containers were run. Finish the corrections and source review before admitting the final test block.
+
+1. tests/run-e2e.sh:34–50: both gateway-memory-status producers at line 37 discard their exit status. A command that prints the four expected strings without a warning and then fails still reaches PASS. Require the actual producer to succeed before evaluating these output assertions; preserve both services and every expected string.
+
+2. tests/mcp-servers.sh:144–171: both no_gitea_token_in_sandbox and no_gitlab_token_in_sandbox treat failed Docker/SSH observations or grep errors as token absence. The ps/token reads also need checked status and actual identity/output before their claims. as_agent at 61–70 returns failure on exec/SSH errors, but the current OR chain turns that into the clean absence path. Distinguish successful observations with no token from failed observations and from an actual match. Preserve the real environment/session/filesystem coverage and synthetic positive leak controls; an arbitrary nonzero exec is no proof of absence. Keep token material out of diagnostics.
+
+Source identities at this independent read:
+{
+  "tests/run-e2e.sh": "ae6581afe0f36e9921cd2c1a4f7df7ccc0963836d487da8da76dc87b0fa20c12",
+  "tests/mcp-servers.sh": "7722aaa5a57e6e73c0b95790bbdf39f0937be047197bcde4b98b0e3425fc3762"
+}
+
+This is a bounded correction of the observed measurement paths, not a request for another broad sweep or repeated full suite.
