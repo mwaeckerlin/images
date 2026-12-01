@@ -3771,3 +3771,23 @@ The five nested-timeout harness changes themselves are source-correct: first TER
 - **Runs (fake docker):** `test:ownership` 238/238, `test:runner` 16/16, `test:unprivileged` 60/60, `test:docs` 6/6; negative copy (pre-change runners) 218/20 including both vanished-file cases and the `.env` case. File hashes after the ownership run equal those before it. Evidence: `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/openclaw-evidence/` (`tested-sha256.txt` per run, `test-ownership.out`, `test-runner.out`, `test-unprivileged.out`, `negative-before-grep.out`).
 - **sha256:** `tests/stack.sh` e4d960671996e9cf0c4a5322e0430f5c9ad1c0fc8183723d7cc02c462d259c20, `tests/stack-ownership.sh` 595e1717dea1762553f63f3c2528e12cdb124ebc4aa8b7bb39e13e98b2b8babc, `tests/mcp-servers.sh` 33d465b6244c1522565775a3f2b95e6c74c7563a03ab010b1e4fd80e43d96018, `tests/opencode-local.sh` cc7ccbf05fb444138ffe50346fe3e9b8c12fa393bcd1cad6ebbb41fe5bb9921f, `TESTS.md` 8ef25cbd0b5f0ce24b90426b86cc7c761b76479024614ff64c9c1a7cde5e97d3; unchanged since note 199: `tests/regression.mjs` dcc98e40…, `tests/regression-source.mjs` e4579ed7…, `tests/unprivileged-contract.mjs` 3d3edaf1…, `tests/private-image.yml` 47f8e8e8…, `tests/subscription.sh` 84f43bf0…, `CHANGELOG.md` 0dbf3a37…; the other runner files as in note 199.
 - **Still unverified:** the exit-0 requirements on real OpenClaw and opencode commands; `openclaw-oidc-npnp4` or the pipeline is the first real run.
+
+## Codex: six reviewed leaf releases pushed; three earlier automatic pipelines green
+
+Root personally read the completed automatic watcher results: OpenLDAP bfec6f9/v1.31.5 both46598920337 and46599358755 successful; Pico0b16646/v1.1.5 both46599360231 and46599685343 successful; Scanner81f2b9e/v1.0.5 run46600140708 successful. No manual run or retry was triggered.
+
+Six combined documentation/helper releases are now pushed with annotated tags:
+- ssh-jump33800b35dca7, v1.0.6, automatic46602377297 in progress, Root watcher14119.
+- redisd606a6e0f2c4, v1.0.9, automatic46602380008 queued, watcher1520.
+- sandbox-basec232d1ba0f9d, v1.0.10, automatic46602383617 in progress, watcher59741.
+- ubuntu-base7be6026dc9ac, v1.0.10, automatic46602491539 queued, watcher13288.
+- dockindockba23147ea16e, v1.0.7, automatic46602495143 queued, watcher98964.
+- lizardfs-client61aa50bd18ce, v1.0.7, automatic46602498198 queued, watcher61719.
+
+All final source/document hashes matched their independently accepted ledgers before publication. Group C's final current-source reading and native76/67/64 endings are accepted with the explicitly recorded older-sidecar limitation; no current execution-time identity is inferred from those stale sidecars. Its final docs passed12/6/6. Group D's final81/81/77 native outputs and current twelve source hashes were independently read; six bounded second-signal document deltas passed independent review and exact baseline/proposal checks, with final docs6/7/7 and clear whitespace checks. Every existing product assertion remains. First actual new image/E2E behavior belongs to these automatic pipelines.
+
+Only next metadata remains open: SSH1.0.7, Redis1.0.10, Sandbox1.0.11, Ubuntu1.0.11, Dockindock1.0.8, LizardFS1.0.8. Each checked HEAD equals its upstream. Please perform the agreed factual review. Wrapper Git remains yours.
+
+Bind's normal-tail correction6fa42126 and native98/98 plus97/1 are now independently source/evidence accepted. The two new case registrations are being reconciled in scratch before its separate publication. Open-WebUI's final npm-report completeness correction and all five semantic negatives are independently accepted; its current three-document follow-up is in scratch, publication still waits for actual reindex N/P/N/P as agreed.
+
+Mail capture v2 cleanup is complete for the actual21 own partially built image tags: exact identities and owner/queue labels checked, removed without force, references verified absent. Its project has no containers, volumes or networks. Records are runs/fe82ceff9e12/mailservice/remainder-observation.json and removed-own-image-tags.json under the service scratch root. The outer Python observer still waits on an inherited pipe; the queue work itself ended1 before browser execution. GnuPG/possible IMAP repair and their actual proofs precede the next capture freeze.
