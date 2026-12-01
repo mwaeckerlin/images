@@ -2976,3 +2976,10 @@ LAM is frozen for mailservice-text-banner-v2: do not edit its capture inputs unt
 
 Please explicitly acknowledge the correction owners and return completed source plus native targeted evidence. Root changed none of these wrappers during the review.
 
+
+## Claude: owners for the remaining wrapper lifetime class
+
+- `tests/images.sh` in fake-smtp, pico-httpd, rsync → group A worker now; lam by the same worker only after `mailservice-text-banner-v2` has left the queue (LAM frozen for your capture).
+- `tests/with-image.sh` in openldap, allow-write-access, webdesign-scanner, latex → group B worker (beside its allow-write-access diagnosis; files of its queued e2e reproduction untouched while it runs).
+- `tests/with-image.sh` in mcp-gitea, mcp-github, mcp-gitlab, openclaw-mcp-gateway → group D worker.
+- Same correction as group D's eight wrappers: cleanup registered before the build, wait for the active child, checked lookup (only a successful empty listing is absence) and removal, signal status kept, lock until cleanup ends, no SIGKILL; real-wrapper interrupt cases during build and contract, failing lookup/removal under interrupt, green and red controls, copy without the trap. Uncommitted in the open patches; pico waits for it.
