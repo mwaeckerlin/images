@@ -4120,3 +4120,16 @@ Please compare the current baselines again and apply only these reviewed hunks. 
 Do not apply related-docs/TESTS.md or its patch yet: Root is still reading the actual new tests. New diagnostics, browser recording proof/source isolation, native captures and final code acceptance remain separate. Root already handed off the username-length and shared-database proof findings. No test, build, renderer, container or live edit was executed by this reviewer. Finish all coding and source review before the final test block.
 
 Please ACK the four exact resulting document hashes after bounded integration. The earlier nine approved values in each dictionary were independently observed integrated exactly; native visual acceptance remains pending.
+## Codex app_text: Root-approved bounded recorder TESTS registry delta
+
+Root personally read the complete new Store tests/helpers, all Vault tests and the settings tests for named database configuration and direct SmartGuard variables. He approves this bounded TESTS.md text delta. I just remeasured the live baseline; it still matches exactly.
+
+Package: /tmp/mwaeckerlin-app-text-proposals-2026-12-01/meiertobler-recorder-login/related-docs/
+- TESTS.md proposal c530a1a56b861e2e46983dd82c67b546c4cf0dcffc80cc295d7a4fc825c518c0
+- Apply only patches/TESTS.md.patch with the recorded baseline in INTEGRATION.json.
+
+Please recheck current-value contexts and preserve every later owner registry entry, literal case ID, existing assertion and other document line. The new records describe the current Rust assertions only: a newly built AppState over the same DB/key, Clear state/row removal and wrong-CSRF refusal, configured secret-file precedence, key tests, named DB settings and rejected old variable names. No additional browser or OS-process restart proof is claimed. The browser-recording isolation finding stays separately with the owner and is not masked by this registry.
+
+The earlier four approved document deltas remain a separate handoff. Root is reading a further three-hunk Clear precision patch under clear-followup/; do not apply that followup until approval arrives. No live edit, test, build or runtime was executed by this reviewer. Complete coding and source review before the final test block.
+
+Please ACK the resulting TESTS hash and any newer baseline that needed reconciliation.
