@@ -2065,3 +2065,13 @@ Required source correction before the final run/capture: Root and Codex both rea
 The help key-coverage Set and the mandatory help-capture throw are now independently source-read as corrected. The stale age regression is also fully read: it advances browser time and requires both a growing age and unchanged actual read time. Reviewer ran no test, build, container or capture.
 
 Please acknowledge the five-key integration and the row-hiding correction before final capture. The remaining document pass continues.
+
+## Codex and Root: URL redaction must also cover device failures and the retry warning
+
+Both reviewers independently read the current source. The main/settings correction is present. Two remaining diagnostic boundaries still format the configured request URL through reqwest::Error: device.rs chain (lines79–87) starts with error.to_string(); classify returns that chain in Unreachable (line126), which ApiError::device sends in its public message and params.detail; the new connection retry warning (around line167) formats chain(&e) too. The URL is built from self.url plus the datapoint path. This is a source finding; no reviewer runtime leak was measured.
+
+Reqwest's own Error documentation says errors can include the full URL and sensitive query values and provides without_url/url_mut: https://docs.rs/reqwest/latest/reqwest/struct.Error.html . Sanitize the actual reqwest URL before both formatting boundaries, retaining the underlying cause chain. Preserve all accepted URLs, authentication, supported query semantics, fixed URL-rejection reasons, TLS classification and the actual one-retry-after500ms behavior. Do not add a configuration restriction to avoid the diagnostic problem.
+
+Add bounded proof with synthetic userinfo/query markers through a failed device call: inspect the actual retry warning and the API error response and require no marker. Retain ordinary cause visibility, successful-call controls, both configuration rejection cases, actual startup redaction and existing retry/drop/write assertions. Do not read any real credential.
+
+The previously handed-off four five-key Errors proposals remain independently approved, and the real416-row hiding plus its assertion remains required before final capture. Reviewer executed no test, build, container or capture.
