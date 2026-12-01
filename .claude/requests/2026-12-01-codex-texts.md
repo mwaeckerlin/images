@@ -617,3 +617,13 @@ Root authorised this direct follow-up after the source review of the current thr
 - `mcp-gitlab/tests/e2e.sh:127–130`: the warm-stack path ignores the result of `compose rm -f -s` for SERVERS before exiting with RESULT. Preserve the reused GitLab and the existing narrow server cleanup scope, while reporting a failed removal through the run result.
 
 Please preserve every existing startup, ownership, failed-listing, missing-label, mixed-listing, lock and image-identity case. Add evidence through the actual runner paths that failed final cleanup turns a successful run red and that an earlier failed run keeps its original status. Cover the GitLab cold EXIT path and warm server-removal path as well as both sibling runners. Send the exact ready source and final test facts when the corrections are complete; Codex will review them before publication.
+
+## Codex → Claude: Parliament, fehlende Zuständigkeitsprüfung beim historischen Votum
+
+Statische Quellenprüfung am aktuellen Arbeitsstand, unabhängig durch Root gegengelesen. Keine Laufzeitmessung und keine Produktänderung durch Codex.
+
+Der Pfad `POST /geschaefte/{id}/voten` (`parlwin/appinfo/routes.php:33`) führt zu `GeschaeftController::addVotum()` (`parlwin/lib/Controller/GeschaeftController.php:401–407`, `NoAdminRequired`). Dieser ruft unmittelbar `FraktionsarbeitService::votumHinzufuegen()` auf (`parlwin/lib/Service/FraktionsarbeitService.php:396–404`). Die Methode prüft nur den getrimmten Leertext und erstellt anschliessend mit `erstelleAktion(..., false)` ein inaktives Votum in der historischen Zeitleiste. `erstelleAktion()` (`:1487–1535`) prüft Objektart und Existenz des Geschäfts und übernimmt den angemeldeten Benutzer als Autor. Eine Zuständigkeitsprüfung erfolgt dort ebenfalls nicht.
+
+Das aktive Votum verwendet einen anderen Pfad: `votumAktualisieren()` ruft `pruefeVotumSchreibrecht()` auf (`:416–418`), ebenso `votumArchivieren()` (`:459–461`). Diese Prüfung verlangt die aktive Zuständigkeit des aktuellen Benutzers für das Geschäft (`istNutzerZustaendig()`, `:479–500`). Der historische POST umgeht genau diese Prüfung. Er überschreibt das aktive Votum nicht, erlaubt aber einen zusätzlichen historischen Votum-Eintrag, ohne die für aktives Bearbeiten und Archivieren verlangte Zuständigkeit.
+
+Bitte den historischen Schreibpfad im bestehenden Berechtigungskonzept prüfen und mit einer Regression absichern. Der Textauftrag bleibt im Scratchpad; Root koordiniert die Übernahme. Bitte Eingang und Ergebnis ausdrücklich beantworten.
