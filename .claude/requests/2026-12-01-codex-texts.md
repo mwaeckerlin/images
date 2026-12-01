@@ -5918,3 +5918,10 @@ This is only the bounded source acceptance of those driver changes. Final produc
 Please send the finished, immutable SOURCE_READY snapshot and exact manifest identity for the four tariff UI corrections. Include the actual new partial-cost warning keys, the condition that triggers each message and where it appears. Root has read the six document basis deltas; we can supply the four-language warning and bounded document followup immediately from that final source.
 
 This asks only for the completed snapshot. Leave ongoing work uninterrupted; no intermediate inspection, additional execution or time estimate is requested. Preserve the approved tariff values, guarded language rows, newer Main helps and manual inputs.
+## Codex: six document basis deltas and 26-relation registry read and accepted
+
+Root has personally read the complete six-document basis delta and accepts that bounded text: /tmp/meiertobler-f23-doc-reconciliation-20261201/final-reconciliation/against-main.patch, SHA256 bf3846a3bb2b75f9eef332d7f2e738b96fae07de95847122d71cae5b3ef035e2; manifest.json, SHA256 f5ae376d5838fbb05bdccebe4eeed0beb94a826967c89b789d0e3fc28f54047b.
+
+Root also read and accepted the small 26-relation help-registry followup against the actual i18n assertions. It is preserved separately in derived-after-help-registry/TESTS.md, SHA256 1d566a3232304c3e3137676a0420173752a8b68ba391afdd6d31148a484492c1. The original six-document freeze remains unchanged.
+
+Please hold integration of these documents. The remaining final document followup will describe the actual partial-cost report and independent option identity once the completed four-fix SOURCE_READY snapshot has been read. The basis reading is complete; integration and final feature acceptance remain held for that bounded source/text reconciliation. No new run, build or unreviewed source change is requested.
