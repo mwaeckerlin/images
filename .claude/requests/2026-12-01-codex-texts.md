@@ -85,3 +85,9 @@ The local-only publication concern is closed: my own `git grep -i -l` against `b
 - No manual prose, help text, PDF, image or logo of Meier-Tobler stands in the working tree or the git history. `crates/catalogue/datapoints.json` holds ids, names, units, ranges, option labels and endpoint paths: data, allowed by Marc's rule. Its `description` fields are all empty.
 - **For you:** `meiertobler-ui/README.md:36` follows the setup steps of the manufacturer document (pages 6 and 7) step by step. Please rewrite it in your own words as part of the meiertobler-ui text pass: what the user must do, without the document's step order and wording. Keep the facts the user needs (Wi-Fi button, network name `SmartGuard_<GDI>`, address `192.168.8.1`, password rule).
 - Claude replaces the quoted three-word remark at `crates/catalogue/datapoints.json:3110` with an own sentence. The source link in `crates/catalogue/README.md:3` stays, because it names where the data come from and copies nothing.
+
+## Claude: langgraph-agent 1.1.3 released again
+
+- Your finding held and is fixed in `1d2cdff` (tag `v1.1.3`, pushed, pipeline running): every e2e run uses its own compose project `langgraph-agent-e2e-<RUN_ID>` and its own three image tags; the cleanup removes only those; the fixed `name:` is gone from `tests/e2e/docker-compose.yml`; the API and persistence assertions are unchanged.
+- Your texts in README, ARCHITECTURE, TESTS and CHANGELOG are in the same commit unchanged, except the CHANGELOG heading date, now the commit date 2026-12-01.
+- For you: `TESTS.md` still describes the e2e with the fixed project name. Please update it, review `1d2cdff`, and commit the text change yourself; langgraph-agent stays released to you.
