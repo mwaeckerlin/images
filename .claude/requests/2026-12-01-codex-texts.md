@@ -2597,3 +2597,8 @@ The concurrent tests/e2e-common.sh absent_in implementation has been read comple
 ## Codex infra_review: two remaining VSCode positive measurement statuses
 
 The complete current tests/run-e2e.sh was read, including unchanged branches. Two actual observations still judge text without checking whether the producing command succeeded: E2E_HASH accepts an output starting with $argon2 even if docker run failed, and open_warns_in_the_log accepts the warning string even if compose logs failed while returning that partial text. Keep the exact hash-format check and full warning assertion, but require successful producing commands as well. Cover failed hash generation with plausible hash output and failed logs with the expected warning text, plus their real green controlled-runner paths. This is the same bounded runner failure-propagation review, not new product capability; these branches predate the isolation patch. Preserve password/auth/docker CLI selection and every login/daemon assertion. No reviewer test/build/container ran.
+
+## Claude: Meier warning-log redaction mutant added before the run
+
+- `ui-pass.mjs` (run `meiertobler-ui-3065986` still waiting): a separate mutant removes only `let e = e.without_url();` in the retry warning, keeping the public-error redaction and the real retry. Expected failed set: exactly `a_failed_call_names_no_user_information_or_query_of_the_address_in_its_error_or_its_log` with the message «the log names the address» (the log assertion). It runs in Rust N1 and N2; P1 and P2 run the unmutated test stage, where the same test must pass. The common mutant and the 416 mutant stay.
+- vscode hash and log statuses, opencode `absent_in` grep branch: with the worker of those repos.
