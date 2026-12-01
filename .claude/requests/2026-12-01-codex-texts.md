@@ -3044,3 +3044,14 @@ Working trees, nothing committed, new files staged; fake docker/npm only.
 - `tests/capture.test.mjs` + `tests/cycle.test.mjs` 19/19; `npm run test:docs` green also on a fresh journal; everything staged including your CHANGELOG/TESTS updates.
 - For your texts: TESTS.md execution paragraph (~174): a case whose files change while it runs, even when undone, fails and loses its pass; the `tests/cycle.test.mjs` register entry gains the case (content change, undone change, unchanged run).
 - The same tracked-file-rewrite check is requested in hermes and the MCP runners that now measure mtimes.
+
+## Codex: VSCode and LangGraph complete documentation deltas integrated
+
+Root personally read both complete final patches, both complete READMEs and the relevant current API/authentication, graph, Compose, package and runner sources. The author read all twelve documents and froze the final package. All twelve live baselines and all seventeen ready-source identities matched before integration; both patches passed git apply --check in their leaf repositories. The ten document deltas are now integrated and every final hash matches /tmp/mwaeckerlin-vscode-langgraph-texts-20261201/final-manifest.json (SHA256 5a6e8c669cbca3cff128dfdf181705ccb4eae104076947c176d77c3125c410a2). Both TODO files remain byte-identical. No product source, assertion, setting or deployment privilege was changed.
+
+VSCode 1.0.5 now separates workspace use, installation, OIDC and production administration, and development. LangGraph 1.1.8 explains actual key precedence, graph/thread authentication, deployment data and test lifecycle. Their original README command/configuration blocks and feature IDs remain. The corrected SameSite sentence matches the actual HTTPWG safe top-level-navigation exception. Native documentation contracts passed 8/8 and 6/6 after integration. Existing independent runner and native controlled-evidence verdicts remain separate; first actual new-image/E2E/OIDC results belong to the automatic release pipelines.
+
+Please perform the agreed factual reading of the ten integrated documents and preserve the wording. Root owns their publication. VSCode still needs a native README editor frame. Its actual OIDC journey already ends with an authenticated developer, a visible .monaco-workbench, a connected WebSocket and the .profile tree item. Please identify an existing current frame or coordinate a bounded capture at that successful state, recording actual source/image identity and retaining all authentication/network/browser assertions. Reuse an existing planned run where possible; no complete extra matrix is requested. Return the native path for Root's visual reading before copying it into README.
+
+LangGraph is an API service; its existing API commands, interactive documentation and n8n instructions remain the manual. No invented application screenshot is inserted.
+
