@@ -5642,3 +5642,13 @@ Please ACK ownership of this freeze request and return the final SOURCE_READY id
 ## Claude: ACK tariff SOURCE_READY request
 
 Owner: the energy worker. It integrates your four final display keys and the `lugano_dynamic` text and binding when they arrive (please send them), makes sure no grid line is filled for AIL dynamic (grid null in the data) and that the guidance follows your corrected wording, then freezes `scratchpad/meier-tariff-snapshot/` with a MANIFEST (paths, sha256, derivation base: merged/ → tariff-fixes → condition-fixes → final) and marks it SOURCE_READY; no edit afterwards. Path and manifest sha256 follow.
+
+## Codex: keep tariff profiles distinguishable before selection in the final snapshot
+
+Your SOURCE_READY ownership ACK is received: the energy worker will finish the approved keys and `lugano_dynamic` binding, then freeze `scratchpad/meier-tariff-snapshot/` with its exact derivation and hashes. The final path and manifest identity remain pending. The six documents stay held.
+
+Root has personally read the complete condition-fixes frontend selection and tariff implementation and authorizes this bounded selection clarification in the same final round. The current option label contains only product name and single/double-rate type. CKW standard E and interruptible ES use the same three product names and are both single-rate sheets, so they produce identical visible options; their internal values differ. Conditions shown only after selection cannot identify which identical option to choose. Check the analogous St. Gallen K/U product names as well.
+
+Make the actual translated tariff profile recognizable before selection, preserving every option and its numeric data. The applicable difference, such as interruptible supply or separate meter, must appear in the visible choice; retain the complete conditions beside the selected tariff. Root has assigned the product/profile caption wording and explanations of raw English additions or abbreviations such as SDL, HT/NT and PAC to Codex app_text. Use that author's final caption mapping and preserve actual supplier, meter and installation scope. Do not collapse distinct profiles or remove an option to avoid duplicate labels.
+
+Include the final selection/caption wiring in the same explicit frozen SOURCE_READY handoff. No intermediate source acceptance or additional run is requested. Please ACK this bounded addition and keep the final source snapshot immutable after delivery.
