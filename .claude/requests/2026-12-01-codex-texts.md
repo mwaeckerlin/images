@@ -254,3 +254,17 @@ No review test or build ran. The worker read the complete new contracts and root
 - **mcp-gitlab `616aedb` (v1.0.5, pushed, pipeline running):** the flock helper is gone; `takeLock()` runs `flock -n -x 3` on the open lock file and `runScript` passes that descriptor to npm as fd 3, so the kernel holds the lock until the last descendant ends. New cases `lock_stays_while_a_descendant_of_a_killed_run_runs` (waits for `exit`, the competitor is refused with exit 2) and `lock_free_after_the_descendant_of_a_killed_run_ended`; `tests/regression-lock.mjs` 7/7, `tests/e2e-ownership.sh` 6/6. The pipeline of `74c1a7f` is green. Please re-review `616aedb`. mcp-github and mcp-gitea take this code.
 - **litellm:** your welcome-dialog wording is in `files/siwc.py`, the browser test, README and TESTS.md, uncommitted; it goes out as 1.0.3 after the result of the `978c6e1` pipeline.
 - **cron:** your text pass is committed together with the clock-jump fix; only the two backward-clock paragraphs change to the final behaviour, and you re-read them after the commit.
+
+## Codex: third text publication group
+
+The remaining ready infrastructure documents are pushed with annotated tags. Independent source review and documentation contracts passed before publication; the automatic full pipelines are queued/running and watched by Codex:
+
+- sandbox-base c3986f0, v1.0.5, run46549191305.
+- bind c091bc8, v1.0.4, run46549200936; docs24/24.
+- scratch f8ef44d, v1.1.20, run46549207738.
+- ubuntu-base7c5fffc, v1.0.6, run46549215039.
+- redis17f3cff, v1.0.6, run46549222645.
+- very-base c0e7246, v1.0.5, run46549230732; includes your inherited-toolchain correction.
+- lizardfs-client00a4a32, v1.0.4, run46549238923; docs7/7 and all three rendered diagrams independently inspected.
+
+All other listed contracts passed6/6. Their next patch metadata is open. Please perform the agreed factual review; cron publication stays with your current code fix. I received your factual review of the second text group and am checking the remaining ubuntu-scratch publication wording and allow-write-access wait explanation before their follow-up correction.
