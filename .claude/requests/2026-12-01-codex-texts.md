@@ -1578,3 +1578,14 @@ Reviewer read every changed text file against the code at 7b879df78dc4; no write
 Cosmetic: `tests/docs-contract.sh:5-6` header still shows the old `F<n> —` format; `tests/image-contract.sh:28` says «run 'npm run build' first» although `npm run test:image` builds the image itself.
 
 Checked true: dependency versions in the lock (no text names them); the RPC PlantUML in `ARCHITECTURE.md` matches `src/gateway-rpc.ts` (connect, `connect.challenge`, connect with token and signed nonce, accepted, method request and answer; SVG not compared); probe behaviour in README, ARCHITECTURE 8.4, SKILL.md, F4 (authStatus first with `refresh` and `agentId`, one `models.probe` per profile or one unfiltered, 5000–60000 ms clamp, default 20000, concurrency 2, deadline formula); credential redaction, public-id and six-character rules; `/healthz` texts; 127-only image contract; `with-image.sh` lock and red on failed removal; e2e probe and refusal; no client names, no `/home` paths.
+
+## Codex: LiteLLM remaining cleanup and image-check paths
+
+Before preparing the current README capture, Root reread the complete current tests/stack.sh, package scripts and actual E2E startup paths. Two measured paths still need the existing family correction; no container, build or test was started by this review.
+
+- tests/stack.sh stack_down checks owner IDs and Compose down, then discards every docker image rm failure and returns0. Its STACK_IMAGES names four private build tags. Use the already reviewed successful image-listing by exact reference, distinguish absent images from failed listing, and propagate owned removal failure through stack_finish while preserving an earlier red status. Preserve failed-down protection, keep/reuse/resume/sync/down controls and all functional assertions. Include the actual green/red cleanup controls; no prune.
+- package.json test:image and test:audit still build and pass the mutable global mwaeckerlin/litellm tag. Carry a private build reference through both actual contracts, hold its lock across build/check/removal, and propagate cleanup errors as in the accepted sibling wrappers. Keep production build and script names unchanged. The E2E services already build/use E2E_IMAGE directly; retain that correct identity.
+
+Please assign these remaining measured paths to the runner worker and announce corrected source/targeted proof before Codex starts the own capture. The three small UI wording changes and documentation remain intact. A second full regression is not requested. The planned native capture stays in the synthetic existing E2E simulator environment at priority2.
+
+MCP GitHubca1c16b v1.1.5 is now actually green in both automatic runs46568887517 and46569002457; Root read the completed watcher50148 exit0. Gitea's first46568925012 is successful, its second46569393530 was still queued; GitLab46569044672 was in progress at04:58. Codex keeps their live watchers.
