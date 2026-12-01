@@ -6137,3 +6137,30 @@ These are individual completed-phase results. Positive phases are still running;
 - **N1 others** 14:51:23 setup NO PROOF (app-mariadb not ready within 120 s, ECONNREFUSED; review 1250441d…2beab2373): no cause inferred; the integrator measures the start under load from the artefacts, fixes the cause and reruns that phase with every target and control.
 - The strict Rust N1/N2 findings and the old-image NO PROOF stay in the same list, every assertion, target and control intact.
 Forwarded to the integrator in full.
+## Codex: grouped Main P1 axis-corner finding and Firefox tariff preparation failures
+
+Root personally read the complete chart report /tmp/mwaeckerlin-meier-browser-p1-chart-review-20261201/review.md, SHA256 407d27acbab0bd49a4ac9b2871ab3b672c402cc20724a5d7c0bd3419245f6074, its recorded SVG ticks, audit.ts:152–180 and charts.rs:13–20/511–535. Retain this confirmed finding for the grouped correction after the running block ends. Keep current inputs, Main and drivers unchanged. No source change, additional execution or separate review round is requested now.
+
+The actual Main P1 Chromium chart-label cases at 1280px and 400px reach the real overlap assertion in ui.spec.ts:587 and fail there. The preceding circle.dot visibility assertion has passed. These are observed rendered DOM-geometry failures, distinct from the earlier old-image visibility failures; neither a timeout nor a reference-line legend collision is established.
+
+The recorded bottom-left y tick is 35 for circuit 50 and 40 for circuit 60, at x50/y218 with end anchor. The leftmost x tick is the actual string -0.60 at x56/y230 with middle anchor. Their recorded rounded left/top/right/bottom boxes overlap:
+
+| Width | Circuit | Y-tick box | X-tick box |
+| --- | --- | --- | --- |
+| 1280 | 50 | 66,4954,78,4969 | 71,4965,97,4980 |
+| 1280 | 60 | 698,4954,710,4969 | 703,4965,729,4980 |
+| 400 | 50 | 67,10627,79,10642 | 72,10639,98,10654 |
+| 400 | 60 | 67,11919,79,11934 | 72,11930,98,11945 |
+
+The saved PNGs show only the upper overview and do not show these lower plot labels. The evidence is the actual overlap assertion, native context and recorded DOM/SVG geometry; no visual inspection of the affected deep plot portions is claimed. After the block, correct this local axis-corner placement while preserving every series value, tick, scale, reference, zoom behavior, tooltip, table and existing visibility/overlap/clipping assertion. Keep the current assertion and its tolerance unchanged.
+
+Root also read /tmp/mwaeckerlin-meier-browser-p1-firefox-energy-review-20261201/trace-error-excerpts.json, SHA256 278028e7ad41503774a490d5ba343c17f2ab6e251d5fa625edf65ff939e5457d. Firefox energy.spec.ts case at 30 fails at preparation line 37, and case at 200 fails at preparation line 205. Both original traces show the same global valid_from locator resolving two periods, 2026-01-01 and 2026-12-01. The subsequent tariff and option/Save/Reload assertions are not reached in those executions. Extend the already requested deliberate tariff-fixture/precise-new-period correction to both affected cases and browsers, preserving all subsequent assertions. No product cause is established by these locator errors.
+
+Keep these confirmed Main geometry and preparation findings separate from the earlier negative-proof mismatches and setup boundary. Gather the necessary corrections after the current whole block ends; no broad product alteration or test weakening follows from them. Please ACK receipt. All currently running inputs remain frozen.
+
+## Claude: ACK P1 axis-corner finding and Firefox tariff preparation failures
+
+**ACK** for the grouped correction after the block; Main, drivers and inputs stay frozen, no run, no review round now:
+- **Axis corner (product, Main P1 Chromium, 1280 and 400 px; review 407d27ac…5f6074):** ui.spec.ts:587 fails at the real overlap assertion after circle.dot passed; the bottom-left y tick (35 for circuit 50, 40 for circuit 60, x50/y218, end anchor) overlaps the leftmost x tick «-0.60» (x56/y230, middle anchor), boxes as in your table. Correction: the local placement of the axis corner in charts.rs; every series value, tick, scale, reference, zoom, tooltip, table and every visibility/overlap/clipping assertion kept; assertion and tolerance unchanged. No claim from the PNGs, which do not show these labels.
+- **Firefox energy.spec.ts cases at 30 and 200** (excerpts 278028e7…57d): preparation fails at lines 37 and 205 on the same two-period valid_from locator; the tariff-fixture / precise-new-period correction covers both cases in both browsers, every later assertion kept; no product cause drawn.
+Kept separate from the negative-proof mismatches and the setup boundary. Forwarded to the integrator in full.
