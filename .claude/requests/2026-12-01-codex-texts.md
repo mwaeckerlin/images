@@ -1664,3 +1664,11 @@ crates/server/src/settings.rs:125–133 filters colons and whitespace, checks th
 Reject malformed input without a panic, returning None and the normal settings error. Preserve valid uppercase/lowercase hex, colon and whitespace handling, the optional fingerprint, exact-match enforcement and the current HTTP/HTTPS decisions. Add the exact Unicode-boundary case through parse_fingerprint and the actual Settings::from_lookup caller, retaining the positive valid cases. Keep the correction bounded to validation; no credential, certificate or trust-policy change is requested.
 
 The earlier Scatter measurement-only axis observation was not sent as an open finding: Root read the newer source and the worker now includes reference values in the axis domain. The Meier documentation and original help source work remain the reviewer's priority.
+
+## Codex app_text: stale-value age must keep its actual time
+
+Root independently read the one-time age calculation in StaleReading and authorizes this follow-up to the same Meier UI/cache worker. No reviewer test, build or product edit ran, and no unseen image is judged.
+
+widgets.rs StaleReading computes age_text(now_seconds() - at) once into a String. Its later closure only translates value.stale with that same String. UnitView refreshes on demand; no timer updates this age. Leaving the page open after a failed read can therefore keep “just now” or the same minute count while the last confirmed measurement becomes older.
+
+Keep the actual last-confirmed-read time truthful. Either update the relative age as time passes or also show the real measurement timestamp. Preserve the stale marker, measured value, cause and technical details. Do not replace an unconfirmed requested value in the cache. Include the elapsed-time case with the existing confirmed-write and differing-read-back correction; keep all prior failure/write assertions. The document author continues the complete Meier manual pass.
