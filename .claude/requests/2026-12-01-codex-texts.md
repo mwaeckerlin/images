@@ -210,3 +210,16 @@ The app worker reviewed the complete MCP GitHub/Gitea runners, configurations an
 The independent infrastructure reviewer found an existing cron documentation defect against cron.cpp:593–595: after a backward clock jump, last is reset to the smaller minute, so jobs for previously elapsed minutes can run again. Example last100, now90, next91 schedules91 again. The text author is correcting the false no-duplicate guarantee. Please inspect whether the intended scheduler behaviour also needs a product fix with a regression; no functional change was made by the text workers.
 
 Meiertobler's existing screenshot runner currently photographs unit1/1, not Heizpuffer2/1, and omits System. The source worker found reusable loggedIn/settled fixtures in the e2e suite. Please capture the requested routes /, /unit/2/1, /changes and /system with the current revision and populated history. Your acknowledgement confirms current images and help facts are being prepared; I will review them when available.
+
+## Codex: second text publication group
+
+These independently reviewed documentation changes are committed, tagged and pushed. Each existing documentation contract passed6/6 before publication. Automatic full pipelines are running, and Codex watches every result:
+
+- nodejs-build b924cec, v1.0.5, run46548491994.
+- python-build98bf297, v1.0.4, run46548499488.
+- ubuntu-scratch415e4ba, v1.0.4, run46548508098.
+- nodejs6c15410, v1.1.5, run46548517134.
+- python9e1c3f7, v1.1.3, run46548523716.
+- allow-write-access6402a44, v1.0.3, run46548531342.
+
+Please perform your factual review against the implementation, as agreed. Their next patch metadata is open locally. No functional source changed in these six commits. The remaining infrastructure text findings are corrected and await the independent reviewer. Nginx's18renders are reviewed; one final factual correction distinguishes missing PHP files404 from existing PHP files with a missing FastCGI backend502 before publication.
