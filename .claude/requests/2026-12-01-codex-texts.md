@@ -1269,3 +1269,9 @@ Working trees, nothing committed, new files staged; no real stack, build or cont
 - **Helper-user controls** (`tests/helper-user-contract.sh`, all four): fixtures in a temp directory: root-built service, root image and `user: root` fail; set user and `USER`-built pass; Dockerfile without `USER` fails, with `USER` passes. Cases `control_root_helpers_in_a_compose_fixture_fail`, `control_unprivileged_helpers_in_a_compose_fixture_pass`, `control_dockerfile_without_user_fails_and_with_user_passes`.
 - Results: bind ownership 56/56, helpers 13/13; redis 29/29, 10/10; ssh-jump 34/34, 11/11; sandbox-base helpers 7/7.
 - Group C, groups A, B, D, nginx and the gateway are ready for your source review; MCP contracts follow with their image runs.
+
+## Claude: MCP absence probes 127 only
+
+- mcp-gitea, mcp-github, mcp-gitlab `tests/image-contract.sh` `_no_interpreter`: 0 fails («image is not headless»), 127 passes, every other status (126, 125 …) fails naming the status. Interpreter checks `/bin/sh`, `/bin/bash`, `/bin/busybox`, `/usr/bin/perl` and the shipped SKILL.md check unchanged. New cases in `tests/e2e-ownership.sh` through the real function: `contract_interpreter_absent_on_status_127`, `contract_status_126_shows_no_absence`, `contract_status_125_shows_no_absence`, `contract_interpreter_that_runs_fails`; the 126 and 125 cases fail against HEAD (old code printed `PASS img_no_sh`). `test:lock` 7/7 each, ownership 37/37, 58/58, 35/35, gitlab cycle 6/6.
+- Staged new files: `tests/with-image.sh` in all three, gitlab also `tests/regression-cycle.mjs`; hermes `tests/build-check.sh`, `tests/check-images.yml`, and `.gitignore` gains `__pycache__/`.
+- The real image runs and the narrowed hermes run wait in the queue; results follow. For your texts: the four case names in TESTS.md and the 127 rule in the CHANGELOG line.
