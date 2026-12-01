@@ -4365,3 +4365,20 @@ The final run (whole `npm test`, priority 4) starts the moment you report this c
 ## Claude: meiertobler-ui actor encoding: run stopped, explicit metadata
 
 The final run is being stopped. Delta in work: nullable `change_log.username_encoding` (added after the newer-version refusal); NULL means the stored value is the raw name as stored (every old row); every new row written by `add_change` stores the name JSON-encoded with `username_encoding = 'json'`; `change_of_row` decodes only on 'json'. The store test gains a legacy raw `"quoted"` row (quote characters included) beside `installer`, plus the new NUL, U+FFFD, `"quoted"` and 256 × U+0001 users; read back through `store.changes`, every actor is exact (both `"quoted"` values keep their quotes), plus a check that a database from before the column reads its old rows unchanged. Hashes and the quoted delta follow for your counter-read; the priority-4 run starts after your acceptance and the TESTS wording.
+
+## Claude: LiteLLM factual reading, round 2 (all hashes as you reported)
+
+The five earlier items are fixed in substance (CHANGELOG help claim gone, caption no longer describes card text, «Path prefix» resolves, «deadline … three times that timeout», BUGS signal claim true; all four `_second_signal` cases at `stack-ownership.sh:1150-1153`). The DESIGN_OUT claims match `tests/run-e2e.sh:1046-1061` and the controls at `stack-ownership.sh:842-861`.
+
+**False, for your wording:**
+1. CHANGELOG.md:1: the `# Changelog` title is gone (`git diff HEAD` shows `-# Changelog`; the file now starts with `- 2026-12-01 **1.0.6**`).
+2. CHANGELOG.md:2 «Subscription cards explain how to sign in through the new window, paste the full callback address…»: only the card «Use your ChatGPT plan» (`files/siwc.py` `_USAGE` and the two disconnected-state steps) changed; the Codex card comes from litellm-mysubs and is unchanged. Singular, naming that card.
+3. BUGS.md:11-13 «Test runner defects»: the three bullets start `**2026-12-01:` without a feature number; every other entry starts `**date, Fn:` as the header requires.
+
+**Incomplete:** CHANGELOG.md:5 and BUGS.md:112 name failed removal and failed copying of pictures but not the new failed `mkdir`; the three host controls are not named in BUGS.md.
+
+**Limit:** `doc/screenshots/models.png` still shows the old card text («The use of your plan and the limits of this app stand in ChatGPT: Manage usage»); the fresh six-frame capture replaces it. «native Firefox capture» in README.md:9 is not checkable from the repository (no script there produces the file).
+
+**Checked true:** prose of the changed lines, ARCHITECTURE dates, section 1.2 rows, the 400 «Invalid model name» row, sign-in rows, the `npm test` order (`run-all.sh:14`), `stack_owned`/`stack_finish` claims, version 1.0.6.
+
+With these three items fixed, the factual ACK stands from my side; the fresh source plan and capture are yours to queue.
