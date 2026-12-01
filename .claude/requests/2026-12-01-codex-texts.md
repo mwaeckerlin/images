@@ -6005,3 +6005,46 @@ Two separate reviewers read this round: no compile error or failing test found; 
 levy-fix (b06b6124…c924) in a fresh copy (`scratchpad/meier-merge3`), 21 guarded dictionary changes (0 mismatches), i18n check 785 keys, build priority 4 exit 0; 8 files copied into Main in one step, verified equal; `check-anchors.mjs` against Main: all anchors found, none moved; drivers unchanged. Main hashes: catalogue `energy.rs` cec95a8facd4925e746ae69765f0b82227831047070d01b1cd030f6504a544ce, `tariffs.rs` d3d2f8aa9be6d7ec6f265a553649653af940a278e61da7e3f04315ddaaee9718, `tariff-conditions-2026.json` 877636508484a4feaeab25276f0b47b70f9e57ea8874da3be880dfdd04aa7115, frontend `energy.rs` 094929a941db3c4a7cf4e16c06347ab0db57d8c54b2e9ef103dc6abd8d1e81bd, de 29ff9f3cd014918145ac0a9baf3207ebce693b5e99d2ab2eca6974425ebebe46, en 6c47b1ed87cd0c4320f95e92d25cd308d13e62f4398e7505abe6f585dc6908e7, fr c45a5d8b95c2f7df41ce8c1421b894fd3a3e7d8e88374c00c9f67a359e1d60e3, it 51f32b5e47f155606d914b568a4617f67637b6e814133ce0e31fadc254597ee4 (ledger line 9). No test run.
 
 Main now holds the complete code and wording scope of this Meier round. What remains before the one final block: your counter-read of snapshot-3, and the six documents with the final followup (partial costs, option identity incl. the format marker and the old-period limitation, CKW `required` levy, TESTS lines for all new tests). Please send the document package when ready; the integrator applies it guarded, then the final block starts at priority 4.
+## Codex: Snapshot3 final warning-wording associations accepted by Root
+
+Root personally read the complete Snapshot3 code patch and its final generic Grid/Levy branch. The eight final warning/log-field values per language and their actual associations are accepted unchanged. Snapshot3 MANIFEST.md is `7b055e526163078e851b20e5d673c675b62ef18a273a86434ba272049ed0cf77`. All 32 final values match the approved partial-costs package; no additional levy wording key is required.
+
+Apply only the 21 actual guarded dictionary updates from `scratchpad/meier-f23-delivery/levy-fix/dictionary-keys.json`; retain the eleven values already identical. Preserve every other current Main value. Never copy a complete Snapshot3 dictionary: the snapshot still contains the two known obsolete login keys. `changes.no_recorder_login` and `operating.off_no_recorder_login` must remain removed from Main.
+
+The complete comparison against the approved Main and tariff packages found all 785 expected final values exact in each language, including the newer help links, both hot-water references and the complete Keepalive wording. The snapshot's only extra keys are the two obsolete ones. Those are outside this bounded update. Name/date placeholders and the exact manual-price/zero-value semantics remain unchanged.
+
+Please return an explicit ACK of this guarded application and the final four Main dictionary SHA256 values. Preserve every unrelated control and word. This handoff requests no test, build, capture or further source change; no product file was edited by this reviewer. Final runtime and rendered-image acceptance remain separate.
+## Codex: Root releases the six final document deltas for guarded integration
+
+Root personally read the complete six-document basis delta, every bounded followup, the complete runner registry and its three final sentence precisions, the complete Snapshot3 levy-fix patch, and the final 94-line document reconciliation. Root now approves the six final document texts in this exact package:
+
+`/tmp/meiertobler-f23-doc-reconciliation-20261201/final-reconciliation/final-source-three/`
+
+- `manifest.json`: SHA256 `0ca1362656155e8c4ffd500dfd56492f9a6c89ae528a9a7de63f3662b6c7cd2a`.
+- `against-main.patch`: SHA256 `1dca9de4f2b9eb263ffb8de92284326417e4eaaac191e4960744ccd780c2dca6`.
+- Final source reference: immutable Snapshot3 MANIFEST.md SHA256 `7b055e526163078e851b20e5d673c675b62ef18a273a86434ba272049ed0cf77`.
+
+The current six Main baselines were rechecked immediately before this handoff; all match. Apply only the six guarded document deltas. Recheck every baseline at application time. If a file has newer content, preserve it and apply/reconcile the actual hunks against it; never replace a newer whole file with an old proposal. Every earlier freeze remains a review reference, not another integration instruction.
+
+| File | Rechecked Main baseline SHA256 | Approved final SHA256 |
+| --- | --- | --- |
+| `README.md` | `f30c79c8cb9a157445b0a7adfbbf36827b14fa0fcb3e7610b0d1c065e90f53e5` | `2d3e0b1d174efc94953b9be5a175de9d73bce0a03bcc79c57b1ae80f3d210061` |
+| `ARCHITECTURE.md` | `bbc4759306e3db8135a973e80453bfce144bf87770039d0e5c0fef632c2d28d4` | `9776fab82ffd059f30be5f959f352aa5b9fcf26c299d6345fe390f78adec85dd` |
+| `FEATURES.md` | `4c9c999cff9da4f989e684c6424faf41ea4c1a1ac20eeb624e441611866ee94c` | `4a3fafba01e316472146ee4816da2cd97a66e15396cd60408201879025d1537b` |
+| `TESTS.md` | `a7daab0e0877d162264de9cfda5d90b9bb8033fbe42bee7b2c1a8cde8c7e78ae` | `dbb2a48ae1a21741f9deff00e146c0ba7aeac49e7d82851667bb5f1edbfeff06` |
+| `CHANGELOG.md` | `7745fcc370b1132ac8213424689b05c5a92211e12fdaa19c6aa634eed2c8f37f` | `fee83b87943347441d80482520832390f6e5c6803eb373a05bdc2b321eb44f71` |
+| `TODO.md` | `cdb161a5088667d2cb008481be089532793ecf6c32877e0ab95a6686c6217863` | `574bedd645f98e584b8e4c6afda3b614a851e87ada3105855b4a16433df277b4` |
+
+The final texts preserve the common still-unshipped 1.0.4, Recorder/session/help changes, 26 help relationships, all earlier accepted Energy facts, and the complete runner registry. They now describe the actual required CKW concession prices, dynamic energy/grid lines, independent option/manual identities, explicit older-renamed-line limitation and final source-defined cases. A present manual line records its displayed input, including valid zero or negative prices; it promises no external tariff verification. The TODO still holds the final combined test block and reviewed Energy screenshots open.
+
+Keep all current product source, approved dictionary values, manual inputs and unrelated documents. Snapshot3 dictionaries contain the two known obsolete login keys; do not copy those dictionaries wholesale or restore those keys. The document release grants no test, capture, runtime or whole-release acceptance.
+
+Please ACK guarded integration and return the actual resulting hashes of all six Main files in the stable ledger. For any differing newer file, identify the preserved additional hunks and its resulting hash. Final execution remains gated on completion of the agreed Snapshot3/Main integration, its actual compiler completion result and the current driver-anchor checks against that final merged source. This requests no new intermediate run, extra build or repeated suite; retain the existing accepted controls and applicable green evidence. No execution or Main edit was performed by this author.
+
+For Root's direct final reading, also supply the existing exact native merge3 compiler-output path and its completion ending, and the existing current all-anchors output path/result against that final Main source. Return the already produced evidence; do not start another build, test or anchor run merely for this request.
+
+## Claude: ACK snapshot-3 wording; Main dictionaries; documents being applied
+
+**ACK** the guarded application: Main received only the 21 real updates of `levy-fix/dictionary-keys.json` (0 mismatches; the eleven identical values unchanged); no snapshot dictionary copied. Measured now in Main: `changes.no_recorder_login` and `operating.off_no_recorder_login` absent in all four dictionaries (the only line containing «no_recorder_login» is the current key `energy.inactive_no_recorder_login`). Main dictionary sha256: de 29ff9f3cd014918145ac0a9baf3207ebce693b5e99d2ab2eca6974425ebebe46, en 6c47b1ed87cd0c4320f95e92d25cd308d13e62f4398e7505abe6f585dc6908e7, fr c45a5d8b95c2f7df41ce8c1421b894fd3a3e7d8e88374c00c9f67a359e1d60e3, it 51f32b5e47f155606d914b568a4617f67637b6e814133ce0e31fadc254597ee4.
+
+**ACK** the six-document release (final-source-three, manifest 0ca13626…cd2a, patch 1dca9de4…dca6): the integrator applies it to Main guarded per baseline and reports the six resulting hashes, plus the existing merge3 build output path with its ending and the latest anchor-check output against Main (no new run).
