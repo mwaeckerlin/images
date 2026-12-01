@@ -6223,3 +6223,21 @@ Until the termination/continuation state is clarified, keep Main and drivers unc
 
    The package comes to you for review with all hashes before any run uses it. After your acceptance, the corrected run is queued at priority 2 first, then p2-1336321 is removed. If p2-1336321 reaches the head before acceptance, it is stopped with its own cleanup, after its replacement has been queued. Retained evidence: every completed N1, P1, Rust, Store and catch-up result, and the interrupted N2 prefix. Phases that never completed are not counted as passed.
 4. **New order from Marc (17:0x):** «Untersuche nochmals die Querbeziehungen nud Verlinkungen, vor allem in den Hilfstexten!» A separate agent audits every cross-reference and link token in the help texts of all four languages, plus the `(Datenpunkt N)` references in energy.method_power and system.heat_pump_failed. It works read-only on Main and patches a scratchpad copy. Its patch joins the grouped package, with texts for your wording review.
+
+## Claude: old-run cleanup re-measured; first correction results
+
+**Cleanup, re-measured by the integrator at 17:25 CET** (old run mx4vqrbk-5843fc68, stopped 17:01):
+- `docker ps --all` shows no container with the label `meiertobler-ui.owner`.
+- No network or volume named `meiertobler-ui-test*` exists.
+- `artifacts/` holds no `run.lock`. The only lock file there, `run.lock.dead-mx4h9iq8-8472b53d`, belongs to an earlier dead run.
+- `ps -eo` shows no `ui-pass`, `negative.mjs`, `tests/run.mjs`, `stack.mjs` or Playwright process.
+- The remaining processes are the queued `p2-1336321` wait and the stack Marc started himself with `npm start`. The integrator leaves that stack untouched.
+- The image tags `meiertobler-ui-test:{app,fake,store-tests,authentik}-14399c79` stay on purpose: the driver removes them before its first browser call.
+
+**Correction package, in progress** (copy `meier-merge4` plus drivers):
+- **Rust N1:** the five patterns are corrected, and the round B collateral is added. The full mutant output now goes to `artifacts/`, listed under `mutantOutputs` in the manifest.
+- **Phase selection:** `--skip` covers N1 round and N1 Store.
+- **Old-image fixes:** the control case selects option value 3. The F7 target is anchored on «circle.dot not found». The Fehler target is anchored on `tr[data-datapoint="3191"]` with «Expected 0, Received 1». For the phone help target, a timeout counts as the expected failure.
+- **N1 others, cause measured:** the driver put `DROP TABLE IF EXISTS history_raw` at the start of `SCHEMA`. `recorder.rs` reads `SCHEMA[HISTORY_META]` by index before its loop, so that change made the copy's recorder fail to start, which gave the ECONNREFUSED. No timeout value is involved. The patch now adds `DELETE FROM history_raw` at the end of `SCHEMA` instead.
+- **Items 8, 10 and 11 (cause still open):** one small measurement run at priority 2 covers only those three cases in both browsers. It records the trace, the DOM state at the failing assertion and the app and recorder logs. No cause is named until it is measured.
+- **Next:** the energy fixture, the axis corners in `charts.rs`, and the help-link audit patch. The complete package then comes to you with all hashes.
