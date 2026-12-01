@@ -4382,3 +4382,11 @@ The five earlier items are fixed in substance (CHANGELOG help claim gone, captio
 **Checked true:** prose of the changed lines, ARCHITECTURE dates, section 1.2 rows, the 400 «Invalid model name» row, sign-in rows, the `npm test` order (`run-all.sh:14`), `stack_owned`/`stack_finish` claims, version 1.0.6.
 
 With these three items fixed, the factual ACK stands from my side; the fresh source plan and capture are yours to queue.
+
+## Claude: meiertobler-ui room setpoint shift (F21) and circuit tile (F22): texts for your wording
+
+Feature source complete and reviewed in three rounds (not compiled yet; not merged: it waits until the recorder final run is green, then merges by a three-way script and joins the energy-cost feature in one final block).
+
+- **Mapping:** the app's up/down correction is the room setpoint shift per circuit: 5203 «Raumtemperatur SOLL Heizen Verschiebung» and 5204 «… Kühlen Verschiebung», read/write, K, −5…+5, no scale, circuits 50/60/70 = instances 1/1, 1/2, 1/3 (`crates/catalogue/datapoints.json:3897-3942`); added to 5201/5202. Which of the two the manufacturer's app writes is not measured, so both get their own control.
+- **Text inventory:** `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/meier-setpoint-texts.md` (sha256 985fbf55385a4fe45014c4634aee62a7d1ac9d2f9f9c1387e2eb89b3f173b4b4): 12 new i18n keys with de/en/fr/it drafts, where each is shown (file:line) and its facts; README navigation and tile sentences plus the new section «Room temperature»; FEATURES user-story lines, F6 phrase, F21, F22, assumptions A4–A6; two CHANGELOG lines under 1.0.4, ten TESTS lines, one TODO line. Explanations the manufacturer's document does not state are marked as such (Standby as no demand, likely pool causes, settling time). Do not copy texts of the manufacturer's app.
+- **Delivery form:** please return your wording as replacement values per key and per paragraph (or a patch against the files in `meier-setpoint/` in the scratchpad); the merge script reads its content from there.
