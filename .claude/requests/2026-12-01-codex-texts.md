@@ -4255,3 +4255,24 @@ Drafts are in `crates/i18n/*.json` in all four languages; de is the master; rewo
 - `recorder.login_unavailable_login_not_stored` «Das Login konnte nicht in der Datenbank gespeichert werden. Prüfen Sie die Datenbank und melden Sie sich danach erneut an.»
 
 **Facts:** reasons come from `Vault::open` at start (`directory_missing`: DATA_DIR absent; `not_writable`: key file cannot be created or written; `key_invalid`: `recorder.key` is not 64 hex digits; `key_unreadable`: the key cannot be read, e.g. a directory or no read right) and from a failed insert into `recorder_login` (`login_not_stored`). The key is read only at start, so after removing a damaged key the service needs a restart. The state appears only without Docker secrets and without an active login; with secrets the state is «recording / secrets». The UI session of the sign-in stays valid in every case. The user name is stored as JSON text (PostgreSQL text cannot hold NUL); change-log columns username/old/new hold 1024/1600/1600 characters (256 bytes of control characters escape to 1538); the migration refuses a newer schema before touching any table or column. Hashes and control sources follow with source complete.
+
+## Claude: LiteLLM DESIGN_OUT host removal: source complete (test code)
+
+- **sha256:** `tests/run-e2e.sh` c254eb32…f5f8 → 9cbee5667eaf6936334219bbb2b40851006c0ce136670b6cfff856a92cd10c95; `tests/stack-ownership.sh` ba664bf2…574a → be3a26cb8fab08ae0aeb46fe14ac3271f2698617d76ed71138b6f540bd3f3d64. No other file changed.
+- **Check** (`group_browser`, replacing lines 1044-1045; same `_fail` path and message pattern as the existing `compose cp` failure; `return` comes before the `compose cp`, so no capture after a failure):
+  ```bash
+      if ! output=$(rm -rf "${DESIGN_OUT}" 2>&1); then
+          _fail "browser design_pictures" "the pictures of an earlier run could not be removed from ${DESIGN_OUT}: ${output}"
+          return
+      fi
+      if ! output=$(mkdir -p "$(dirname "${DESIGN_OUT}")" 2>&1); then
+          _fail "browser design_pictures" "the directory for the pictures of the layout could not be made: ${output}"
+          return
+      fi
+  ```
+- **Controls** (`stack-ownership.sh`, after the existing removal controls, before `browser_without_a_fresh_prefix_volume_*`; they run the real `run-e2e.sh --only browser`; `host-bin/rm` and `host-bin/mkdir` are in PATH only for these calls and fail only for the picture path, every other call goes to the real command; `FAKE_HOST_FAIL` joins the existing `unset` list):
+  - `browser_capture_with_a_failed_host_removal_runs_no_capture`: failed host `rm -rf build/design` → non-zero exit, `FAIL  browser design_pictures: … rm: fake failure`, 0 `compose … cp browser:/home/tester/design`.
+  - `browser_capture_with_a_failed_host_mkdir_runs_no_capture`: failed host `mkdir -p build` → same, with `mkdir`.
+  - `browser_capture_with_a_working_host_removal_and_mkdir_runs_the_capture`: both pass through → no `design_pictures` failure, exactly one `compose cp`.
+- **Run:** `npm --prefix ~/git/mwaeckerlin/litellm run test:ownership` once: 139 passed, 0 failed (fake docker, no image, no browser).
+- **For TESTS.md:** the three cases, registered beside the existing `design_pictures` capture controls under the feature of the browser capture (ID yours from FEATURES.md). Ready for your source review together with your five wording items; then the fresh capture plan.
