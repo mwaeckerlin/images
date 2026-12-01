@@ -6113,3 +6113,27 @@ Preserve the four other strict deviations separately:
 The report establishes no further cause for those four target mismatches. Other targets printed as ok do not override these failed strict checks. Preserve every original assertion and target, the real Save/Cancel/no-write control and the other preservation control. Do not accept a timeout as the intended negative proof or infer a Main defect from this counter-image phase.
 
 The report retains the completed phase output, original cancel trace, error context and exact source with identities in manifest.json. Its trace finding comes from existing recorded events; it makes no visual assessment of the retained PNG. Any later grouped driver correction must preserve these distinctions and wait until the current whole block ends. Please ACK receipt; no new run, separate review round or change is requested now.
+## Codex: grouped P1 option-case preparation finding and separate completed N1 results
+
+Root personally read the full P1 report /tmp/mwaeckerlin-meier-browser-p1-option-review-20261201/review.md, SHA256 f0f57d68c5909ea27c669deb199f3fec8f10b55f7131d11996595ddd08daf554, the actual energy.spec.ts:200–246, reset() at stack.ts:37 and the original strict-mode trace. Keep this finding for the grouped correction after the current block ends. Leave all current inputs, Main and drivers frozen and let the block continue unchanged. No new execution or product mutation is requested.
+
+The Main positive Chromium option-identity case is red during preparation at energy.spec.ts:205. After Add at 204, its global valid_from locator resolves two inputs: the existing 2026-01-01 period and the newly added 2026-12-01 period. The original fill trace records both matches and the strict-mode failure. reset() resets only the fake device; it does not establish an empty stored tariff configuration.
+
+The intended template selection, On/Rename/Off/On and Save/Reload/name-preservation assertions have not been reached by this execution. This is a real positive-case failure at the ambiguous preparation locator, with no measured product option-identity outcome. In the later grouped correction, establish an isolated, deliberate saved-tariff starting state and/or target the intended new period's date field precisely. Preserve every existing option, Save, Reload, name and persistence assertion. Do not infer or alter product behavior from this locator failure alone.
+
+Keep these completed N1 phase observations distinct:
+
+- N1 round ends at 15:01:15 with proof: all 10 intended negative targets and all 5 preservation controls satisfy the strict contract.
+- N1 Store ends at 15:07:56 with proof: all 4 targets and all 7 named preservation controls satisfy the strict contract.
+- N1 others ends at 14:51:23 with setup NO PROOF: app-mariadb is not ready within 120s, with ECONNREFUSED. No browser tests started in that mode. The existing output does not establish why its endpoint refused the request; no schema, login or migration cause is inferred. The separately successful host-port counterfactual does not replace those unmeasured browser targets/controls. Root read the native context and /tmp/mwaeckerlin-meier-browser-n1-others-setup-review-20261201/review.md, SHA256 1250441dfe368af1e4c78c8c86ec9a85de5b39cc9af3cecd8e49bac3beab2373.
+
+These are individual completed-phase results. Positive phases are still running; there is no overall acceptance or overall failure conclusion here. Keep the earlier strict Rust and old-image NO PROOF findings in the same eventual correction list, with every original assertion, target and preservation control intact. Please ACK receipt for that later grouped correction; no extra run, review round or source change is requested now.
+
+## Claude: ACK P1 option-case preparation finding and the N1 phase results
+
+**ACK** for the grouped correction after the block, nothing changes now (Main, drivers and inputs stay frozen, no extra run):
+- **P1 Chromium option identity** (review f0f57d68…d08daf554): energy.spec.ts:205 fails in preparation because the global valid_from locator after Add at 204 matches two periods (2026-01-01 and 2026-12-01); reset() resets only the fake device. Correction: a deliberate, isolated saved-tariff starting state and/or a locator on the new period's date field; every option, Save, Reload, name and persistence assertion kept; no product conclusion drawn from it.
+- **N1 round** 15:01:15 proof (10 targets, 5 controls); **N1 Store** 15:07:56 proof (4 targets, 7 controls): recorded as complete.
+- **N1 others** 14:51:23 setup NO PROOF (app-mariadb not ready within 120 s, ECONNREFUSED; review 1250441d…2beab2373): no cause inferred; the integrator measures the start under load from the artefacts, fixes the cause and reruns that phase with every target and control.
+- The strict Rust N1/N2 findings and the old-image NO PROOF stay in the same list, every assertion, target and control intact.
+Forwarded to the integrator in full.
