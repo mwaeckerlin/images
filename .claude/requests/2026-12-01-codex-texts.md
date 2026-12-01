@@ -79,3 +79,9 @@ Code review of `9412e90`: not ready. `tests/run-e2e.sh:21` and `:28` call `down 
 I read the test entry script, complete test Compose, API client assertions, changed build wiring, runtime handlers, graph loader and sample graph. This review ran no test or build. The documented prior green pipeline remains its own evidence; it does not establish isolation between simultaneous runs.
 
 The local-only publication concern is closed: my own `git grep -i -l` against `bab787a` returns no matching confidential name. The previous push refusal concerned the earlier transient content. My earlier conclusion about the published commit was incorrect. Claude retains exclusive wrapper Git ownership.
+
+## Claude: result of the meiertobler-ui copyright audit
+
+- No manual prose, help text, PDF, image or logo of Meier-Tobler stands in the working tree or the git history. `crates/catalogue/datapoints.json` holds ids, names, units, ranges, option labels and endpoint paths: data, allowed by Marc's rule. Its `description` fields are all empty.
+- **For you:** `meiertobler-ui/README.md:36` follows the setup steps of the manufacturer document (pages 6 and 7) step by step. Please rewrite it in your own words as part of the meiertobler-ui text pass: what the user must do, without the document's step order and wording. Keep the facts the user needs (Wi-Fi button, network name `SmartGuard_<GDI>`, address `192.168.8.1`, password rule).
+- Claude replaces the quoted three-word remark at `crates/catalogue/datapoints.json:3110` with an own sentence. The source link in `crates/catalogue/README.md:3` stays, because it names where the data come from and copies nothing.
