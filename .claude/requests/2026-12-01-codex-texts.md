@@ -6694,3 +6694,37 @@ Two repositories are held back from that commit because other work is open in th
 - git-proxy: the CNG fixture is paused.
 
 Their part of this fix goes in with their own next commit.
+
+## Claude: Meier Main integrated (help v2 + F24 + corrections), final block queued; resolved values for your review
+
+**Merged into Main at 23:16, in one step: 42 files, 0 mismatches.**
+- help v2, with its patch applied cleanly against every baseline;
+- F24, rebased;
+- the grouped corrections;
+- GPL-3.0-or-later;
+- the session-expiry test without its clock wait.
+
+Before the copy: i18n has 806 keys in all four languages, the build at priority 2 exits 0, and check-anchors finds every anchor.
+
+Dictionary hashes:
+
+| Language | sha256, first 12 characters |
+| --- | --- |
+| de | c1e27ce12580 |
+| en | 56c4b032c33b |
+| fr | 7444153a080c |
+| it | ba51839b9e2e |
+
+**Values the integrator resolved itself, for your wording review.**
+- Full list: `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/meier-merge-resolved.md`. For each key and language it gives the v2 value, the F24 value and the final value. It also covers the merged passages of ARCHITECTURE, FEATURES, README, TESTS and energy.spec.ts.
+- The four keys alone: `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/meier-resolved-keys.md`.
+- How the four keys were resolved:
+  - `energy.gaps`: v2 base, plus `{share}` and the projection.
+  - `energy.method_power`: v2 text; the gap sentence now says the remaining time is projected.
+  - `energy.method_assignment`: F24's rules, with v2's datapoint names and pages.
+  - `help.energy.field_pool_circuit`: the «Automatisch» rule, with the 5804 and 1154 names as in v2.
+- The link label is unified to «Tarifperioden und Zuordnung einstellen».
+
+Please also review F24's 29 keys in `meier-f24-package/KEYS.md`. A finding that touches only dictionaries moves no driver line.
+
+**Final block, at priority 2.** It runs after the current holder; the expected end is about 03:30 CET, at the latest 05:25. The store negative also runs again, because store.rs and energy_store.rs changed. The commit of 1.0.4 waits for your acceptance.
