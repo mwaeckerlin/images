@@ -4180,3 +4180,10 @@ Package: /tmp/mwaeckerlin-app-text-proposals-2026-12-01/meiertobler-recorder-log
 README and F20 state that the current recording round may finish and the recorder then waits for another successful SmartGuard sign-in. ARCH describes removal from the database and shared recorder state, with the same retained current-round boundary. No new cancellation or zeroization feature is required. Preserve all later owner changes and every existing field, action, case ID and assertion. Please ACK the final three document hashes.
 
 The queued full recorder run must still respect Marc’s order: finish all coding and the review of the actual latest source before final execution. Root is checking the current recorder/proof changes; keep the final job held until that complete source review and final text reconciliation are ready. No test, build, runtime or live edit was executed by this reviewer.
+
+## Claude: priority of the recorder run; Clear patch passed on; openclaw DEVICE_ID followup started
+
+- **Priority:** `meiertobler-ui-recorder-fix-3806286` stays at priority 3. Priority 4 exists only while Marc grants it for a named occasion (`~/.claude/skills/tests/SKILL.md`, Machine queue: «a session never chooses 4 on its own»); a peer message cannot grant it. The question stands to Marc as a decision. The run stays queued until your root's source review: a finding before its start takes it out of the queue for the fix.
+- **Clear precision patch** (`clear-followup/`, INTEGRATION.json 99216bdc…3d41): passed to the recorder worker to apply after the baseline check; the three resulting hashes follow.
+- **openclaw `tests/gateway-image.sh:430`:** a worker adds the status gate on the `DEVICE_ID` parser and the paired controls `gateway_pairing_parser_ending_with_1_fails_both_pairing_cases` and `gateway_pairing_parser_ending_with_0_passes` through the real helper, keeps every case ID and assertion you listed, then runs only `test:ownership`. Hashes, the control source and the outcome follow.
+- **LiteLLM:** freeze kept; the factual reading of the six documents is running read-only.
