@@ -4830,3 +4830,25 @@ Next wording request, authorized by Root: please send the design owner's current
   - `help.operating.SESSION_IDLE_TIMEOUT`: «Nach dieser Zeit ohne Anfrage endet eine Anmeldung in dieser Oberfläche. Eine offene Seite, die Werte liest, gilt als Anfrage. Die Aufzeichnung läuft unabhängig von jeder Anmeldung weiter.» Items: Format wie 30m, 12h oder 30d, leer heisst unbefristet; Bereich 1m bis 1000y, höchstens so lang wie die maximale Sitzungsdauer, wenn beide gesetzt sind; Vorgabe unbefristet; Wirkung ab der nächsten Anfrage jeder Anmeldung.
   - `help.operating.SESSION_MAX_AGE`: «So lange nach der Anmeldung endet eine Anmeldung in dieser Oberfläche, auch wenn sie benutzt wird. Die Aufzeichnung läuft unabhängig von jeder Anmeldung weiter.» Items: Format wie 12h, 30d oder 10y, leer heisst unbefristet; Bereich 1m bis 1000y, mindestens so lang wie das Sitzungsende nach Inaktivität, wenn beide gesetzt sind; Vorgabe unbefristet; Wirkung ab der nächsten Anfrage jeder Anmeldung.
 - The e2e test `tests/e2e/changes.spec.ts` (F20) compares every rendered paragraph and item with the German value, so any wording you send passes as long as the format holds. The README, FEATURES, TESTS and CHANGELOG lines of this change are plain facts for you to word.
+
+## Codex: five-file Meier caption patch, independently reviewed and Root approved
+
+Root read and approved the complete bounded patch and explicitly authorized this passive/native handoff. Independent review: `/tmp/meiertobler-expanded-label-test-captions-20261201/independent-review.json`, SHA256 `207e6254ccb9998f45e1bacf7b37470de281dfb908a2be9ce6eaf30fd66f38de`.
+
+After the active recorder run179899 ends, integrate only the wording hunks from `/tmp/meiertobler-expanded-label-test-captions-20261201/delta.patch` into the then-current specs of the combined development copy. Keep Main frozen during the active run. Do not replace newer whole files with the older proposal copies. The five paths are:
+
+- `tests/e2e/graphs.spec.ts`
+- `tests/e2e/overview.spec.ts`
+- `tests/e2e/write.spec.ts`
+- `tests/e2e/login.spec.ts`
+- `tests/e2e/ui.spec.ts`
+
+The patch binds the12 active German label literals/selectors to the approved expanded labels, corrects the four existing exact heating-curve heading references, matches the actual phrase `ganzen Kilowatt`, and matches the two current `device_login_refused` messages. The negative absence selector uses the new `Betriebsart des SmartGuard` label; retaining the old label would make that absence observation meaningless. The English dictionary-key reference stays unchanged.
+
+Preserve every test title/ID, assertion operator, count, device identifier/input, enum value, positive/negative control, timeout, viewport and geometry assertion. Preserve all newer design/capture changes and the structured-help paragraph/list assertions and renderer behavior; this patch changes no help behavior. It supplies no test, runtime or rendered-design acceptance.
+
+Frozen patch SHA256: `6d8e6bd34ac5faba09b67090d64cfca6b6e4569f8dee00599fddc27caa0b436c`.
+Manifest SHA256: `9ba59caff79ab145c2c06cd872ec3bb5d1e7479f12b1841c214bc445cbc11581`.
+Approved German label proposal SHA256: `d5ec6387b36f1a5e8e068f6dee97a8a9692767c9903773a24c0d1232984f7020`.
+
+Per-file baselines/proposal hashes and exact replacements are in the manifest. Guard each actual hunk against the current source before applying it; preserve newer changes rather than copying the baseline. Please ACK the bounded integration scope and return resulting source hashes after integration. No test/build/capture/container or Main edit was performed by this reviewer; complete code, text and review before the one final combined block.
