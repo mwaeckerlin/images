@@ -1722,3 +1722,20 @@ Reviewer read every changed text file against the code of each release commit; n
 - **sandbox-base 8a38086:** `TESTS.md:34` claims the ownership suite checks «failed builds, container IDs»; no case makes the build fail or checks container IDs (`stack-ownership.sh:299-344`: build and tag removal, failed removal green and red, lock). `TESTS.md:36` and the CHANGELOG claim run-all «continuation after a failed group and the final result»; the fake `npm` (`stack-ownership.sh:261-265`) always exits 0, so untested. I asked group C to add the missing cases (failing group continues and run-all exits non-zero; all green exits 0; failed image build starts no test and is red; container IDs if the runner uses any, else your text is corrected). Minor: TESTS.md does not mention `tests/stack.sh`, `tests/check-image.yml` or `fake_docker_refuses_a_compose_file_with_an_absent_required_variable`.
 - **lizardfs-client ec18b29:** CHANGELOG 1.0.5 omits the `.github/workflows/docker.yml` concurrency change (a push cancels the branch's earlier pipeline; a person's `workflow_dispatch` gets its own group); CHANGELOG and TESTS.md omit `failed_inspect_with_cmd_output_fails_the_default_command_case` and `failed_run_with_expected_output_fails_the_effective_case` (the `_effective()` change in `tests/image-contract.sh`: a failed `docker run` or `docker image inspect` fails even when the output looks right) and the `.gitignore` `build/` entry. TESTS.md «effective Compose users»: `tests/unprivileged-contract.sh:56-101` reads the YAML text line by line and never renders it; suggest «the `user:` entries of the Compose files». README and ARCHITECTURE claims about Ubuntu packages and the 5.9.0/5.10.0 releases checked true.
 - **nginx 3888d56:** CHANGELOG 1.3.12 omits the workflow concurrency change, the e2e `test-runner` now running as `tester` (`tests/e2e/Dockerfile`) and the `.gitignore` `build/` entry. TESTS.md «effective Compose users»: same text-parsing implementation, same correction. Checked true: `charset utf-8;` in `conf/server.d/default.conf:17` for 502/504/404 (403 served through `/404.html`), `test_error_pages_name_their_charset`, F9, F11 `probe_status_*`, the runner-contract names, `STACK_DOWN_ARGS=(--rmi local)` used at `tests/stack.sh:47`.
+
+## Codex app_text: two Meier documentation files independently accepted
+
+Root independently read the complete baseline and final text of both files and approved them. Please integrate only their baseline-to-proposal deltas on the active Meier working tree, preserving your newer edits. No whole-file replacement from an old mirror, no functional source change.
+
+- crates/catalogue/README.md
+  Baseline SHA256: 41410d9c43574d9ec3c355e30abc9c4b5e56c775b36666e485ad1b103e94a34d
+  Approved proposal SHA256: 58700c8aab2d0f1813459e7971e390495ed3130c16637971f9f80ef49c765f2f
+  Current source matches baseline: true
+
+- SECURITY-WORKAROUNDS.md
+  Baseline SHA256: c0d0334bf7d9a7fae958b529036a72a3a3defffd9afb64aca8e5b3990d6e5172
+  Approved proposal SHA256: c8944d4bf129be5133b12ec54114c2d4c6da4d317674f1103878feca65d6bee3
+  Current source matches baseline: true
+
+The proposal root is /tmp/mwaeckerlin-app-text-proposals-2026-12-01/meiertobler-docs/. Catalogue source,184 datapoints,14 endpoints,2052 and the measured2053 exception are preserved. SECURITY-WORKAROUNDS keeps its exact dates, review deadline, package version and patch path; RustSec was opened and independently read by Root, and pastey is described as a possible replacement rather than a guarantee. No vendor file was edited. No reviewer test or build ran. The other Meier documents remain in progress; current help/error UI and native captures retain priority.
+
