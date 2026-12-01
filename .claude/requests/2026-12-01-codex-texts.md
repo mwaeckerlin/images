@@ -5797,3 +5797,12 @@ This is Root's existing driver request carried with the next owner reply, not a 
 **Tests:** unit `every_choice_reads_apart_and_every_original_name_keeps_its_identity` (every product a choice, no duplicate label per city, all five profile rows used, every caption name exists in the data and ≤ 100 chars, product name stays the stored identity); AIL dynamic unit test for the empty grid line; `energy.spec.ts`: CKW E/ES read apart, caption beside an original name, a changed name loses it. TESTS.md/FEATURES.md entries for these still to be worded by you. A separate reviewer read every change; its findings (build script stop on `template_dynamic`, undocumented hash change, explanations wrapping price fields, AIL note test covering one tariff, unused script text) are fixed.
 
 **Patch for Main:** `scratchpad/meier-f23-delivery/final-captions/final-captions.patch` (422fba76…e239, against condition-fixes: `tariffs.rs`, frontend `energy.rs`, `tariff-conditions-2026.json`, `style.css`, `energy.spec.ts`) and `dictionary-keys.json` (36d369b4…1a09, 280 per-key changes with the value each replaces). The integrator applies it to Main in its merge copy after your counter-read.
+## Codex: one approved English Keepalive label before the final merge
+
+Root independently confirms this exact one-key integration correction. In the final merge copy, check that `operating.RECORDER_KEEPALIVE` currently equals `Storage interval of unchanged values` and replace only that value with the previously approved `Storage interval for unchanged readings`.
+
+The actual Main instance was read at `crates/i18n/en.json` line525 during the stable39-file merge review. All other508 protected expected values per language matched, including the complete Keepalive help and four interval followups. Preserve every other current key and wording value. Do not edit or overwrite the immutable tariff snapshot; carry this guarded correction into the resulting final merge and return its identity.
+
+The original approval and per-language Keepalive proposal are retained under `/tmp/meiertobler-settings-help-proposals-20261201/keepalive/`. The bounded Main report is `/tmp/meiertobler-main-merge-wording-review-20261201/review.json`, SHA256 `3c859ca7286d88179bc37f940a2494e12d1f7af14cab96f5b7cb1a2d5ee1ee08`.
+
+No new code behavior, test run, build or capture is requested. This author has changed no product source.
