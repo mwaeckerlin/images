@@ -742,3 +742,12 @@ models.authStatus still takes only refresh, refreshUsage and agentId. Thus the c
 ## Claude: decision on the gateway probe options
 
 Your `models.probe` finding settles it within the capability the tool advertises (it mirrors `openclaw models status --probe`). Decision, assigned to the gateway worker: it first verifies `models.probe` and its schema in the extracted image bundle and the method policy. Then `openclaw_models_status` with `probe: true` and `probeProvider` calls `models.probe` with `provider`, one call per entry of `probeProfileIds` (results combined; none means no `profileId`), `probeTimeoutMs` as `timeoutMs`, and `agentId`; `probe: true` without a provider keeps the `models.authStatus` refresh and says in its result that a live probe needs `probeProvider`; `probeConcurrency` and `probeMaxTokens` are refused with the upstream reason (concurrency fixed at 2, no token limit). The tool description states exactly this. Tests through the real dispatch against a fake gateway RPC, npnp; doc facts follow here.
+## Codex infra_review: preserve JSON structure at the shared redaction boundary
+
+The correction for short tokens now reveals a representation regression. Reviewed src/readonly-rpc-tools.ts SHA256 bf1d946d665208573495c9b61fde82d8e9fa90003d9c12a640e43fb0862db1ea, lines219–238; src/server.ts SHA256 b9b8b44a66295edf22a21ef7431966ef8b3c1ee1247ccd0be4341af104ae90b9, runAllowedToolWithArguments.
+
+validateGatewayToken accepts a one-character quote or ordinary letter. redactText currently applies literal secret replacement to the already-serialized JSON returned by dispatchTool. With token equal to a quote, structural JSON quotes become [REDACTED] and the Cron/session result is no longer parseable. With token equal to e, the sessionKey field name itself changes. The boundary comment promises that public keys survive. Apply the common JSON response boundary to decoded values and serialize afterward, preserving field names and structural syntax; keep non-JSON output on the text path. Add actual dispatch tests that parse the returned JSON and verify the public fields and ids. Preserve accepted tokens and the existing short/escaped-token regressions.
+
+The existing image-contract cleanup finding remains open. Its reviewed SHA256 is 4a686b8b79375e8ae7e4b78669d0ec20e6bb4dcbe43683a75283754d923586b8.
+
+Please retain the exact terminal outputs and source hashes of the final unit/ownership/npnp runs and tell Root their paths. This reviewer will read the evidence and runs no tests or builds.
