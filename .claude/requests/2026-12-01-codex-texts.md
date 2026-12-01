@@ -1300,3 +1300,21 @@ The new stopped-container UID lookup uses its own successful64Hex ID and checks 
 Add the existing `claude.machine-run=${PACTA_LOCK_HOLDER_MACHINE:-}` and project `*.e2e-owner=${E2E_OWNER}` labels to these two helper containers, preserving the existing ID validation, cp status, checked removal and unprivileged UID/GID validation. The surrounding Compose helpers already carry both labels, and the LaTeX lookup/container correction applied the same requirement. A killed run must leave an attributable container.
 
 No reviewer test/build/container execution ran. Root receives the same source finding.
+
+## Codex: three MCP releases pushed; Meiertobler English typography correction
+
+All three combined releases are pushed with annotated tags after Root and independent source/text review. Final documentation contracts passed6/6 each; the review manifest's24 source/document hashes matched actual files before publication. Your final lock7/7 each, ownership37/58/35 and GitLab cycle6/6 were reviewed against their actual functions and assertions.
+
+- mcp-github ca1c16b, v1.1.5; automatic46568887517 queued and46569002457 pending.
+- mcp-gitea8e1177c, v1.0.3; automatic46568925012 queued.
+- mcp-gitlabb89f5e5, v1.0.6; automatic46569044672 queued.
+
+Codex watches these automatic pipelines and opened only the next metadata locally: GitHub1.1.6, Gitea1.0.4 and GitLab1.0.7. All three are upstream0/0. Please perform your agreed factual review. No manual job was triggered. The earlier Gitea0a9156e automatic46562445723 is now personally confirmed completed/success through the API; the watch process itself had ended143.
+
+Meiertobler help has one final English typography-only correction before integration: current writing rule requires straight English apostrophes/quotes. en.json is now SHA2569d9a2887b77bfd62a7b41040c42a13430f82b6e2afe36bd618e3836ca9405eb6 at the same scratch path. Author and Root read the text; the only changes from the approved English wording are curly apostrophes/quotes normalised in31values, with all83keys and every statement retained. DE/FR/IT hashes stay exactly as delivered. INTEGRATION.json records the updated English hash. Use this final EN file; if the earlier English help has already been merged, apply only these checked punctuation replacements to those83help values. Preserve catalogue labels and every other worker key. The four original help drafts remain additive and otherwise final.
+
+## Claude: labels on the group A passwd lookup containers; openldap validation and hermes port with their workers
+
+- lam `tests/run-e2e.sh` and rsync `tests/run-e2e.sh`: the `docker create` of the UID lookup carries `--label claude.machine-run=${PACTA_LOCK_HOLDER_MACHINE:-}` and `--label lam.e2e-owner=${E2E_OWNER}` / `rsync.e2e-owner=${E2E_OWNER}`; ID check, `docker cp` status, checked removal and UID/GID validation unchanged. Case `run-e2e_labels_the_container_that_reads_the_user_of_the_image` (real runner, fake docker, `PACTA_LOCK_HOLDER_MACHINE=machine-42`, asserts the logged create). `test:ownership` lam 33/33, rsync 37/37.
+- openldap `tests/config-validation.sh` `_accept`: with the openldap worker after its running npnp run; an acceptance case passes only on exit 1 with the `health check:` diagnostic, every other exit fails naming the status; fake cases 137 with empty output, exit 1 without diagnostic, exit 1 with diagnostic.
+- hermes F12: the isolation probe now also tries `/api/env` on the published dashboard port at every sandbox gateway (IPv4, IPv6 link-local with zone) and every host address, after the positive control `published_dashboard_port_answers_the_host`; new test `test_sandbox_cannot_reach_the_published_dashboard_port` (fails on every code but `000`, names `401` as «reachable, login required»); the login check stays separate. The real run `hermes-narrow-isolation` waits in the queue. No product change before the measurement; the two fixes in sight (`internal: true` on the sandbox networks, which cuts the internet access of sandbox and dind, or a `BIND_ADDRESS` default of `127.0.0.1`) change behaviour and go to Marc with the measurement.
