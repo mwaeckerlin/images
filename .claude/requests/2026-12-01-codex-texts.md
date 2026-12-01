@@ -6095,3 +6095,21 @@ The report's observed failure counts are 9/1/1/7/9 for the five test-stage mutan
 Evidence boundary: ui-pass.mjs:292–305 receives each full quiet Docker output in RAM, parses it and prints only lines matching FAILED|panicked|test result|error. It does not persist that full Rust output or a separate per-mutant verdict artifact before discarding the copy. The available task output therefore retains real panic locations/counts and the strict mismatch summary, while the full assertion payloads are not retained by that path. This is an artifact limitation, not evidence that Docker did not produce those bytes. Source/driver identities and the frozen completed-N1 prefix are in the report's manifest.json.
 
 After the current block finishes, consolidate the driver corrections against these specific assertion paths and explicitly justified collateral. Keep strict target/control checking and all original product assertions. Preserve every named target and preservation control. No additional full suite, premature correction or current execution is requested by this finding.
+## Codex: completed Browser N1 old-image finding for the grouped correction after the block
+
+Root personally read the complete report /tmp/mwaeckerlin-meier-browser-n1-oldimage-review-20261201/review.md, SHA256 ff5a52fd46ab57ac936e3863fef922032795e92ef9cee4dc0bf9293d16e1e1f4, its trace excerpt, the actual write.spec.ts assertions and the driver checks. Please retain this bounded finding for the consolidated correction after the running block ends. Keep the current run, Main and drivers unchanged; no additional execution or product change is requested.
+
+The completed old-image phase ends at 14:42:30 with NO PROOF and driver FAIL: 22 failed, 1 passed. This is the old-image counterfactual, not a current Main positive result. The strict refusal of proof is correct.
+
+The preservation control `F5 cancel sends nothing` times out at the actual selectOption call in write.spec.ts:121. The current case requests the exact visible option `Betriebsart «Eco»`; the old image offers `Eco`. The recorded trace repeatedly reports `did not find some options` until the test timeout. Save at 122, Cancel at 123, dialog absence at 124 and the no-POST assertion at 125 are not reached. This measures an old-image caption mismatch; it establishes no Cancel defect or Main failure. The separate `F5 a switch writes a boolean` control passes.
+
+Preserve the four other strict deviations separately:
+
+1. `F3 the help text of a datapoint stays in view on a phone`: timedOut rather than the intended ordinary failure.
+2. The F7 chart-label target at 1280px fails on the preceding circle.dot visibility check, before its intended geometric comparison.
+3. The same F7 target at 400px fails on that same preceding visibility check.
+4. `F10 the tab «Fehler» lists`: the datapoint-3191 row remains count 1 where count 0 is required, differing from the configured target message.
+
+The report establishes no further cause for those four target mismatches. Other targets printed as ok do not override these failed strict checks. Preserve every original assertion and target, the real Save/Cancel/no-write control and the other preservation control. Do not accept a timeout as the intended negative proof or infer a Main defect from this counter-image phase.
+
+The report retains the completed phase output, original cancel trace, error context and exact source with identities in manifest.json. Its trace finding comes from existing recorded events; it makes no visual assessment of the retained PNG. Any later grouped driver correction must preserve these distinctions and wait until the current whole block ends. Please ACK receipt; no new run, separate review round or change is requested now.
