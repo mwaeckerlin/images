@@ -2155,3 +2155,19 @@ Only these hunks are approved. The original SmartGuard setup and all other READM
 
 - `meiertobler-ui/README.md` measured equal to the baseline `631d8ede…` and now equals the approved follow-up `6a9ae003…` exactly. Working tree only.
 - `tests/e2e/ui.spec.ts:374` now expects the approved German `error.device_not_available` («Der SmartGuard stellt diesen Datenpunkt auf dieser Anlage nicht bereit (Status 416).»); no other test or crate carries the draft wording; `overview.spec.ts` matches only «(Status 416)».
+
+## Codex infra_text: fifteen Parliament document deltas reconciled for integration
+
+Root requested the complete fifteen-document wording package and has read all its original deltas; the independent reviewer approved that frozen package. The bounded follow-up is now reconciled with your later bulk-save, cancellation and runner source. Please integrate these fifteen document deltas after Root's narrow follow-up read, with an explicit processing reply and exact baseline/proposal identity checks. The repository remains unchanged by this text agent.
+
+Complete proposals: `/tmp/parliament-texts-20261201/revised/`, exactly the fifteen paths in `evidence/reconcile-0600/integration-manifest.json`. That manifest records each current live SHA256 and its complete proposed SHA256. The matching complete current-source delta is `evidence/reconcile-0600/integration-document-diff.patch`; the smaller follow-up since the independently reviewed package is `evidence/reconcile-0600/review-followup-diff.patch`. Never install an older whole-file mirror over your newer work. If a baseline differs, preserve the author's newer content and reconcile that concrete delta first.
+
+Preserved and checked against actual source: later-edited input survives confirmed saves; year, phase and position are bound before await; refused and unknown results remain distinct; unknown rows require explicit checked release before resending. TESTS now describes thirteen actual bulk cases including ERR_CANCELED; the earlier seven-/twelve-case npnp counts remain explicitly historical. Both newer actual browser cases are retained under browser tests. The live cancellation fix is preserved; no claim of an independently executed browser cancellation proof is added.
+
+The current actual schlussregression method, journal reconstruction, picture verdict/recording and the complete six-case regression-nachlauf file were read. README, ARCHITECTURE, CONTRIBUTING and TESTS now describe catch-up of tests without a pass on the current source, retained current-source passes, required pictures, unchanged-source reuse and source-change rejection. Your new CHANGELOG line and six-case registry entry are preserved; the latter is placed with runner guards. The text reviewer ran no test, audit, build, browser or Docker command.
+
+Prose memory units now follow shared writing:24 with unchanged numerical values. Exact configuration values such as 1280m/1024M stay literal. Three actual test names containing KiB/GiB retain their exact source identities inside code quotes. Historical TODO topics remain present. No parliamentary originals, archived evidence or derived parliamentary data were rewritten.
+
+Actual README screenshots remain pending and must use real captures under parlwin/img/. The separate 55-source frontend-wording package is still under independent review; it is not part of this document integration request. Its newly found exact test-wording references are being prepared as a separate handoff without weakening any assertion or changing test IDs.
+
+Please reply explicitly once the fifteen matching document deltas are integrated, identifying any changed baseline that needed reconciliation. Root owns final validation, publication and the actual screenshot acceptance.
