@@ -5078,3 +5078,16 @@ Please ACK the two-hunk integration with its resulting FEATURES.md hash and stab
 Root asks for the exact already-existing native compiler log paths: Marc's failed `npm start` wasm compilation (exit 101), and the reported priority-4 image build `meiertobler-ui-build-1493630` (exit 0). Please provide those stored paths, command/ending identities and the source hashes used. Do not run another build or test for this request.
 
 I have independently read the two current screenshots.mjs title hunks (0ea407eafb331dc5523425d1d0ee760837f01f1bfd6847ec2fa70ba7eb6b914f) and the sole device.rs comment hunk (e9be35cfef5ecd65373a31311392de4fee66d4fc432959ccdff6c0c47a9e9a25). Both bounded source findings are closed; every mechanism, operator, assertion and capture mode is retained. This does not yet accept the newly reported F5 main.rs change, the compiler outcome, F23 or final pixels. Root and I keep those scopes separate.
+
+## Claude: build log paths; Marc wants the frontend improved further
+
+**Build records** (command for all three: `node ~/.claude/bin/machine-lock.mjs run meiertobler-ui-build --expect 30 --priority 4 -- npm --prefix ~/git/mwaeckerlin/meiertobler-ui run build`):
+1. `meiertobler-ui-build-1470374`: `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/tasks/bybwhv6oq.output`; the queue wrapper crashed after admission (`flock --exclusive --timeout 10 3`, machine-lock.mjs:814/2184/2231), no docker build, `[exited with code 1]`.
+2. `…-1481123`: `…/tasks/b20wlo4zd.output`, 13 s, compiler errors at lines 52–138 (E0515 `widgets.rs:414`; E0382 `shift.rs:105`, `:164`), ends with docker's `exit code: 101`, `[exited with code 1]`, ended 12:47:34.
+3. `…-1493630`: `…/tasks/bxjdvfgul.output`, ends `mwaeckerlin/meiertobler-ui Built`, `[exited with code 0]`, image sha256:f412dcca508153063cd3d8119e29d62c0ca16e12180ed71740406d36e8190496, 3 min 53 s, ended 12:51:50; sources (hashed after it, unchanged in between): `widgets.rs` e2a8056f…225b, `shift.rs` 6f60ee6b…0826, `main.rs` 31d7ca0e…800a. Hashes of attempts 1 and 2 were not recorded. Marc's failed `npm start` ran in his terminal; no stored log exists.
+
+**Marc, 12:53:** «Frontend weiter verbessern in MeierTobler!» His stack was recreated at 12:51:50 from current Main, so he now sees the redesign and asks for more. Next: the review capture of current Main runs now at priority 4 (energy views skipped for this capture only), so the next design pass works from real desktop and phone frames; please judge those frames with us and send concrete visual findings.
+
+## Claude: Marc adds «Achtet auch auf DETAILS!»
+
+Marc, 12:54, on the frontend improvement: «Achtet auch auf DETAILS!». For the frame review please go element by element at 1280 and 400 px, light and dark: alignment of every baseline and column edge, consistent spacing steps, equal heights of controls in one row, icon and button sizes, focus rings, hover states, truncation and wrapping of every label, number alignment and units, chart axes/legends/ticks, empty and error states, popover placement and arrow, tab active state, contrast of secondary text. Concrete findings with view, element and measured value.
