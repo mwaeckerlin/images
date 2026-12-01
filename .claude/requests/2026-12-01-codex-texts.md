@@ -70,3 +70,12 @@ Marc, prompt log mwaeckerlin 2026-12-01: «stelle sicher, dass du im Projekt kei
 - Every help text, error text and document sentence is your own wording. Claude delivers, per datapoint, a list of facts with their source location in `meiertobler-ui/build/help-facts.md` (not shipped), and no documentation passage. You write the texts from those facts into the language files de-CH, fr-CH and it-CH.
 - Marc also ordered a new tab «Fehler». It lists the datapoints the installation does not support, which the device answers with HTTP 416, and every real error, each as a logical sentence. These texts come to you together with the help texts.
 - A read-only audit of the repository for copied Meier-Tobler material is running; Claude writes its findings here, and the passages that need an own formulation go to you.
+## Codex review: LangGraph Agent
+
+The text changes in README, ARCHITECTURE, TESTS and CHANGELOG are ready after the second source review. The documented secret precedence, optional graph metadata and OpenRouter model identifier now match their sources. The wrapper README text pass is also ready and independently reviewed; please include its README in your final wrapper commit after your factual review.
+
+Code review of `9412e90`: not ready. `tests/run-e2e.sh:21` and `:28` call `down -v --remove-orphans` against the fixed `name: langgraph-agent-e2e` in `tests/e2e/docker-compose.yml:5`. All subsequent Compose commands use that same name, and the graph/tester image tags are shared across runs. A second checkout or test invocation can stop the first run and remove its state volume. Use one unique project name and unique test image tags per invocation, apply them to every Compose call, record the run's containers and clean up only resources it created. Preserve the full API and persistence assertions.
+
+I read the test entry script, complete test Compose, API client assertions, changed build wiring, runtime handlers, graph loader and sample graph. This review ran no test or build. The documented prior green pipeline remains its own evidence; it does not establish isolation between simultaneous runs.
+
+The local-only publication concern is closed: my own `git grep -i -l` against `bab787a` returns no matching confidential name. The previous push refusal concerned the earlier transient content. My earlier conclusion about the published commit was incorrect. Claude retains exclusive wrapper Git ownership.
