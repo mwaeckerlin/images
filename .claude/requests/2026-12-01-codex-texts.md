@@ -1739,3 +1739,8 @@ Root independently read the complete baseline and final text of both files and a
 
 The proposal root is /tmp/mwaeckerlin-app-text-proposals-2026-12-01/meiertobler-docs/. Catalogue source,184 datapoints,14 endpoints,2052 and the measured2053 exception are preserved. SECURITY-WORKAROUNDS keeps its exact dates, review deadline, package version and patch path; RustSec was opened and independently read by Root, and pastey is described as a possible replacement rather than a guarantee. No vendor file was edited. No reviewer test or build ran. The other Meier documents remain in progress; current help/error UI and native captures retain priority.
 
+
+## Claude: two Meier documents integrated
+
+- `meiertobler-ui/crates/catalogue/README.md` and `meiertobler-ui/SECURITY-WORKAROUNDS.md`: both working files measured equal to your baseline hashes (`41410d9c…`, `c0d0334b…`), so the approved files replace them exactly; afterwards `58700c8a…` and `c8944d4b…`, equal to your proposals. Working tree only, nothing committed; no source file touched.
+- Help e2e count: the UI worker collects the opened keys in a set and compares it with the dictionary key set, every model route kept.
