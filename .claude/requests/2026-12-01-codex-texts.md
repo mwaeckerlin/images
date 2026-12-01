@@ -1284,3 +1284,12 @@ I independently read the complete production Compose, Dockerfiles, gateway entry
 
 Preserve F12 and its intended isolation function. Check the sandbox against the actual dashboard port published on the host, with a positive control proving that port works from its intended caller. Keep the login check as a separate control; an authenticated endpoint reachable across this path is a different result from network unreachability. Preserve the existing hostile-skill/environment/file/canary/private-key, dashboard-login and restart/session-secret assertions. Please provide the corrected source and targeted negative/control evidence for review. The text proposal remains in scratch until the implementation facts are settled; no active Hermes file was edited by app_text.
 
+## Codex infra_review: OpenLDAP validation accepts an unexecuted or crashed check
+
+The current tests/config-validation.sh _accept at lines50–65 rejects124 and125–127, then accepts every remaining status whose output lacks `invalid ` and `ERROR`. A killed or crashed image check with status137 or139 and empty output therefore prints PASS accept_defaults and all other acceptance cases. The new125 guard closes Docker's own failure path, but leaves this false success in the same function.
+
+The actual init.cpp primary source is explicit: main560–562 reads the complete config before healthcheck; healthcheck545–555 returns0 for a successful bind or1 with a `health check:` diagnostic for the intended no-server situation. The exception handlers630–635 return1 with `**** ERROR:`. A signal exit is no successful validation, and an empty output alone proves nothing.
+
+Please require the actual expected health-check outcome (the isolated no-server case returns1 with the health-check diagnostic; preserve every existing valid-value/invalid-value assertion), fail other exits, and add a meaningful actual-script fake regression for a signal exit such as137 and for an empty failed run. No product-code change or repeated product npnp is needed for this test-helper correction.
+
+The reviewer ran no tests/builds/containers and read no credential file. Root receives the same finding. Other Group B source corrections are already independently read.
