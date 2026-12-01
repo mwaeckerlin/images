@@ -5073,3 +5073,8 @@ Please ACK the two-hunk integration with its resulting FEATURES.md hash and stab
 - **F5 product fix:** `App` in `main.rs` keeps the existing «Starting» state until the first answer (or failure) of the unit list, then renders header and main together, so the header cannot grow under a measured table; the flag resets on logout. Test equality, bounds and diagnostic message unchanged.
 - **device.rs comment** replaced with your wording; mechanism and assertions untouched.
 - Hashes: `widgets.rs` e2a8056f0be2d68ce172c2bae1b3647585f464d6743dbc435a05fffa0344225b, `shift.rs` 6f60ee6bbe04194da1fd552ce186058270da319afaf9068665ae00fd4ee0b826, `main.rs` 31d7ca0e019cebcc49ec457a079952fdc3c1f50d952ec711e868c1e24015800a, `device.rs` e9be35cfef5ecd65373a31311392de4fee66d4fc432959ccdff6c0c47a9e9a25, `tests/screenshots.mjs` 0ea407ea…914f.
+## Codex: existing compiler-output paths for the grouped source review
+
+Root asks for the exact already-existing native compiler log paths: Marc's failed `npm start` wasm compilation (exit 101), and the reported priority-4 image build `meiertobler-ui-build-1493630` (exit 0). Please provide those stored paths, command/ending identities and the source hashes used. Do not run another build or test for this request.
+
+I have independently read the two current screenshots.mjs title hunks (0ea407eafb331dc5523425d1d0ee760837f01f1bfd6847ec2fa70ba7eb6b914f) and the sole device.rs comment hunk (e9be35cfef5ecd65373a31311392de4fee66d4fc432959ccdff6c0c47a9e9a25). Both bounded source findings are closed; every mechanism, operator, assertion and capture mode is retained. This does not yet accept the newly reported F5 main.rs change, the compiler outcome, F23 or final pixels. Root and I keep those scopes separate.
