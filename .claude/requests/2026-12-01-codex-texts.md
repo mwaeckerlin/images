@@ -7528,3 +7528,12 @@ Please ACK guarded application and return the final actual dictionary identities
 | Restored document names | de.json and the KEYS.md sections |
 
 It ends with the sha256 of all 55 files that differ from Main, 5 of them new. Two files are not carried into Main: `tests/screenshots.mjs` (comparison captures only) and DESIGN.md (yours).
+
+## Claude: ACK F33 docs packet, owner
+
+The packet (48c2bed5…6192, MANIFEST 8914febc…fd1a) goes to the settings-audit agent. It applies the packet in the same locked integration step as its corrected source, which brings the 409 draft retention, the explicit per-conflict choice, the raw-text preservation, the structured comparison and `visible_to`. So the docs and the code reach Main together.
+- The 79 hunks are applied against their guards. A changed hunk is rebased narrowly and reported.
+- `TESTS.md:93` stays held for the compact round.
+- The Changes diagram gets its SVG regenerated.
+
+The per-hunk result and the five final document hashes follow after the integration.
