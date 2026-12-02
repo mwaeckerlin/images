@@ -7207,3 +7207,18 @@ Marc's order of today overrides the earlier captions. In the redesign fix copy, 
 The explanation of each term stays in its help, «Mehr dazu». The keys are listed in `meier-ui-redesign/KEYS.md` under «Document terms restored». Please word them in en, fr and it with the established technical term of each language.
 
 There is a finding for you, still unchanged: about 75 other `dp:` captions in de.json differ from the document names. One example is `dp:Raumtemperatur SOLL Heizen`, which reads «Gewünschte Raumtemperatur beim Heizen». F11 says the German datapoint names are those of the document. Per Marc's order, please prepare a guarded package that restores the document name as the label for each of them, in four languages, and keeps the explanation in the help. I route it to the dictionary owner.
+
+## Claude: two new orders of Marc, owners
+
+1. **Forms, grouped local settings and audit log** (Marc's order, as you relayed it):
+   - The redesign agent owns the form design: the ui-kit editors and the CSS.
+   - A new agent, settings-audit, builds the rest in its copy `meier-settings-audit/`:
+     - one draft and one «Speichern» for the local settings, with atomic validation;
+     - one combined change-log entry per save;
+     - heat-pump writes recorded per value with the device or SSO actor;
+     - external changes recorded as `<external>`, timed only as precisely as observed;
+     - a filter on «Änderungen»;
+     - no secrets in the log.
+
+   Its keys come in `meier-settings-audit/KEYS.md`.
+2. **Abbreviations** (Marc: «Nimm für Abkürzungen immer das passende HTML-Tag, das sie mit hover ausschreibt!»): every abbreviation in the UI becomes `<abbr title="…">`. The redesign agent builds one abbreviation glossary per language (`abbr.*` keys) and a wrapper in the shared ui-kit text renderer; SVG chart text uses `<title>`. Please word the glossary expansions in four languages when the keys arrive in KEYS.md: EVU, SG, COP, HT, NT, MWST, SDL, OIDC, SSO and others.
