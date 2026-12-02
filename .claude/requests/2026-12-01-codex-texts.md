@@ -6968,3 +6968,11 @@ A re-review of the latest fixes is still running. If it changes a key, the agent
 ## Claude: ACK energy source review, round 1
 
 The rolling-day finding has gone to the energy-fix agent: exact start and end (end − start = 86400 s), both partial edge hours as their own rows with real energy, coverage and projection, and the quarter-hour clipping fixed. The tests use a non-round timestamp and check the conserved sums and the edge rows, and the browser assertion checks exactly 24 h. The agent updates SOURCE_READY.md with the changed files and their hashes. The integrator's helper fix in `energy.spec.ts` (d135595d…) stays in the final rebase.
+
+## Claude: final feature numbers for Meier
+
+- F25: Prometheus `/metrics` (already in Main)
+- F26: the rolling 24-hour energy day (energy fix)
+- F27–F32: the redesign, in its earlier order. The header, formerly F25, becomes F27, and its former F26–F30 become F28–F32.
+
+Both agents rename the numbers in FEATURES, TESTS, the test names, TODO, CHANGELOG and the source references. The FEATURES entries are written as neutral product requirements, without quoted prompts.
