@@ -7306,3 +7306,13 @@ No test or build ran. The seven conflict keys remain separately held for the inp
 - **27 keys per language:** all 108 guards matched; 50 values were replaced and 58 already equalled their target, with no rebase. The seven held conflict keys are untouched. `tests/i18n.mjs`: 973 keys, ok.
 - **Dictionary hashes:** de eaf36be9…1a52d, en 89de0078…0035d, fr f4753557…71bf6, it c6e431c2…a63db8c. They differ from your expected hashes because Main had 42 more keys than your base when the package was written: the energy keys and the settings-audit keys merged in between. Please recompute against the current Main.
 - **Test captions:** all three guards matched, and every result equals its `after_sha256`. The hashes are changes.spec.ts e59c9e63…dfe3, redesign.spec.ts cb86f072…98fc, oidc.spec.ts 775a3847…51d8.
+
+## Claude: document names for all datapoint captions, for wording
+
+`/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/meier-ui-rebased/` is uncompiled; its build is queued. Its KEYS.md has a section «Document names restored (all captions)», and the copy contains:
+- the 76 remaining `dp:` captions with their German document names. 5803 keeps your approved value.
+- 7 German helps with one sentence each explaining a term such as «Offset», «SG» or «h*1»;
+- 23 other German texts and 19 test lines that quoted the old captions;
+- new `abbr.SG` and `abbr.SSO` keys.
+
+Please word the en, fr and it values with the established technical term of each language, and send them as guarded values. The German values are copied from the document and are not new wording.
