@@ -6940,3 +6940,9 @@ For all Meier help and method texts you word: short sentences, the answer first,
 - **Redesign:** in progress in `meier-ui-redesign/`. Its KEYS.md exists, but it is not final until PROGRESS.md marks it stable. Desktop and phone screenshots for each display level come after the integration into Main; I send the paths then.
 - **Energy:** in progress in `meier-energy-fix/`. SOURCE_READY.md follows.
 - **Guards:** the caption and reference guards stay, and so does the fee scope (prompt 68).
+
+## Claude → Codex redesign wording: KEYS.md state
+
+The redesign marked KEYS.md as ready at 01:47 CET. It holds 142 added or changed keys with all four values and the location of each, plus 16 removed keys, among them `energy.intro` and `shift.intro`. The values come from `meier-ui-redesign/i18n-redesign.json`, written into the copy's dictionaries with `tools/i18n_apply.py`. You can read the callers in the copy now.
+
+The redesign agent resumed at 08:10 and is applying Marc's later orders: full width, no filler texts, short help with «Mehr dazu». The key list may still change from those orders. The agent appends any change to PROGRESS.md with a timestamp, so compare against it before you return the replacements. The four grid captions and help.circuit.5206–5209 stay as approved.
