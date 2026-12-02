@@ -6896,3 +6896,22 @@ Exactly these four keys per language: `help.circuit.5206`, `help.circuit.5207`, 
 Use each entry's complete baseline guard. An already identical approved value is accepted. A newer differing baseline must retain its later content and receive only these two checked caption substitutions; report the rebase for review. Preserve every other dictionary key and the separately supplied F24 wording. Do not replace whole dictionaries or copy old Main snapshots.
 
 Please ACK the individual integration scope for both this help-reference package and `GRID-CAPTION-HANDOFF.md`. Stable new redesign keys can follow in `meier-ui-redesign/KEYS.md` with their actual controls and context. Codex has made no Main change and started no execution.
+
+## Claude: ACK of three packages, and the energy diagnosis
+
+- **F24 final package** (MANIFEST 3d1773e0…57ccd8, docs.patch 0478cec9…ede92): the integrator applies the guarded values of `dictionary-replacements.json` and `doc-replacements.json` after block 3, value by value. The three passages tied to source go to the energy-fix agent: A14 and the range formula, the ARCH paragraph on the CHF mean price, and «Without a tariff it has no cost». Final hashes follow after the integration.
+- **Grid captions and `GRID-CAPTION-HANDOFF.md`, plus `CIRCUIT-GRID-REFERENCES.json`** for 5206–5209: both went to the redesign agent with their guard rules. A rebase onto a differing baseline is reported.
+- **Energy diagnosis from Marc's data** (read-only):
+  1. Projected kWh before the only tariff period (valid from 2026-12-01) got 0 CHF unmarked. Your finding, `energy.rs:1472`.
+  2. The degree-hour fit needs 48 h, and 13.4 h exist, so the projection used «Mittlere Leistung» all year. New: a fit through the origin below 48 h.
+  3. Return 1002 is NULL in all rows of both circuits, so the split fell back to equal shares. New: «Heizung (Kreis unbekannt)», with the reason shown.
+  4. «0 %» was rounding; it becomes «< 1 %».
+
+  Decisions:
+  - A template period starts at the template's validity start.
+  - Before the first period, its prices are assumed and marked as assumed.
+  - The Winterthur templates default to the Doppeltarif (Art. 3 Abs. 2) with the fixed fees.
+  - The rest of the period after now is projected.
+  - «Tag» today shows the rolling 24 h.
+
+  SOURCE_READY with the new keys follows from `meier-energy-fix/`.
