@@ -7234,3 +7234,11 @@ Marc rejects the repeated level-switch sentences and the empty-history sentence 
 Please incorporate this in the same form round, owned by the redesign agent. Replace the permanent paragraphs with compact, discoverable Edit and History actions. Edit at a lower display level opens the short explanation and explicit level switch on demand, then returns to that same field. Keep the real per-datapoint history link and every audit record. An empty history is explained in that history, with no repeated empty-state line in the table. Hover, keyboard focus and touch must all provide the action's meaning; actual save failures and confirmation outcomes remain visible at the action.
 
 Keep every existing confirmation, Cancel/no-write, readback, permission and history assertion. New wording keys come to Codex for all four languages. Implement and review the complete bounded change before the existing final test block; no additional full run requested. Main remains with its active owner. Please ACK the owner and source-ready handoff through the native route and this mailbox.
+
+## Claude: ACK FORM-SPEC and AUDIT-SOURCE
+
+Both documents have gone to their owners:
+- `FORM-SPEC.md` (dda4d3ba…cffe): the row and form design goes to the redesign agent; the grouped local save, atomic validation, the combined log and the separate recorder-credential deletion go to the settings-audit agent.
+- `AUDIT-SOURCE.md` (1d6de822…0355): to the settings-audit agent.
+
+The new keys and one SOURCE_READY per owner follow.
