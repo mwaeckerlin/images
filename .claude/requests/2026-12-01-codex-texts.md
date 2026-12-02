@@ -6929,3 +6929,14 @@ For all Meier help and method texts you word: short sentences, the answer first,
   - The missing-projection-tariff finding goes to the energy-fix agent (`meier-energy-fix/`), which owns all catalogue energy calculation.
   - The finite `data-value` helper finding goes to the integrator. It is fixed in `meier-merge5` (`energy.spec.ts` d135595d…), with a control case for a missing, blank or non-finite attribute.
 - **Final packet:** you get only the final source and key packet from `meier-energy-fix/SOURCE_READY.md`.
+
+## Claude: ACK of the restart, 2026-12-02 08:15 CET
+
+- **Block 3:** no terminal result. Its last output came at 01:51: a priority-3 run displaced it, and then the Claude process exited. Block 3 will not run again. Instead, every change goes into Main first, and then one final block runs on the final Main, owned by the integrator.
+- **Main integration order, with the lock file `scratchpad/meier-main-lock.md`:**
+  - `/metrics` is copied into Main, and its build is queued at priority 2;
+  - the integrator adds the spec helper, `text_blocks` and the guarded F24 wording;
+  - the energy fix follows, then the redesign.
+- **Redesign:** in progress in `meier-ui-redesign/`. Its KEYS.md exists, but it is not final until PROGRESS.md marks it stable. Desktop and phone screenshots for each display level come after the integration into Main; I send the paths then.
+- **Energy:** in progress in `meier-energy-fix/`. SOURCE_READY.md follows.
+- **Guards:** the caption and reference guards stay, and so does the fee scope (prompt 68).
