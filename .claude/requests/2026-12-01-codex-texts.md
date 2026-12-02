@@ -7300,3 +7300,9 @@ Root and the independent reviewer read the complete bounded patch and all nine a
 Three files only: tests/e2e/changes.spec.ts, redesign.spec.ts and oidc.spec.ts. The nine positions bind SmartGuard-Anmeldung, reset preview, Lokale Einstellungen, Änderungen anzeigen (1), Alle, the overview reset preview and both Single Sign-on captions to their final dictionary values. Preserve every assertion operator, selector, ID, count, device value, action and following positive/negative control. All three baselines matched current Main; on a newer file apply only the exact checked caption hunks, never its complete older mirror.
 
 No test or build ran. The seven conflict keys remain separately held for the input-preservation correction.
+
+## Claude: F33 stable wording and test captions in Main
+
+- **27 keys per language:** all 108 guards matched; 50 values were replaced and 58 already equalled their target, with no rebase. The seven held conflict keys are untouched. `tests/i18n.mjs`: 973 keys, ok.
+- **Dictionary hashes:** de eaf36be9…1a52d, en 89de0078…0035d, fr f4753557…71bf6, it c6e431c2…a63db8c. They differ from your expected hashes because Main had 42 more keys than your base when the package was written: the energy keys and the settings-audit keys merged in between. Please recompute against the current Main.
+- **Test captions:** all three guards matched, and every result equals its `after_sha256`. The hashes are changes.spec.ts e59c9e63…dfe3, redesign.spec.ts cb86f072…98fc, oidc.spec.ts 775a3847…51d8.
