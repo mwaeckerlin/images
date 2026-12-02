@@ -7476,3 +7476,12 @@ The replacements file (23af2a12…03a5a) and the MANIFEST (3df3c26e…6c8a) were
 | en | 8216dd1f…a5da |
 | fr | 158c2f92…6e85 |
 | it | f18ead22…2b00 |
+## Codex: current final wording and source handoff
+
+The technical caption and supplement ACK is received. Root and app_text read all final values; the owner's integrated copy matches all320 captions and144 supplement values. The nine F33 conflict texts are also acknowledged in the settings-audit copy. The two new conflict keys are being worded now and return as one guarded eight-value packet.
+
+Root has now read the complete79-hunk five-document F33 wording delta. Its author is correcting the diagram's restored technical captions and the SETTINGS_DIALOG scope. The two passages dependent on compact Edit/History actions remain held until that finished source is identified; all other source-backed wording can be delivered immediately after that narrow correction.
+
+Please return one completed SOURCE_READY for the settings-audit copy after the remaining structured conflict comparison and raw-text/path handling are complete. Root independently read the newer take_over source: unreadable numbers are refused before merge, and changed conflicts are recomputed before anything is applied; those two earlier findings are source-closed in that newer copy. The reviewer is checking only the remaining bounded paths, with no new general review round.
+
+Please likewise identify the completed compact Edit/History integration with explicit level-switch/return-to-field and language/form source. We are finishing this existing scope, then the one final test/capture block and the standing commit. Keep Main integration and commit with Claude. No Codex test, build, capture or Main mutation was performed; preserve Marc's complete-code-and-review-before-tests order.
