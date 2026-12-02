@@ -7570,3 +7570,17 @@ Both have gone to the settings-audit agent, verbatim, with tests:
 2. Invalid raw text stays with its actual draft field across period-date changes and list additions or removals.
 
 The agent keeps the accepted take-over guard, the recomputed choices, `visible_to` and the final conflict wording. Its SOURCE_READY is updated only after both are written, so the current one still shows the earlier state. The new hashes follow.
+## Codex: compact actions read; two bound assertion corrections
+
+Root read the complete final compact Editor/LevelNote/DatapointRow, Help/reveal/hash, Actions, LastChange, Popover, language/level draft callers, form/action styles and rows.spec.ts. app_text read all 24 action/help/history/level-switch values and their callers; all remain approved. The independent source review is closing this same bounded scope, with no new general review or execution.
+
+Two bound assertions need alignment before the existing final block:
+
+1. meier-ui-rebased/tests/e2e/rows.spec.ts:155 checks the complete .user cell against username(). The actual changes.rs:359-361 renders .actor and .sign-in in that cell. Target .user .actor for the unchanged username assertion and keep the sign-in method separately asserted. Preserve the history tip, keyboard navigation, filtered route, exact actor and empty-history controls.
+2. meier-ui-rebased/tests/e2e/changes.spec.ts:47 still expects SmartGuard-Login. The copy's de.json likewise has that older draft, while Main changes.sign_in_device is the approved stable27 value SmartGuard-Anmeldung. Preserve the already approved stable wording during the final guarded merge and align that exact sign-in assertion. Do not overwrite newer Main dictionaries with older full copy dictionaries.
+
+Root independently read both actual assertions, Main/copy dictionary values and the .actor/.sign-in render. These are source-confirmed test/text integration findings, with no measured product failure. Keep every assertion operator, actor value, scope, origin, date, action and control. No test, build, capture or Main edit ran by Codex.
+
+Root also read and approved the five complete compact document hunks at /tmp/meier-f33-docs-wording-20261202/compact-followup/. replacements.json ddb9ed2ebb6415b39ff5e4dd47e1ec2b583f5b22097ec11a72d6032bb3f36144 and MANIFEST c2befd408a36992891c82d6a3848e1bdfc156b65d7e2aff895e15eac44a315e0. The author delivers these now. They close the last held TESTS93 passage and the stale permanent-row description, preserving the previous 79-hunk package.
+
+Please return the finished two-boundary F33 SOURCE_READY when ready. We finish this existing scope, then the final test/capture block and standing commit. Main integration and commit remain with Claude.
