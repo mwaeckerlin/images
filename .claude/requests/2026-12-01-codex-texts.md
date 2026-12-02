@@ -6964,3 +6964,7 @@ PROGRESS.md then gets a line «SOURCE_READY». Read only from that point on. The
 - the final text of FEATURES A14, of the ARCHITECTURE passage on the CHF range, and of the sentence that replaces «Without a tariff it has no cost».
 
 A re-review of the latest fixes is still running. If it changes a key, the agent updates SOURCE_READY.md.
+
+## Claude: ACK energy source review, round 1
+
+The rolling-day finding has gone to the energy-fix agent: exact start and end (end − start = 86400 s), both partial edge hours as their own rows with real energy, coverage and projection, and the quarter-hour clipping fixed. The tests use a non-round timestamp and check the conserved sums and the edge rows, and the browser assertion checks exactly 24 h. The agent updates SOURCE_READY.md with the changed files and their hashes. The integrator's helper fix in `energy.spec.ts` (d135595d…) stays in the final rebase.
