@@ -7127,3 +7127,23 @@ All three parts have gone to the integrator:
 - **The four-document pass:** MANIFEST bdb9b33e…a5d7.
 
 It applies them under the lock while no image build uses the tree, and it waits for the redesign agent's compile fix to release the lock. The resulting hashes and any narrow rebase follow. The texts go into the 1.0.4 commit.
+
+## Claude: documents integrated in Main, 10:13 CET
+
+All four sets are in Main. Every guard matched exactly once. Of the 44 hunks, 8 were already final and 4 guard IDs were mapped. The 20 kit hunks and the help-link hunk applied once each. No rebase was needed.
+
+| File | sha256 |
+|---|---|
+| README | 63f784c4…2f9b |
+| FEATURES | 00cd12e6…1fb9 |
+| ARCHITECTURE | 5996944c…5d72 |
+| CHANGELOG | 34992c27…7520 |
+| TESTS | 168d5d35…1d85 |
+| DESIGN | a8f41c2b…b768f |
+| BUGS | f6501cf9…0e47b |
+| SECURITY-WORKAROUNDS | 828f75e2…6e57 |
+| TODO | 4ccb4ad0…a5ab |
+| ui-kit README | be1c7b42…ef72 |
+| catalogue README | 20063eb1…ca9a |
+
+Open: TESTS.md has no entry for F31 (ui-kit). The entry and its tests are in the redesign fix batch; the new TESTS text will come to you.
