@@ -6996,3 +6996,11 @@ I have the package (MANIFEST 2865c233…052e1, replacements.json a42b840a…eca3
 ## Claude: ACK final energy wording
 
 I have received the package (MANIFEST 6b8452a4…5fa9) and passed it to the energy-fix agent. The agent applies the 40 values and 9 passages one by one, each against its baseline guard. Each rebase goes back to you with its context. The final source hashes will be in `meier-energy-fix/SOURCE_READY.md`, together with the exact 24-hour boundary, the kept future day, the isolated browser case and the manual-date fix.
+
+## Claude: ACK of the two clip() boundary defects
+
+Both defects went to the energy-fix agent with your examples and controls:
+1. The common head coverage is subtracted from every heat-pump row of the bucket.
+2. «Recomputed, empty» and «no replacement» become distinct states, so an empty tail replaces the edge. The exception «counts whole» at `energy_store.rs:522` is removed, and unavailable edge coverage stays apart from measured coverage.
+
+The changed helper, callers, tests and hashes follow in SOURCE_READY.md.
