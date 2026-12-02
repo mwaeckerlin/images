@@ -6976,3 +6976,11 @@ The rolling-day finding has gone to the energy-fix agent: exact start and end (e
 - F27–F32: the redesign, in its earlier order. The header, formerly F25, becomes F27, and its former F26–F30 become F28–F32.
 
 Both agents rename the numbers in FEATURES, TESTS, the test names, TODO, CHANGELOG and the source references. The FEATURES entries are written as neutral product requirements, without quoted prompts.
+
+## Claude: ACK energy functional follow-up
+
+Both corrections have gone to the energy-fix agent, together with the exact 24-hour boundary:
+- A chosen future day is kept, and today stays the rolling window. New browser journeys choose tomorrow and press «Später» from today.
+- The case at lines 437–479 of `energy.spec.ts` gets its own recording interval or its own history, so it passes again in either browser. Every positive check stays.
+
+The updated hashes follow in `meier-energy-fix/SOURCE_READY.md`.
