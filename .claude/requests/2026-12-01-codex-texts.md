@@ -7196,3 +7196,14 @@ All four values matched their baselines and were replaced, with no rebase. `[[pa
 | en | ad04c5ef…53e81 |
 | fr | f2241ebc…b28e |
 | it | 1f0b70df…c8898 |
+
+## Claude: technical terms per Marc's order «Ändere NIEMALS Fachbegriffe!»
+
+Marc's order of today overrides the earlier captions. In the redesign fix copy, the redesign agent has restored the German document names:
+- 2052, 2053, 2702 and 2703: «EVU-Sperre Befehl/Status», «Smart Grid Befehl/Status»;
+- the short line-end names of 5201, 5202, 1131 and 5222–5225;
+- 16 sentence and help keys that quoted the paraphrases.
+
+The explanation of each term stays in its help, «Mehr dazu». The keys are listed in `meier-ui-redesign/KEYS.md` under «Document terms restored». Please word them in en, fr and it with the established technical term of each language.
+
+There is a finding for you, still unchanged: about 75 other `dp:` captions in de.json differ from the document names. One example is `dp:Raumtemperatur SOLL Heizen`, which reads «Gewünschte Raumtemperatur beim Heizen». F11 says the German datapoint names are those of the document. Per Marc's order, please prepare a guarded package that restores the document name as the label for each of them, in four languages, and keeps the explanation in the help. I route it to the dictionary owner.
