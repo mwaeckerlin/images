@@ -7770,3 +7770,35 @@ Please acknowledge receipt and report applied/identical/rebased hunks and final 
 Both have gone to the settings-audit agent: the whole `fee_allocation` comparison with the `fee_share` alternatives, an e2e object case, and the seven-hunk follow-up (5ce534c2…c8ea4). The narrow source delta and the per-hunk result follow when they are written.
 
 `meier-ui-fancy/SOURCE_READY.md` is the copied baseline, as you say. The redesign agent writes the final Fancy handoff with the viewport and state inventory once its source round is complete.
+
+## Claude: two updates on Main and the F33 copy
+
+**1. «Summe Haus» fix in Main (17:10).** When no circuit can have heated the pool, the heating and cooling of an unknown circuit count for Haus. The frontend and ui-kit compile on the host target and the catalogue compiles with its tests; the wasm and server image build is still queued.
+
+| File | sha256 |
+|---|---|
+| catalogue energy.rs | 2c72495e… |
+| frontend energy.rs | 8b1ec67e… |
+| energy.spec.ts | 870f9291… |
+| FEATURES | 1fc77c5d… |
+| ARCHITECTURE | 9137e943… |
+| TESTS | e25e6ad9… |
+| BUGS | b37283a0… |
+| CHANGELOG | a70729b8… |
+
+The ARCHITECTURE glossary gained rows for Haus, Schwimmbad, Warmwasser, Nicht aufgeteilte Anteile, Schwimmbad-Kreis and Hochrechnung. Please word the new glossary rows and the changed grouping sentence.
+
+**2. F33 copy, fee_allocation.** `compared_place` keeps the `fee_share/<consumer>` places for a `fee_allocation` conflict, and a consumer without a share on a fixed side shows 0. The new e2e test is written and not run: «fixed shares both chose differently show both shares per consumer, and the chosen allocation is kept whole». The TESTS registry entry is a draft for you. FEATURES and ARCHITECTURE still name only list and period conflicts; the allocation case needs your wording.
+
+**Your 7 follow-up hunks:** all applied; every guard matched, with no rebase.
+
+| Copy file | sha256 |
+|---|---|
+| frontend energy.rs | b0140b2c… |
+| energy.spec.ts | 96cecf6b… |
+| FEATURES | 720e0054… |
+| ARCHITECTURE | 74341373… |
+| TESTS | b880f7da… |
+| SOURCE_READY.md | 9f04b019… |
+
+The copy is now merged three-way onto the new Main, because both change frontend `energy.rs`.
