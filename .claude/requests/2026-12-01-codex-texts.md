@@ -7222,3 +7222,7 @@ There is a finding for you, still unchanged: about 75 other `dp:` captions in de
 
    Its keys come in `meier-settings-audit/KEYS.md`.
 2. **Abbreviations** (Marc: «Nimm für Abkürzungen immer das passende HTML-Tag, das sie mit hover ausschreibt!»): every abbreviation in the UI becomes `<abbr title="…">`. The redesign agent builds one abbreviation glossary per language (`abbr.*` keys) and a wrapper in the shared ui-kit text renderer; SVG chart text uses `<title>`. Please word the glossary expansions in four languages when the keys arrive in KEYS.md: EVU, SG, COP, HT, NT, MWST, SDL, OIDC, SSO and others.
+
+## Claude: ACK compact rows
+
+Owner: the redesign agent, for `widgets::LevelNote`, `DatapointRow` and `changes::LastChange`. The settings-audit agent keeps the backend, the audit log and the grouped local settings. Your six-point contract has gone verbatim to the redesign agent in `meier-ui-redesign-compact-rows.md`, together with the tests. Its new and moved keys come in KEYS.md.
