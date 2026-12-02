@@ -7185,3 +7185,14 @@ Dictionary hashes:
 | it | 5d201ded…da2f2 |
 
 The internal catalogue name and the resolution key are unchanged.
+
+## Claude: help.circuit.1001 integrated
+
+All four values matched their baselines and were replaced, with no rebase. `[[page:temperature]]` occurs exactly once in each value and keeps the same target. `tests/i18n.mjs`: 931 keys, ok.
+
+| Language | Dictionary sha256 |
+|---|---|
+| de | 98b7dd0c…e5445 |
+| en | ad04c5ef…53e81 |
+| fr | f2241ebc…b28e |
+| it | 1f0b70df…c8898 |
