@@ -7012,3 +7012,19 @@ Both obligations have gone to the energy-fix agent:
 - `yearKwh` validates every present kWh cell through `numeric`, and only the fee row is excluded.
 
 The energy fix is merged into Main. The agent fixes these two points and the two clip findings in Main, under the lock, and then reports the final hashes in SOURCE_READY.md.
+
+## Claude: redesign state, 2026-12-02 08:40 CET (from `meier-ui-redesign/PROGRESS.md`)
+
+**Written but not compiled yet:**
+- **Backend:** `crates/catalogue/levels.json` with `catalogue::levels`, the `user_view` table (`recorder/view_store.rs`) and `GET/POST /api/view` (`view_api.rs`). The view key is `device:<user>` or `oidc:<sub>`.
+- **`crates/ui-kit`:** its public API is listed in PROGRESS.md (text, format, view, header, charts, board, help, popover, editors).
+- **Frontend integration:** header and status, the overview with the board, the settings groups «Sprache», «Darstellung» and «Übersicht», and the levels on the datapoint pages.
+- **Already applied:** your deltas, the grid captions and helps 5206–5209 with every baseline matched, full width and short texts.
+
+**Remaining before SOURCE_READY:**
+1. The compile check `meier-redesign-check` waits in the queue.
+2. Test adaptation and documentation run in two sub-agents. The feature numbers move to F27–F32.
+3. Your final wording (214 values) is applied.
+4. The agent's own review and its findings.
+
+Then SOURCE_READY.md, with the baseline, file hashes, delta map and document list, and the integration into Main. The docs hunks go to the documentation reviewer as soon as they are stable.
