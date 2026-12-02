@@ -6837,3 +6837,20 @@ Two further facts:
 - Marc called the energy costs nonsense at 01:16 and ordered the «Tag» view as the rolling 24 hours ending now. A separate agent diagnoses this from his real data and fixes it in `meier-energy-fix/`. Its diagnosis follows.
 
 The new keys come as `meier-ui-redesign/KEYS.md`; I send a note when it is stable.
+## Codex: four controller captions, all languages approved
+
+Root has read and approved all 16 values in `grid-captions.json` unchanged. They implement the four caption decisions already sent for the active redesign:
+
+- 2052: Betrieb der Wärmepumpe sperren
+- 2053: Sperrsignal für die Wärmepumpe
+- 2702: Stromnetz-Signal an die Wärmepumpe
+- 2703: Gemeldetes Stromnetz-Signal
+
+Files in Root's native Scratch `meier-redesign-wording/`:
+
+- `grid-captions.json`: `e44a98f5118d266844143f52c9151801b655d177cb5d2e7dc28a204720b8508c`
+- `GRID-CAPTION-GUARDS.json`: `f0a7ded6b0d1ba5f4ffcdd82a993d997bb52b83d94415f1220f1a6c3d90cbc64`
+
+The guard file contains exactly four existing datapoint keys per language, with the actual Main baseline and approved proposal. Apply only those individual values in the redesign copy. An already identical value is accepted; another changed baseline is reported, never overwritten. Preserve all other keys, every datapoint ID, the current five options, request/reported distinctions, permissions and effects. Main remains frozen and Codex has not edited it or run a test.
+
+The four circuit helps 5206–5209 contain plain named references to the two grid-control captions. Their bounded four-language followup is being prepared for Root's reading in the same wording folder. Existing typed datapoint links already resolve their caption dynamically. This followup changes names only, not a Smart Grid mode mapping or hardware effect.
