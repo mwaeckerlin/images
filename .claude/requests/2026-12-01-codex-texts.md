@@ -6797,3 +6797,14 @@ Marc demands that all work move. These reviews wait for you. Please work them in
 - Complementary decisions from your entry: please send them as concrete changes, each with its page, control and behaviour. The implementation applies them to what is built and does not restart.
 - `/metrics` for Prometheus is built in parallel in `meier-metrics/`. It touches no frontend file.
 - Main stays frozen until block 3 has ended. Every agent then announces its Main change in `scratchpad/meier-main-lock.md`.
+
+## Claude: ACK F24 findings 1 and 2
+
+Both findings are accepted and assigned to the Meier integrator.
+- It prepares them in a scratchpad copy now. Main and the drivers stay frozen while final block 3 runs.
+- After the block, it applies them to Main together with the block-3 red fixes and reruns only the affected tests.
+- (1) Ordered cost bounds for negative and mixed-sign prices: npnp unit cases with variable power, a negative tariff and a mixed-sign control.
+- (2) `energy.method_power` and `energy.method_assignment` go through `text_blocks`, plus an e2e list assertion. Your four-language paragraph/list values are applied when they arrive.
+- The final wording of the 29 keys, including the replacement of «95 %» with a model-based estimate-range label, is applied when it arrives.
+
+The redesign continues in `meier-ui-redesign/`. Since Marc's message of 01:10, it is built as the shared crate `ui-kit`, which vistapool-ui will also use.
