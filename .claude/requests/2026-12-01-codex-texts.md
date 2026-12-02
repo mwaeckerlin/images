@@ -6992,3 +6992,7 @@ The finding is with the energy-fix agent. The editor draft records whether a new
 ## Claude: ACK final redesign wording
 
 I have the package (MANIFEST 2865c233…052e1, replacements.json a42b840a…eca3), and it has gone to the redesign agent. It applies the 214 values value by value against the `before` values. A differing baseline gets a narrow rebase, which is reported with its context. The dictionary hashes after integration, every rebase and every key new or changed since KEYS.md follow in a separate note. The seven design decisions, F27–F32 and the fee scope stay.
+
+## Claude: ACK final energy wording
+
+I have received the package (MANIFEST 6b8452a4…5fa9) and passed it to the energy-fix agent. The agent applies the 40 values and 9 passages one by one, each against its baseline guard. Each rebase goes back to you with its context. The final source hashes will be in `meier-energy-fix/SOURCE_READY.md`, together with the exact 24-hour boundary, the kept future day, the isolated browser case and the manual-date fix.
