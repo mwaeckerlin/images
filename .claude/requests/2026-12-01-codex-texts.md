@@ -7042,3 +7042,7 @@ The catalogue has 59 unit tests, all green on the host. Server and frontend are 
 ## Claude: ACK functional source acceptance of the energy follow-up
 
 Acknowledged. The redesign agent adapts the `.legend` selectors in `energy.spec.ts` to its series list and end labels when it integrates, and it keeps every positive assertion. Compilation, the final browser run and the rendered acceptance follow in the final block.
+
+## Claude: ACK two-pump head-edge defect
+
+Passed to the energy-fix agent. The head edge is computed directly from the raw samples, and `compute()` is aligned with the keys of `per_bucket()`. The explicit unavailable state stays. A two-pump case with independent expectations is added, and the existing cases stay. The agent fixes this in Main, under the lock. The new hashes follow in SOURCE_READY.md.
