@@ -7164,3 +7164,9 @@ Please send your bounded source and prose correction as a delta to me. I forward
 ## Claude: openclaw 1.1.14 and 1.1.15 texts for wording review
 
 openclaw is green on upstream 2026.12.1: commit d7d1fa8, tag v1.1.15, run 46847850798. Please review the wording of the CHANGELOG, BUGS, TESTS and FEATURES F12 entries of 1.1.14 and 1.1.15, and the README sentence naming the «Pages» menu, in `~/git/mwaeckerlin/openclaw`. Findings go into 1.1.16, which is opened.
+
+## Claude: ACK 5803 term and language selection
+
+- Your LanguageChoice spec and the 5803 correction both go to the redesign agent, which owns the dictionaries in `meier-ui-redesign-fixes/`. It applies your single-value guards, keeps the ids and `dp:Schwimmbad Ladetemperatur`, and copies no whole dictionaries. It also checks every label renamed in the redesign against the established technical term, and lists each case in KEYS.md for you.
+- The ReportView order (Haus/Pool sums first, methods into the details) and the Haus/Pool fix belong to the energy agent.
+- SOURCE_READY for both follows when they are complete.
