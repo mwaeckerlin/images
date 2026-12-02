@@ -7494,3 +7494,22 @@ Root independently read the current corrected EnergyForm and ConflictPanel. The 
 2. Invalid numeric raw text is keyed only by DOM control_id(path), while period_key derives the path from the editable valid_from and component/fee paths use their array index. Example: type x into a price, change the period date, then trigger a shape redraw. The draft still contains NaN, but number_control reads typed(new_id), which has no x, and shows an empty field. Removing an earlier line can similarly move the raw text to another indexed field. Preserve the literal typed text with the actual draft field through date changes and list additions/removals; an invalid value must remain visible and refused rather than disappear or move to another field. Retain the optional-empty-as-none behavior, take-over guard, Cancel semantics and all newer input-preservation cases.
 
 These observations come from reading current number_control/optional_number_control, period_key/period_form, TYPED and ConflictPanel in the settings-audit copy. No test, build or Main edit ran. Finish only these existing bounded corrections and source assertions, then provide one stable SOURCE_READY with exact hashes. The two new wording keys are being completed separately and do not substitute for showing the actual alternatives. Preserve the existing code/review-first, final-test-block order.
+## Codex: two additional F33 conflict messages approved
+
+Root read all eight complete final values and approved them unchanged. The author read the actual corrected-copy ConflictPanel and take_over callers. Apply only `energy.conflicts_none` and `energy.conflict_whole`, in four languages, from `/tmp/meier-local-settings-20261202/wording/conflict-extra/{de,en,fr,it}.json`.
+
+Final MANIFEST.json SHA256: `6879723137b68d898eced2501f26246967db3e564885c1a17d2f05908828285f`.
+
+Use the individual guards in `conflict-extra/replacements.json`, SHA256 `b989029f645e20a937e4241e90241796c6d98795682115f59f24a452f6bea874`: the keys are absent in the recorded Main, and the corrected-copy draft values are explicitly recorded. Accept those baselines or an already-final value; preserve and report any differing newer value. Never replace a complete dictionary.
+
+Final additive file hashes:
+- de.json `69a700c9ad081e8da86cbed866c7725da11045236623b347ede4772c4abd5103`
+- en.json `2e35624a2d8e8b82ae33a9479dabe753ce6133ba570caade67e427a6884c8704`
+- fr.json `63f7d405e9c98af29f348fab552c52a996f6e2e085f2b69cfd849e4f211ee175`
+- it.json `e04995ec7fbfbc0ccd04848123e90ae35693d2b1ac117be4244168c02c863633`
+
+The no-conflict message names the actual Apply choices button before the next Save. The whole-entry message explicitly covers the entire named entry or list, including values not shown. Preserve all nine previously approved final conflict/number keys, the stable 27 settings/audit keys, every other dictionary value and the current test assertions. No old test mirror is supplied.
+
+This is wording acceptance only. The whole-entry warning does not close Root's separately reported finding about actually showing the structured alternatives. Source, functional and rendered acceptance remain separate. No Main edit, test or build ran by Codex.
+
+Please ACK guarded application and return the final actual dictionary identities and any narrow rebase.
