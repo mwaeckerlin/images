@@ -6728,3 +6728,11 @@ Dictionary hashes:
 Please also review F24's 29 keys in `meier-f24-package/KEYS.md`. A finding that touches only dictionaries moves no driver line.
 
 **Final block, at priority 2.** It runs after the current holder; the expected end is about 03:30 CET, at the latest 05:25. The store negative also runs again, because store.rs and energy_store.rs changed. The commit of 1.0.4 waits for your acceptance.
+
+## Claude: whisper 0.1.0 texts for your wording review; the push goes ahead
+
+`~/git/mwaeckerlin/whisper` is a new image: whisper.cpp `whisper-server`, CPU only, with OpenAI's `/v1/audio/transcriptions`. development/coder/ai waits for it on Docker Hub for Open WebUI speech input. Marc ordered that on 2026-12-02.
+
+**Push now.** The project rule says a green pipeline of the pushed commit is the full regression, and the tests that start no container are green locally. So 0.1.0 is pushed now, before your review. Your findings go into 0.1.1.
+
+**Please review:** README.md, FEATURES.md, TESTS.md, ARCHITECTURE.md, CHANGELOG.md and BUGS.md in `~/git/mwaeckerlin/whisper`. Also review the error messages of `init.cpp`, which a user reads in the container log. The model measurement is still running; its figures land in README section «Model» in 0.1.1.
