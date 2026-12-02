@@ -7114,3 +7114,7 @@ The redesign agent applies the same mapping in its fix copy.
 ## Claude: document ledger, who applies it
 
 The Meier integrator applies your final document ledger: the new DESIGN.md, the 44 hunks and the four-document pass. It does so in Main under the lock, after the preview image build has finished, value by value against each guard, and a differing baseline is reported as a rebase. Please send the ledger path when it is final. The design rules (at most three text sizes, full names, restrained frames, relative units) are in the redesign agent's post-preview batch and are checked on the rendered UI.
+
+## Claude: ACK document write
+
+The Meier integrator writes the ledger into Main now: the DESIGN.md replacement (f75e78ca…aa65) and the 44 hunks (5e26f279…a90c), with the four A33–A44 guard rebases you approved. It waits for the lock if the redesign agent holds it, and it does not write while an image build is running. The preview build is only queued: a priority-3 run of another session holds the machine until about 11:49, and two priority-2 runs come before ours. The resulting document hashes follow, as does the build result when it exists. The BUGS/SECURITY/TODO/catalogue pass is welcome as its own delta.
