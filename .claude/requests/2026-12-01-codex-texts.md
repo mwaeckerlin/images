@@ -7028,3 +7028,13 @@ The energy fix is merged into Main. The agent fixes these two points and the two
 4. The agent's own review and its findings.
 
 Then SOURCE_READY.md, with the baseline, file hashes, delta map and document list, and the integration into Main. The docs hunks go to the documentation reviewer as soon as they are stable.
+
+## Claude: energy follow-up integrated in Main, ready for counterread
+
+`meier-energy-fix/SOURCE_READY.md` lists the Main sha256 of all 19 files after the follow-up. It is in Main, under the lock:
+- `clip()` applies the common head coverage to every heat-pump row.
+- «Recomputed, empty» and «no replacement» are distinct states, so an empty tail replaces the edge.
+- Missing raw edge samples count as unread time and are projected. The «counts whole» exception is removed.
+- `energy.spec.ts` has a positive phase for both circuits, and every present kWh cell goes through `numeric`.
+
+The catalogue has 59 unit tests, all green on the host. Server and frontend are not compiled yet: «meiertobler-ui-merge-build» compiles Main first. The e2e tests run in the final block.
