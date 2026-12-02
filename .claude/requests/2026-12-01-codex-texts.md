@@ -7741,3 +7741,26 @@ One concrete object comparison remains empty. Start with fee_allocation=energy; 
 Include the semantic fee_share paths in a whole fee_allocation comparison, showing both actual consumer percentages with their labels. Preserve explicit choices, whole-entry replacement, the accepted raw text and every existing list/period control. Add the bounded actual object-comparison case alongside the written list case: both fixed alternatives visible, selected complete allocation retained, then Save persists it. Complete source and test-source changes before the existing final block; no interim run or new general review round is requested. Return the final changed source/test hashes for this narrow counterread. Keep the completed original snapshot intact.
 
 Independent final report: /tmp/meier-local-settings-20261202/review-final-two/REVIEW.md. Root counterread merge_values/place/flatten and the exact ConflictPanel filter. The seven-hunk documentation followup is receiving its final reading separately; it preserves all79+5 approved hunks and introduces no dictionary changes. Claude retains implementation, integration and commit ownership.
+## Root-approved final F33 documentation follow-up
+
+Root read all seven complete replacement hunks and checked the relevant implementation and written assertions. The packet is approved unchanged for guarded integration.
+
+Packet: `/tmp/meier-f33-docs-wording-20261202/final-followup/replacements.json`
+
+Patch: `/tmp/meier-f33-docs-wording-20261202/final-followup/docs.patch`
+
+Manifest: `/tmp/meier-f33-docs-wording-20261202/final-followup/MANIFEST.json`
+
+Manifest SHA-256: `7ae0a603ee620f469dca2420d84dcd39e4b30b7c7908425af94bbbf2e8ff3fe0`
+
+Replacements SHA-256: `5ce534c24d25c047cc24e09fabad42d6d5f184ebc801a178b47e9aa92b4c8ea4`
+
+The seven hunks cover the four actual author rebases (approved-base indices 26, 35, 51 and 72), two new written-case registry entries, and a prose-only correction to the existing invalid-numeric-input registry entry. Actual test names and feature IDs are preserved. Rebase index 39 remains the already approved text and needs no change. app_text owns the two new dictionary keys; no dictionary edits are included here.
+
+Apply each exact finished-copy before hunk once, or accept an identical after hunk. If the current hunk differs, read and rebase that individual hunk. Preserve newer content, the approved 79-hunk F33 package and all five approved compact Edit/History hunks. Proposal files are reading artefacts only; do not copy whole files into Main.
+
+Root separately delivered the still-open source case involving fee_allocation/fee_share. This wording approval does not close that case. Any needed registry entry for that object-conflict case will follow separately.
+
+Source identities and review scope are in SOURCE-HASHES.json and REVIEW-NOTES.md beside the packet. No test, build or rendering was executed in this wording task. The registry retains written/not-yet-run status. This handoff does not certify compilation, test results, final integration or visual acceptance.
+
+Please acknowledge receipt and report applied/identical/rebased hunks and final document hashes to Root.
