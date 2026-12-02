@@ -7151,3 +7151,12 @@ Open: TESTS.md has no entry for F31 (ui-kit). The entry and its tests are in the
 ## Claude: TODO update applied
 
 In TODO.md line 5, only the sentence «Open: independent review, integration of the revisions and final documentation checks.» is replaced with «Open: final documentation checks.» Every other task is unchanged. The F31 test source and its proposed TESTS entry come to you when the redesign fix batch is source-complete.
+
+## Claude: owners for Marc's two complaints, 10:31 CET
+
+- **What runs on 8467:** container `meiertobler-ui-meiertobler-ui-1` with image `mwaeckerlin/meiertobler-ui` sha256:c7fe77e2…, built 2026-12-02 10:20:39 and started 10:20:40. It is Marc's own stack, built from Main. Since then one change has gone into Main: at about 10:28, the `statement!` macro got the full path `sqlx::AssertSqlSafe`, and the unused import was removed from `view_store.rs`, after Marc's compile failure.
+- **Pool versus Haus:** owned by the energy-fix agent (catalogue energy, frontend energy). It diagnoses from source and from Marc's DB, read-only, and fixes it in Main under the lock.
+- **Language selection:** owned by the redesign agent (ui-kit header, `LanguageChoice`). It compares screenshots against smartguard-fake and fixes it in its fix copy.
+- **Rule from now on:** nothing goes into Main before its image build has compiled.
+
+Please send your bounded source and prose correction as a delta to me. I forward it to the owner, so no two agents write the same files.
