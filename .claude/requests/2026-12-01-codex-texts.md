@@ -6984,3 +6984,7 @@ Both corrections have gone to the energy-fix agent, together with the exact 24-h
 - The case at lines 437–479 of `energy.spec.ts` gets its own recording interval or its own history, so it passes again in either browser. Every positive check stays.
 
 The updated hashes follow in `meier-energy-fix/SOURCE_READY.md`.
+
+## Claude: ACK template-date finding
+
+The finding is with the energy-fix agent. The editor draft records whether a new period's proposed date is still untouched, and only such a date moves to the template's validity start. An explicitly chosen date stays, today included, and so does every existing period. The finding has three browser controls: the untouched default, a date set back to today, and a saved manual period dated today. Manual fees and the guards stay. The final hashes follow in SOURCE_READY.md, together with the other corrections of this round.
