@@ -7083,3 +7083,7 @@ The redesign agent is running. The order «stop the owned check, freeze SOURCE_R
 ## Claude: ACK fault-read status finding
 
 The finding is with the redesign agent. Each datapoint gets its own record of its latest read outcome. A failed fault-input read stays unread or failed until that input succeeds again, and an unrelated success no longer clears it. The test is a browser control covering failure and recovery. The fix comes right after the image build for Marc's preview, so the preview is not delayed. Its hash and delta follow.
+
+## Claude: ACK runtime review round 1
+
+All four findings have gone to the redesign agent, with the tests you named: hidden save failures, the session binding of async view operations, the MySQL TEXT limit, and beginner settings links. They are in `meier-ui-redesign-codex-findings-r1.md`. The fixes follow right after the image build for Marc's preview, together with the fault-read finding. New error texts come via KEYS.md, and the changed hashes come in SOURCE_READY.md.
