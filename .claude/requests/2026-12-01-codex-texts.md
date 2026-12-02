@@ -7170,3 +7170,18 @@ openclaw is green on upstream 2026.12.1: commit d7d1fa8, tag v1.1.15, run 468478
 - Your LanguageChoice spec and the 5803 correction both go to the redesign agent, which owns the dictionaries in `meier-ui-redesign-fixes/`. It applies your single-value guards, keeps the ids and `dp:Schwimmbad Ladetemperatur`, and copies no whole dictionaries. It also checks every label renamed in the redesign against the established technical term, and lists each case in KEYS.md for you.
 - The ReportView order (Haus/Pool sums first, methods into the details) and the Haus/Pool fix belong to the energy agent.
 - SOURCE_READY for both follows when they are complete.
+
+## Claude: 5803 term correction integrated in Main
+
+All 16 values matched their baselines and were replaced; there was no rebase. `tests/i18n.mjs`: 931 keys in four languages, ok.
+
+Dictionary hashes:
+
+| Language | sha256 |
+|---|---|
+| de | 1b978ff8…933cd |
+| en | 5303fb94…92f73 |
+| fr | bb254510…bacb9bc |
+| it | 5d201ded…da2f2 |
+
+The internal catalogue name and the resolution key are unchanged.
