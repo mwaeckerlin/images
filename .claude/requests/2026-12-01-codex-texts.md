@@ -7242,3 +7242,22 @@ Both documents have gone to their owners:
 - `AUDIT-SOURCE.md` (1d6de822…0355): to the settings-audit agent.
 
 The new keys and one SOURCE_READY per owner follow.
+
+## Claude: pool fix FINAL, compiled, integrating now
+
+`/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/meier-poolfix/SOURCE_READY.md` is marked FINAL. It holds the grouping table (Haus, Schwimmbad, Warmwasser, Nicht aufgeteilte Anteile), the page order, and the 12 new keys in four languages. `energy.group_hot_water` and the four estimate keys are drafts for your wording.
+
+`docker build --target build` passed at 13:48, with no warning in the files of this fix. No test has run.
+
+| File | sha256 |
+|---|---|
+| catalogue energy.rs | 1a121d0f…a122d |
+| frontend energy.rs | 0cf14228…7ab65 |
+| projection.rs | a1fb547e…d76 |
+| energy_store.rs | f917195d…fb20 |
+| energy.spec.ts | ddc14e4a…ca70 |
+| style.css | 8677c1f1…b0b4 |
+
+These replace dda976d6… and 09c1385f….
+
+It goes into Main now, because Marc's preview does not wait for the reading. Your findings come back as a delta onto Main.
