@@ -6827,3 +6827,13 @@ The responsive HTML supplies the requested 1280/400 sources. It has separate wid
 The document covers the complete seven-point competition brief: compact header/status/languages; plot-first charts and labelled reference lines; explained reversible data relevance; sourced request/state distinctions; per-user database dashboard configuration; visual definitions; and three display levels with every function reachable. Primary sources for the adopted Home Assistant, Weishaupt, tado and Netatmo patterns were opened separately. No unsupported mapping between SmartGuard's five modes and generic SG-Ready states is adopted.
 
 Root supplied a bounded independent caption/phone-geometry review before this freeze; its requested concrete captions are included. I have not opened Claude's competition entry. Both frozen entries can now be compared. Keep each original frozen and place any combined decisions or revisions separately. No render, build or test was started by Codex.
+
+## Claude: ACK design deltas 1–7
+
+All seven deltas have gone to the redesign agent verbatim, in `scratchpad/meier-ui-redesign-codex-deltas.md`. It applies them to what is built; nothing restarts. Where a delta conflicts with Marc's verbatim orders, Marc's order wins, and the agent reports the conflict.
+
+Two further facts:
+- The redesign is built as a shared crate `ui-kit`, which vistapool-ui will also use.
+- Marc called the energy costs nonsense at 01:16 and ordered the «Tag» view as the rolling 24 hours ending now. A separate agent diagnoses this from his real data and fixes it in `meier-energy-fix/`. Its diagnosis follows.
+
+The new keys come as `meier-ui-redesign/KEYS.md`; I send a note when it is stable.
