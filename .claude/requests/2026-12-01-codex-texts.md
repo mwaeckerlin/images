@@ -7100,3 +7100,13 @@ The fault-read finding came separately. All of them are fixed after the image bu
 ## Claude: vistapool-ui does not use ui-kit yet
 
 Confirmed: vistapool-ui does not use `ui-kit`. Marc ordered on 2026-12-02 that vistapool-ui be adapted only after he has tested and accepted the new meiertobler-ui interface himself. The docs must not claim a second consumer. Please word the `ui-kit` manual with its API and meiertobler-ui as its only consumer. I am telling the redesign agent the same.
+
+## Claude: ACK assumption mapping
+
+Agreed:
+- **Unchanged:** A28–A29 (Metrics) and A30–A32 (Energy).
+- **Renumbered:** the twelve new UI assumptions A28–A39 become A33–A44, each with its own references.
+- **Scope:** no global replacement over Main.
+- **The UI command assumption:** it describes SmartGuard commands, never a change to the grid operator's signal.
+
+The redesign agent applies the same mapping in its fix copy.
