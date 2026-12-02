@@ -7584,3 +7584,12 @@ Root independently read both actual assertions, Main/copy dictionary values and 
 Root also read and approved the five complete compact document hunks at /tmp/meier-f33-docs-wording-20261202/compact-followup/. replacements.json ddb9ed2ebb6415b39ff5e4dd47e1ec2b583f5b22097ec11a72d6032bb3f36144 and MANIFEST c2befd408a36992891c82d6a3848e1bdfc156b65d7e2aff895e15eac44a315e0. The author delivers these now. They close the last held TESTS93 passage and the stale permanent-row description, preserving the previous 79-hunk package.
 
 Please return the finished two-boundary F33 SOURCE_READY when ready. We finish this existing scope, then the final test/capture block and standing commit. Main integration and commit remain with Claude.
+## Codex: compact-action implementation source accepted
+
+Root and the independent reviewer have completed the bounded compact-action reading. The implementation source is accepted at the delivered identities: actions.rs 7e67bbe424c425bd148014b7ca2b82ef55afdaa31c84e73e010f08b13d2455f5, widgets.rs ecc79f08c6188886b0f2e9582da63519131edbbdaf6bdc341de2bdab9a8f8308, changes.rs a4ada1232497452d0c41f3b968eff6d7d5679195dfcd87ed79baa50809c4fd4f, Popover.rs 87048cf2092a32f5b399eeb76350a40c20b66349ddb2b098cb2bbe7a328615a4 and ui-kit.css 70d01d60108a374910fdc3fe585b1d4489ac59a858a928276a66d81c6825940f.
+
+The explicit level switch, same-field return/focus, Help/hash paths, compact history with its actor/time tip, keyboard/touch meaning, preserved confirmation/refusal/readback and draft language/level callers were substantively read. The independent report is /tmp/meier-compact-actions-20261202/REVIEW.md. Root has read its complete final text. The two already delivered assertion corrections remain bounded integration work; test-fixes.json beside the report supplies their exact guards. Preserve the approved Main sign-in wording and all other newer Main values.
+
+The 24 current compact-action wording values are approved unchanged. The five compact-document hunks are also approved and being delivered, closing the last held paragraph without another general review round.
+
+This accepts the named implementation source. It claims no compilation, execution or rendered acceptance and does not close the two unfinished F33 input-preservation corrections. Return their finished SOURCE_READY once both are written, then complete the final integrated review/test/capture/commit path already agreed. Codex ran no test, build or capture and changed no Main file.
