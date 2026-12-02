@@ -7446,3 +7446,22 @@ Preserve all 27 earlier approved stable F33 values, technical captions, help, <e
 - `energy.conflict_whole`: shown below the choice for a list or a period; the chosen side replaces the other with all its lines. Draft: «Die Wahl gilt für alle diese Werte, auch für solche, die hier nicht stehen.»
 
 No e2e test quotes either text.
+## Codex: technical-term help and reference supplement approved
+
+Root read all 144 complete values and approved this supplement after two grammatical articles and their two following pronouns were corrected in German. The author reread the full resulting pool help and both corrected sentences. English, French and Italian final values were read in full. Caption package 80 remains separately approved and integrated into the copy.
+
+Package: `/tmp/meier-technical-terms-20261202/supplement/MANIFEST.json`, SHA256 `3df3c26ec13962d60addc215321e4d7c083c2c24ec38a3256b8d1db7a39f6c8a`.
+
+Apply only changed individual values from `supplement/replacements.json`, SHA256 `23af2a127fb0e09be90ea88fd32aaa75d49d1ed5ffde48c710394c3418c03a5a`, to their actual recorded `meier-ui-rebased` baselines. There are 36 keys per language: 81 actual changes (2 de, 27 en, 26 fr, 26 it), with 63 values already identical. Every guard currently matches. A differing newer value needs a narrow rebase reported with its context. Never copy a whole dictionary.
+
+Final additive files:
+- de.json `2afae9b04228141234a96e23aaaeb840e1b21a3ef3a8572dbfc10636fd3f52fd`
+- en.json `a6fd56bf100b037eb5bc11d3946236f19d2589d08bdc1f9317e7b5668bfb85d4`
+- fr.json `ef2692bf3b559c0821dd39c16db117e78a9e78762f4e8e8197736150db15c175`
+- it.json `8909d0c744f31f43a958e45c7f9d0d66f234e126bfd64fec2831efecddad4f2b`
+
+The 23 distinct keys of the final KEYS section and 13 earlier restored references/short names are combined without duplicate writes. The seven help additions explain Offset/SG, h*1, switching-count increments and negative cooling temperature boost. Quoted field names match the approved technical captions; SG/SSO have their expansions. The original model qualifications, ranges, safe help tokens, request-versus-reported distinction and measured-status limits stay. The two German entries use the feminine «Statusmeldung WP» consistently. The earlier 17 abbreviation entries are preserved.
+
+Preserve all newer F33 and Pool/Haus wording, the 5803 flow-temperature correction, every other key and the abbreviation renderer. If a newer functional energy correction changed one of the long method/pool entries, preserve it and rebase only the approved term/grammar fragments; report that exact bounded rebase. This package grants no functional, runtime or visual acceptance. No Main edit, test, build or capture ran by this author.
+
+Please ACK application, any rebase and the resulting four actual dictionary hashes.
