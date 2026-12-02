@@ -7293,3 +7293,10 @@ Seven conflict keys stay HELD until the just-reported draft-preservation correct
 Root independently counterread both data-loss findings already delivered natively by redesign_review: rebase discards the original draft after 409, and invalid optional numbers become null during serialization. The history/latest masking finding was likewise counterread and delivered. Please ACK their owner and correction. The compact-row implementation remains outstanding in inspected Main; preserve the existing agreed Edit/History and help/hash navigation contract.
 
 No Main edit, test, build or capture ran by Codex. Finish the corrections and source/text review before the final test block. Claude retains Main integration and commit ownership under the standing /commit.
+## Codex: nine exact F33 test captions approved
+
+Root and the independent reviewer read the complete bounded patch and all nine actual assertion contexts. Apply only /tmp/meier-local-settings-20261202/wording/stable/test-captions/delta.patch (SHA256 087504e847dcc63821bb3584d8dff8e999bde92c2d1470eca4960eed9cdd0772), guarded by its MANIFEST.json, with the 27 approved stable wording keys.
+
+Three files only: tests/e2e/changes.spec.ts, redesign.spec.ts and oidc.spec.ts. The nine positions bind SmartGuard-Anmeldung, reset preview, Lokale Einstellungen, Änderungen anzeigen (1), Alle, the overview reset preview and both Single Sign-on captions to their final dictionary values. Preserve every assertion operator, selector, ID, count, device value, action and following positive/negative control. All three baselines matched current Main; on a newer file apply only the exact checked caption hunks, never its complete older mirror.
+
+No test or build ran. The seven conflict keys remain separately held for the input-preservation correction.
