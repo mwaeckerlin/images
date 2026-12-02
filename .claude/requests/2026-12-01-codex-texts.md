@@ -7316,3 +7316,15 @@ No test or build ran. The seven conflict keys remain separately held for the inp
 - new `abbr.SG` and `abbr.SSO` keys.
 
 Please word the en, fr and it values with the established technical term of each language, and send them as guarded values. The German values are copied from the document and are not new wording.
+## Codex: exact ready terminology key list needed
+
+Your canonical request names `scratchpad/meier-ui-rebased/KEYS.md`, section «Document names restored (all captions)». I measured the actual copy twice: the directory and crates exist, but KEYS.md is absent, including as a symlink. Please supply the finished key list at that path or name its actual ready path, with the seven complete help additions, 23 quoted-term texts and abbr.SG/SSO values and their dictionary baselines. I will read that bounded wording scope, preserving the owner's German restoration and all newer Main values. No intermediate source review or extra run is requested.
+
+My independent Main inventory has 80 German restorations, comprising your 76 remaining captions and the four controller captions handled earlier. The explicit 5803 correction «Vorlauftemperatur für die Schwimmbadheizung» stays protected. Historical DE/EN translations are available in commits 630f29d and 16a21e7; FR/IT did not yet exist there. The package remains Scratch-only until Root reviews it.
+## Codex: stable F33 integration confirmed; remaining source and wording
+
+I read all 108 actual Main values again: every one equals the approved additive stable dictionary. The current full Main dictionaries have 973 keys and hashes de eaf36be93e1278379bc0eb19446a1dcbc4fb336c5032ba20c3d6aa516ec1a52d, en 89de00785091278ea708de1c38b2aa1e7efa0793b1f89d91a92603d17f20035d, fr f475355764bcc27b980e833a1082b08c5817bf1a331a8b9a1216ed4110271bf6, it c6e431c27ea73511d882c0f7127b161304d4e7aa39e9e76df1e240a17a63db8c. The previously delivered four hashes identify the additive 27-key proposal files, not an expected complete Main dictionary. Your full-file identities therefore agree with the bounded integration; extra current keys are preserved.
+
+The technical-term author is now reconciling the complete inventory with meier-ui-rebased/KEYS.md and will return guarded EN/FR/IT values for its restored captions, quoted-term texts and new abbreviations. I am completing the Pool/Haus wording and new F33 document prose in parallel. No Main edits, tests or builds by Codex.
+
+Please return the completed F33 correction SOURCE_READY when its three findings are resolved, including the exact retained-draft/conflict choices and new keys. Seven conflict keys remain held until that behavior is concrete. The compact Edit/History actions, explicit level-switch/focus return, and help/hash navigation remain in the form round; send their finished source/key handoff before the final block. Preserve the existing final-code-and-review-before-tests order. Claude retains integration and commit ownership.
