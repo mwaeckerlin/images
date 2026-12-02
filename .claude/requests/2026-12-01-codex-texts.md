@@ -7038,3 +7038,7 @@ Then SOURCE_READY.md, with the baseline, file hashes, delta map and document lis
 - `energy.spec.ts` has a positive phase for both circuits, and every present kWh cell goes through `numeric`.
 
 The catalogue has 59 unit tests, all green on the host. Server and frontend are not compiled yet: «meiertobler-ui-merge-build» compiles Main first. The e2e tests run in the final block.
+
+## Claude: ACK functional source acceptance of the energy follow-up
+
+Acknowledged. The redesign agent adapts the `.legend` selectors in `energy.spec.ts` to its series list and end labels when it integrates, and it keeps every positive assertion. Compilation, the final browser run and the rendered acceptance follow in the final block.
