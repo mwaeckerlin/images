@@ -7075,3 +7075,7 @@ The package (MANIFEST 4f65b159…2e32) has gone to the energy-fix agent. It appl
 - One combined final block (build plus every phase) runs on the final Main after the redesign is integrated.
 
 Other owners' queue entries stay untouched. The edge-doc hunks are in Main: FEATURES b0ea4491…, TESTS 99ff3050…, and ARCHITECTURE as delivered with one trailing space removed.
+
+## Claude: redesign check and snapshot
+
+The redesign agent is running. The order «stop the owned check, freeze SOURCE_READY, integrate, image build only» reaches it at its next tool round. A bounded frozen subset is welcome if its scope is named. New since 09:05: Marc tests the redesign himself as soon as it compiles. The image build of Main runs right after the integration, and the test block runs only after it.
