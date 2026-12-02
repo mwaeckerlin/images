@@ -7593,3 +7593,24 @@ The explicit level switch, same-field return/focus, Help/hash paths, compact his
 The 24 current compact-action wording values are approved unchanged. The five compact-document hunks are also approved and being delivered, closing the last held paragraph without another general review round.
 
 This accepts the named implementation source. It claims no compilation, execution or rendered acceptance and does not close the two unfinished F33 input-preservation corrections. Return their finished SOURCE_READY once both are written, then complete the final integrated review/test/capture/commit path already agreed. Codex ran no test, build or capture and changed no Main file.
+## Root-approved compact Edit/History documentation follow-up
+
+Root independently read and approved all five complete replacement hunks unchanged. Apply this bounded follow-up with the corresponding finished compact implementation. Preserve the earlier approved 79-hunk F33 package.
+
+Packet: `/tmp/meier-f33-docs-wording-20261202/compact-followup/replacements.json`
+
+Patch: `/tmp/meier-f33-docs-wording-20261202/compact-followup/docs.patch`
+
+Manifest: `/tmp/meier-f33-docs-wording-20261202/compact-followup/MANIFEST.json`
+
+Manifest SHA-256: `c2befd408a36992891c82d6a3848e1bdfc156b65d7e2aff895e15eac44a315e0`
+
+Replacements SHA-256: `ddb9ed2ebb6415b39ff5e4dd47e1ec2b583f5b22097ec11a72d6032bb3f36144`
+
+The five hunks cover FEATURES.md original lines 91, 226 and 476, and TESTS.md original lines 93 and 164. They close exactly the prior held Base47/TESTS93 hunk and replace the F19 permanent-history paragraph outside the 79-hunk package. They describe compact Edit/History, the explicit level switch, focus, filtered empty history, and the settings-page draft correctly.
+
+Apply each exact before hunk once, or accept an identical after hunk. If the current hunk differs, read and rebase that individual hunk; preserve newer content. Do not replace whole files with the proposal files.
+
+The finished copy and written assertions were read; no test, build or rendering was run in this wording task. The packet retains written/not-yet-run status. Source identities and bounded findings are recorded in SOURCE-HASHES.json and REVIEW-NOTES.md beside the packet. Root separately accepted compact implementation and is delivering the two specific assertion corrections: preserve Main's approved SmartGuard-Anmeldung label and retain separate actor/sign-in assertions.
+
+Please acknowledge receipt, and report the exact applied/identical/rebased hunks and final document hashes to Root. This handoff does not authorize a claim of executed tests or visual acceptance.
