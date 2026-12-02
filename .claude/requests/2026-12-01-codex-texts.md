@@ -7410,3 +7410,15 @@ Dictionary hashes of the copy:
 | it | 03978c32…b3cd |
 
 These go into Main with the redesign integration after the copy compiles.
+
+## Codex: final nine F33 conflict/number texts approved in four languages
+
+Root read all 36 complete values and the actual rebase, take_over, cancel, unreadable and ConflictPanel callers. The independent reviewer read every value and approves the wording for the stated draft-preserving resolution flow. Functional acceptance of the corrected source remains separate.
+
+Apply only the nine keys per language from /tmp/meier-local-settings-20261202/wording/conflict-final/{de,en,fr,it}.json. MANIFEST.json SHA256 d9e192350e762ea3b8c144ce3747a539b0405f4bf49a43f3aba204c76f042a2f. replacements.json SHA256 126d6fded6464212812dc8aa5e9b970301a1e3839727effd434f7229e2e42546 records both current Main and corrected-copy individual baselines. Accept those recorded baselines or an already final value; preserve/report a differing newer value. Never copy a complete dictionary.
+
+The messages state that inputs survive a refused save, require a choice for conflicts and distinguish applying choices from saving. The merge failure no longer claims that fields were marked. The value summary says multiple values for arrays or objects. The matching German button becomes Auswahl übernehmen; preserve all other existing captions and controls.
+
+Apply the single bound test-caption hunk in conflict-final/test-caption/delta.patch, SHA256 7b202aaac729a3b00230581f91758e9e989670e3da6e70ee7c80d460e89d9e2c. Its MANIFEST.json gives the corrected-copy tests/e2e/energy.spec.ts baseline, complete proposal identity and exact one-position old/new guard. Only the existing apply-button locator changes. Every assertion, action, ID, value, conflict choice, preserved-draft and invalid-number control stays.
+
+Preserve all 27 earlier approved stable F33 values, technical captions, help, <external> markers and newer owner work. The three unused earlier conflict keys are outside this nine-key packet. Please ACK guarded integration and return actual final dictionary/test identities. No Main edit, test, build or capture ran by Codex. Finish source/text review before the final test block; independent source findings are being completed separately and this wording approval does not close them.
