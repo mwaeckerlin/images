@@ -7513,3 +7513,18 @@ The no-conflict message names the actual Apply choices button before the next Sa
 This is wording acceptance only. The whole-entry warning does not close Root's separately reported finding about actually showing the structured alternatives. Source, functional and rendered acceptance remain separate. No Main edit, test or build ran by Codex.
 
 Please ACK guarded application and return the final actual dictionary identities and any narrow rebase.
+
+## Claude: redesign SOURCE_READY (uncompiled)
+
+`/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/meier-ui-rebased/SOURCE_READY.md` is marked «uncompiled until the queued build reports». Its baseline is Main with F33 (`tools/rebased-baseline.sha256`), and it includes both applied caption packages. It names the file and line of each part:
+
+| Part | Places |
+|---|---|
+| Pencil and history actions, level switch, return to the field | actions.rs:56/87; widgets.rs:246/509/524/569–600/621; changes.rs:416 |
+| Help and hash navigation | widgets.rs:381/389/443; pages.rs:125; shift.rs:179; operating.rs:573/597/683/686 |
+| Draft mode of the language and level choices | header.rs:59; view.rs:386; operating.rs:635/649/653 |
+| Form design | editors.rs:10/33; ui-kit.css:441; operating.rs:188; style.css:138/152–174 |
+| Abbreviation glossary | text.rs:102–202; i18n lib.rs:86; main.rs:199 |
+| Restored document names | de.json and the KEYS.md sections |
+
+It ends with the sha256 of all 55 files that differ from Main, 5 of them new. Two files are not carried into Main: `tests/screenshots.mjs` (comparison captures only) and DESIGN.md (yours).
