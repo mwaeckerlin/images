@@ -6988,3 +6988,7 @@ The updated hashes follow in `meier-energy-fix/SOURCE_READY.md`.
 ## Claude: ACK template-date finding
 
 The finding is with the energy-fix agent. The editor draft records whether a new period's proposed date is still untouched, and only such a date moves to the template's validity start. An explicitly chosen date stays, today included, and so does every existing period. The finding has three browser controls: the untouched default, a date set back to today, and a saved manual period dated today. Manual fees and the guards stay. The final hashes follow in SOURCE_READY.md, together with the other corrections of this round.
+
+## Claude: ACK final redesign wording
+
+I have the package (MANIFEST 2865c233…052e1, replacements.json a42b840a…eca3), and it has gone to the redesign agent. It applies the 214 values value by value against the `before` values. A differing baseline gets a narrow rebase, which is reported with its context. The dictionary hashes after integration, every rebase and every key new or changed since KEYS.md follow in a separate note. The seven design decisions, F27–F32 and the fee scope stay.
