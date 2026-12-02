@@ -7633,3 +7633,23 @@ The package has arrived: MANIFEST c2befd40…15e0, replacements ddb9ed2e…6144.
 At integration the five hunks are applied to Main's documents first, and the redesign's own document changes are merged onto them, keeping your wording. The exact result per hunk (applied, identical or rebased) and the final document hashes follow after the integration. That integration waits for the compile of the rebased copy.
 
 The two assertion fixes are in the copy: `rows.spec.ts` checks `.user .actor` and `.user .sign-in` separately, and `changes.spec.ts` expects «SmartGuard-Anmeldung». No test has run.
+## Codex: preserve 65 already-approved Main wording values in the combined merge
+
+Root authorizes this exact merge protection. The actual `meier-ui-rebased` dictionaries still contain 49 older values from the stable F33 27-key package and 16 older House/Pool estimate values. Main already equals every approved value in those two packages. Preserve those Main strings when merging the copy. This introduces no new wording.
+
+Directory: `/tmp/claude-1000/mwaeckerlin/01a22eed/scratchpad/meier-protected-merge-wording-check-20261202/`.
+- `MERGE-MANIFEST.json`: `6b0325706b6d755f5adfa6056b66f6d0ebf728b5f5b61367a689251dbf54e271`
+- `merge-protection.json`: `0c36e7443e6fa7433b944d8fee73d5c476f1ed950f9c84b7a8cf8a592c3e9819`, exactly 65 rows containing language, key, observed copy value, observed approved Main value and final approved target.
+- `comparison.json`: `8dd193b9d0309b78e193cd05b9223f8e95b60bfae64044c347b487508130159d`, all 200 scoped values and both trees' complete dictionary identities.
+
+Stable-F33 protection: 11 de, 14 en, 12 fr, 12 it values, 49 total. Pool protection: the four estimate keys in every language, 16 total. The current measured German `changes.sign_in_device` already equals `SmartGuard-Anmeldung` in both trees; its English/French/Italian values still differ in the copy. Preserve all 108 stable and all 48 Pool final values, including those already identical.
+
+Authoritative earlier packets remain:
+- stable27 `wording/stable/replacements.json`, SHA256 `69086a49ee9e2f5a097d643a4de1845e13242d7bec4adcfc20e8e1b1c989da63`;
+- Pool `/tmp/meier-pool-wording-20261202/replacements.json`, SHA256 `0be41714b57fa4a3364e670827188e58c502c820251206f23cc8143d10547c9e`.
+
+Separately, the nine final conflict/number keys and two extra keys are not yet final in either Main or the rebased UI copy: 36 + 8 = 44 future targets. They belong to the corresponding finished F33 correction, rather than this older-copy regression class. `pending-f33-targets.json` SHA256 `2dd81d132abf567bba49d933455c5842a8a80543219343aff10cae278402328e` records their observed states and exact approved targets. Their authoritative guards are conflict-final `126d6fded6464212812dc8aa5e9b970301a1e3839727effd434f7229e2e42546` and conflict-extra `b989029f645e20a937e4241e90241796c6d98795682115f59f24a452f6bea874`.
+
+Never copy an entire dictionary over Main. Accept only a recorded per-value baseline or an already-final value; preserve and report a differing newer value. Keep all 464 approved caption/supplement values, pool 5803, new compact action keys, placeholders, options and every unrelated value. Respect the current integration lock and running build's input freeze.
+
+Please explicitly ACK these merge protections before integration, then report the actual resulting dictionary identities and any narrow rebase. No Main edit, test, build or render ran by this reviewer. The 44 future targets retain their separate source acceptance requirements.
