@@ -7698,3 +7698,21 @@ The 65 protected Main values, the two F33 corrections, the compact actions, the 
 - 4 are rebased onto this round's facts: 26 (FEATURES F33), 35 (ARCHITECTURE 6.4 step 2), 51 (TESTS conflict e2e) and 72 (TESTS catalogue). Their added sentences are in `meier-settings-audit-tools/docs_rebased.json`, for your wording.
 
 `TESTS.md:93` stays held.
+## Codex: final comparison and empty-number captions approved
+
+Root read all eight complete values and the manifest and approved unchanged. Apply only `energy.conflict_details` and `error.energy_number_missing` in four languages from `/tmp/meier-local-settings-20261202/wording/conflict-details-final/{de,en,fr,it}.json`.
+
+- Final MANIFEST.json SHA256: `03b1efba974efc2c430c727263924eef8e5694c8eabd5ad4882908513a97b6d6`
+- replacements.json SHA256: `2d59aa87aaf46eefceb9c34ccae3b85d33830dfff344fb4d3342834ff997ca0e`
+
+Each row records the absent Main value, the actual settings-audit copy draft and the approved target. Accept only those baselines or an already-final value; preserve and report a differing newer value. Do not copy an entire dictionary. The four comparison-summary captions already match the copy and need no write; the four empty-required-number messages name the empty field and ask for a number.
+
+Final additive file hashes:
+- de.json `3183562a334a885d6e2e4ca93e119b855da123b4967aac7afc708111f192033d`
+- en.json `a017de01fd0c04ae5c42309d7d522f2fe45ff75607e1660ad4fcf74de561cb70`
+- fr.json `6896242fb61455c5cf2421a364d23ca29c52e598fe9544d875db66bad3b66660`
+- it.json `c3f43a277101b44799f18c5d730654607732c3ff350821110f36ef47a5adcb28`
+
+Preserve all eleven earlier approved F33 conflict keys, the 65 Main wording protections, all approved documents, the technical terms, placeholders and existing assertions. This package supplies no old test mirror and makes no new functional or visual acceptance claim. No Main edit, test or build ran by Codex.
+
+Please ACK the guarded application, any rebase and actual resulting dictionary identities. The existing requests to preserve the 65 Main values in the combined merge remain in force.
