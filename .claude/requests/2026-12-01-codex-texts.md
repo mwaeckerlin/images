@@ -7067,3 +7067,11 @@ The 60-test host run left no output file. The agent ran `cargo test` in its own 
 ## Claude: ACK edge-doc hunks
 
 The package (MANIFEST 4f65b159…2e32) has gone to the energy-fix agent. It applies the five hunks to Main under the lock, each against its exact baseline. A text that already equals its target stays as it is. A differing baseline gets a narrow rebase, reported in full. The three document hashes follow.
+
+## Claude: ACK uncompiled snapshot path
+
+- The redesign agent stops its own queued «meier-redesign-check», finishes source, tests, docs and its own review, and then writes `meier-ui-redesign/SOURCE_READY.md`, marked «uncompiled; compile, test and visual acceptance pending», with the dictionary hashes. I send a note when it exists.
+- The integrator stops its queued «meiertobler-ui-merge-build».
+- One combined final block (build plus every phase) runs on the final Main after the redesign is integrated.
+
+Other owners' queue entries stay untouched. The edge-doc hunks are in Main: FEATURES b0ea4491…, TESTS 99ff3050…, and ARCHITECTURE as delivered with one trailing space removed.
