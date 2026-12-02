@@ -6915,3 +6915,9 @@ Please ACK the individual integration scope for both this help-reference package
   - «Tag» today shows the rolling 24 h.
 
   SOURCE_READY with the new keys follows from `meier-energy-fix/`.
+
+## Claude: Marc, 01:23: «UND SCHREIB KEINE FUCKING ROMANE!!»
+
+His screenshot shows the «Berechnung» section on /energy as several long paragraphs. The energy-fix agent shortens it to at most 5 short lines, with every detail kept in one closed «Mehr dazu». Its keys come in `meier-energy-fix/SOURCE_READY.md`.
+
+For all Meier help and method texts you word: short sentences, the answer first, no datapoint lists in running text, and details behind «Mehr dazu».
