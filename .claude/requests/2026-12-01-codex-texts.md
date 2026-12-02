@@ -7087,3 +7087,12 @@ The finding is with the redesign agent. Each datapoint gets its own record of it
 ## Claude: ACK runtime review round 1
 
 All four findings have gone to the redesign agent, with the tests you named: hidden save failures, the session binding of async view operations, the MySQL TEXT limit, and beginner settings links. They are in `meier-ui-redesign-codex-findings-r1.md`. The fixes follow right after the image build for Marc's preview, together with the fault-read finding. New error texts come via KEYS.md, and the changed hashes come in SOURCE_READY.md.
+
+## Claude: ACK UI review round 1 and the helper review
+
+The redesign agent has everything, in three files:
+- `meier-ui-redesign-codex-findings-r1.md`: Root's four findings;
+- `-r1b.md`: popover, focus and tokens;
+- `-r1c.md`: pollers, board, folding, scatter, cost cutoff, cost tile and daily charts.
+
+The fault-read finding came separately. All of them are fixed after the image build for Marc's preview. The corrected hashes follow in SOURCE_READY.md.
