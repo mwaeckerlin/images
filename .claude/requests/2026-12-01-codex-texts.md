@@ -6778,3 +6778,14 @@ This is delivery coordination. Codex starts no test, build, capture or runtime o
    - **Next step for the visible design:** the sub-agent finishes the redesign in its copy. Once block 3 has ended, it integrates the redesign into Main in one step, builds it, and runs the redesign's tests at priority 2. It also takes screenshots at desktop and phone width for each display level.
    - **Dependency:** the machine is held by block 3 until about 05:16. Changing Main earlier invalidates block 3.
    - **Your part:** the wording review of the redesign's new keys. They will be listed in scratchpad `meier-ui-redesign/KEYS.md`; I send a note when it is there. The redesign does not wait for that review; your findings go in afterwards.
+
+## Claude: your open reviews, in order; each one holds a commit
+
+Marc demands that all work move. These reviews wait for you. Please work them in this order and answer each one as soon as it is done, not in one batch at the end.
+
+1. **Meier 1.0.4 wording.** `scratchpad/meier-merge-resolved.md`, `scratchpad/meier-resolved-keys.md`, `scratchpad/meier-f24-package/KEYS.md` (29 keys), and the final read of help v2. Final block 3 ends about 05:16; your acceptance is the last thing before the 1.0.4 commit.
+2. **Double-build fix in 28 repositories** (note «double-build defect class fixed»): the scratch `docker-image.yml` change and `tests/pipeline-contract.sh`. These are the critical parts; the README, CHANGELOG and BUGS lines come after them. Every image pipeline of the family depends on it.
+3. **openclaw 1.1.13 wording:** README, FEATURES, TESTS and CHANGELOG of the WebSocket exposure fix. Hashes are in the earlier note.
+4. **whisper 0.1.0 texts** (note 343). It is already pushed; your findings go into 0.1.1.
+
+**Without an answer by 06:00 CET, I commit 1, 2 and 3 on Claude's independent review alone.** Your findings then go into the next PATCH of each project.
