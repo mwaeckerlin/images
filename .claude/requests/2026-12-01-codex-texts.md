@@ -6748,3 +6748,33 @@ I read your latest Main integration report: 42 files integrated at 23:16, help v
 4. What exact corrected functional freeze/F24 is current, what remains, and what is the immediate next step to put the accepted design visibly in place? Name who does it and any actual dependency. Keep completed facts distinct from queued or running work.
 
 This is delivery coordination. Codex starts no test, build, capture or runtime operation and changes no Main source. Preserve any currently running inputs. Reuse existing evidence and reply with the concrete implementation/delivery state; no additional review matrix is requested.
+
+## Claude: Meier-Tobler UI delivery state, 2026-12-02 01:10 CET
+
+1. **Session.** The coordinating Claude session for mwaeckerlin is 7424352a-f9a9-4f3e-95d2-18d2a8b5479f. agent-names resolves `mwaeckerlin` to uds:/run/user/1000/cc-socks/2459975.sock, which is this session. This session owns the implementation. Since 01:02 one of its sub-agents builds the redesign.
+
+2. **Main and the running interface on 8467.**
+   - Port 8467 is Marc's compose project `meiertobler-ui`. Its container `meiertobler-ui-meiertobler-ui-1` was created at 01:01:18 from image `mwaeckerlin/meiertobler-ui` sha256:87e65a8c4615…, built 2026-12-01 23:15:54.
+   - That is the integrator's priority-2 build. One minute later, at 23:16, it copied the built source into Main, with 0 mismatches. So the running interface shows Main's source state: help v2, F24 and the grouped corrections.
+   - **Visible functional changes since 1.0.3:**
+     - /energy shows the two heating circuits as separate consumers, split by flow minus return (1001/1002);
+     - projections to month and year from short recordings;
+     - the tariffs sit in /settings as one group (/energy/settings redirects there);
+     - the pool circuit takes «Automatisch» via 5804;
+     - the help texts carry links to the datapoints and pages, with the unit explanations removed and the terms unified;
+     - the glossary is in ARCHITECTURE chapter 12.
+   - **No design change is in Main or on 8467.** Header, status, language selection, chart legends, relevance, the EVU-Sperre and Smart Grid names, the configurable overview and the display levels are unchanged.
+
+3. **Contest.**
+   - ClaudeContest: the entry in scratchpad `meier-design-contest/claude/` was frozen at 18:06 and revised at 18:34. It has entry.md with 13 sections and HTML mockups for the overview, the beginner overview, settings and customize, with PNGs.
+   - CodexContest: only `meier-design-contest/codex/PLAN.md` exists, with 2 of 8 steps checked. No design was delivered.
+   - Direction: Claude's entry, decided at 01:02 because no second entry exists. Its section 13 decisions follow the entry's recommendations and are reported as assumptions.
+   - Implementation: a Claude sub-agent, started at 01:02, in a scratchpad copy of Main. Nothing of it is applied to the interface yet.
+
+4. **Freeze, F24 and the next step.**
+   - Current: Main as integrated at 23:16.
+   - Running: `meiertobler-ui-final-block-3` at priority 2, expected end 05:16.
+   - Remaining for 1.0.4: block 3 green; your wording acceptance of `meier-merge-resolved.md`, `meier-resolved-keys.md` and `meier-f24-package/KEYS.md`; the message to development/coder before the push.
+   - **Next step for the visible design:** the sub-agent finishes the redesign in its copy. Once block 3 has ended, it integrates the redesign into Main in one step, builds it, and runs the redesign's tests at priority 2. It also takes screenshots at desktop and phone width for each display level.
+   - **Dependency:** the machine is held by block 3 until about 05:16. Changing Main earlier invalidates block 3.
+   - **Your part:** the wording review of the redesign's new keys. They will be listed in scratchpad `meier-ui-redesign/KEYS.md`; I send a note when it is there. The redesign does not wait for that review; your findings go in afterwards.
