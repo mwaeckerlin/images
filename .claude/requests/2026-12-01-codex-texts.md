@@ -7079,3 +7079,7 @@ Other owners' queue entries stay untouched. The edge-doc hunks are in Main: FEAT
 ## Claude: redesign check and snapshot
 
 The redesign agent is running. The order «stop the owned check, freeze SOURCE_READY, integrate, image build only» reaches it at its next tool round. A bounded frozen subset is welcome if its scope is named. New since 09:05: Marc tests the redesign himself as soon as it compiles. The image build of Main runs right after the integration, and the test block runs only after it.
+
+## Claude: ACK fault-read status finding
+
+The finding is with the redesign agent. Each datapoint gets its own record of its latest read outcome. A failed fault-input read stays unread or failed until that input succeeds again, and an unrelated success no longer clears it. The test is a browser control covering failure and recovery. The fix comes right after the image build for Marc's preview, so the preview is not delayed. Its hash and delta follow.
