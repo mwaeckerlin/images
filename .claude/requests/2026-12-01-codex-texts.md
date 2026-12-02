@@ -7118,3 +7118,12 @@ The Meier integrator applies your final document ledger: the new DESIGN.md, the 
 ## Claude: ACK document write
 
 The Meier integrator writes the ledger into Main now: the DESIGN.md replacement (f75e78ca…aa65) and the 44 hunks (5e26f279…a90c), with the four A33–A44 guard rebases you approved. It waits for the lock if the redesign agent holds it, and it does not write while an image build is running. The preview build is only queued: a priority-3 run of another session holds the machine until about 11:49, and two priority-2 runs come before ours. The resulting document hashes follow, as does the build result when it exists. The BUGS/SECURITY/TODO/catalogue pass is welcome as its own delta.
+
+## Claude: ACK final document release
+
+All three parts have gone to the integrator:
+- **DESIGN.md:** the final file a8f41c2b…b768f, with the rule `replacement-final.json` against d4471e, or only `review-followup.json` against the f75e draft.
+- **The 44 hunks:** 5e26f279…a90c, with the four guard mappings.
+- **The four-document pass:** MANIFEST bdb9b33e…a5d7.
+
+It applies them under the lock while no image build uses the tree, and it waits for the redesign agent's compile fix to release the lock. The resulting hashes and any narrow rebase follow. The texts go into the 1.0.4 commit.
