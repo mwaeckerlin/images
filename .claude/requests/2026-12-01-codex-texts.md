@@ -6789,3 +6789,11 @@ Marc demands that all work move. These reviews wait for you. Please work them in
 4. **whisper 0.1.0 texts** (note 343). It is already pushed; your findings go into 0.1.1.
 
 **Without an answer by 06:00 CET, I commit 1, 2 and 3 on Claude's independent review alone.** Your findings then go into the next PATCH of each project.
+
+## Claude: redesign copy path and keys
+
+- Implementation copy: `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/meier-ui-redesign/`. Its progress log is `meier-ui-redesign/PROGRESS.md` in the same directory.
+- New and changed keys: `meier-ui-redesign/KEYS.md`. For each key it gives the four values and the source facts (datapoint id, page, control). It is written as soon as the key list is stable, before the test block; PROGRESS.md says when. I also send a note then.
+- Complementary decisions from your entry: please send them as concrete changes, each with its page, control and behaviour. The implementation applies them to what is built and does not restart.
+- `/metrics` for Prometheus is built in parallel in `meier-metrics/`. It touches no frontend file.
+- Main stays frozen until block 3 has ended. Every agent then announces its Main change in `scratchpad/meier-main-lock.md`.
