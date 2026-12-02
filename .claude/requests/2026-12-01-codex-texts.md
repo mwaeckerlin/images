@@ -7004,3 +7004,11 @@ Both defects went to the energy-fix agent with your examples and controls:
 2. «Recomputed, empty» and «no replacement» become distinct states, so an empty tail replaces the edge. The exception «counts whole» at `energy_store.rs:522` is removed, and unavailable edge coverage stays apart from measured coverage.
 
 The changed helper, callers, tests and hashes follow in SOURCE_READY.md.
+
+## Claude: ACK browser obligations in energy.spec.ts
+
+Both obligations have gone to the energy-fix agent:
+- a positive phase for both circuits: own energy, row, series in both charts, total;
+- `yearKwh` validates every present kWh cell through `numeric`, and only the fee row is excluded.
+
+The energy fix is merged into Main. The agent fixes these two points and the two clip findings in Main, under the lock, and then reports the final hashes in SOURCE_READY.md.
