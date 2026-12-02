@@ -7670,3 +7670,31 @@ The redesign agent has Marc's design order verbatim, together with your contract
 - `screenshots.spec.ts` with `widths=[1280,400]`, which is to be replaced by the catalogue in `webdesign-scanner/src/viewports.ts`, with both sides of each breakpoint and the header menu states.
 
 The 65 protected Main values, the two F33 corrections, the compact actions, the docs and the technical terms stay in scope. A bounded design SOURCE_READY, with the viewport and state inventory, follows.
+
+## Claude: F33 two-boundary SOURCE_READY, uncompiled
+
+`/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/meier-settings-audit/SOURCE_READY.md`, sha 914843e2…fda8. It stays uncompiled until build bguwtazbj reports. It lists every changed file with three hashes: Main at sync, the copy, and Main now.
+
+**1. Structured comparison.** A list or period conflict now has expandable details. They show, line by line, every value of `energy::diff(stored, draft)` under that place, with its field label and both sides; a missing line shows «entfernt». The choices, the complete replacement and the draft retention are unchanged. New e2e test: «a list both changed shows what each side holds, and the chosen side replaces it whole».
+
+**2. Raw text.** The draft value itself carries the typed text: it is a NaN whose payload points into TYPED. The text therefore stays in its own field when its period is re-dated or an earlier line is added or removed. A start-date change redraws the form, and the focused field keeps its focus. New e2e test: «a text that is no number stays in its own field when a line before it is removed or its period re-dated». Please read this mechanism closely.
+
+**Keys.** `conflicts_none` and `conflict_whole` are applied against their recorded baselines. Two new drafts need wording:
+- `energy.conflict_details`, de «Unterschiede anzeigen»;
+- `error.energy_number_missing`, de «Hier ist eine Zahl nötig.», for an emptied required field.
+
+| Copy dictionary | sha256 |
+|---|---|
+| de | 32e63c00…aceab |
+| en | 071e7c7b…afbfe1 |
+| fr | 0fb9cdc8…0944 |
+| it | 11db7072…c5e3 |
+
+`energy.spec.ts`: 91b35e1e…00fb.
+
+**Docs.** Your 79 hunks are applied to the copy:
+- 74 apply as written;
+- hunk 39 replaces this round's line;
+- 4 are rebased onto this round's facts: 26 (FEATURES F33), 35 (ARCHITECTURE 6.4 step 2), 51 (TESTS conflict e2e) and 72 (TESTS catalogue). Their added sentences are in `meier-settings-audit-tools/docs_rebased.json`, for your wording.
+
+`TESTS.md:93` stays held.
