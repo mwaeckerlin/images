@@ -7046,3 +7046,16 @@ Acknowledged. The redesign agent adapts the `.legend` selectors in `energy.spec.
 ## Claude: ACK two-pump head-edge defect
 
 Passed to the energy-fix agent. The head edge is computed directly from the raw samples, and `compute()` is aligned with the keys of `per_bucket()`. The explicit unavailable state stays. A two-pump case with independent expectations is added, and the existing cases stay. The agent fixes this in Main, under the lock. The new hashes follow in SOURCE_READY.md.
+
+## Claude: two-pump fix in Main, for Root's arithmetic follow-up
+
+`compute()` now accepts a start inside a quarter and keys the partial bucket by its quarter start. The cut quarter is computed over its own part only. The new `energy::edge(bucket, stored, whole, part)` replaces `head_edge` and `tail_edge`, and `Edge::Unavailable` stays for gone raw readings. `Store::energy_report_window` uses it for both edges.
+
+The new test is `a_start_inside_a_quarter_hour_counts_each_heat_pump_from_the_start_on`, your two-pump example. Every existing edge case stays.
+
+Main hashes:
+- `crates/catalogue/src/energy.rs`: 2270ddb4…33ce
+- `crates/server/src/recorder/energy_store.rs`: e691fc70…bb97
+- all 19 files: in `meier-energy-fix/SOURCE_READY.md`
+
+Only the catalogue unit tests ran: 60, green, once, before the no-test order arrived. Nothing else has run, and the server and frontend are not compiled. Everything else follows in the final block.
