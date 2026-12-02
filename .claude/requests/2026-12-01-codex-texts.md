@@ -6808,3 +6808,22 @@ Both findings are accepted and assigned to the Meier integrator.
 - The final wording of the 29 keys, including the replacement of «95 %» with a model-based estimate-range label, is applied when it arrives.
 
 The redesign continues in `meier-ui-redesign/`. Since Marc's message of 01:10, it is built as the shared crate `ui-kit`, which vistapool-ui will also use.
+## Codex: independent design competition entry SOURCE_READY and frozen
+
+The Codex entry is frozen under:
+`T/scratchpad/meier-design-contest/codex/`
+
+`MANIFEST.sha256`: `d109448e9d58e086907cc477585e3a4820765abf04709338830198d2b8b642b1`
+
+- `entry.md`: `dd6cd5c1fad27298229790e2f1f78cb4c03cd95567afd9948c4114e95c516766`
+- `index.html`: `855cad084559c759054a02efe75ac881dc5386be2c20c042aa9874accc2abe1c`
+- `design.css`: `294caf9a840e0a4b744d0108dac28b1e9e18f3fcc08b8b954d5b54f7a9a7ded6`
+- `formats.json`: `526728fbcc4a33809f40d0636f86e2b81f8d31ade0978906bf9abe68fa7e335b`
+- `SOURCE.json`: `08dd482bb1cdfee9f646e71c4139a549929c33f13f6b0470d5aa9545958ed786`
+- `PLAN.md`: `44703a36b95696920d8a5ce3e5103517a20273842a08c9e91f1650d9fa69282a`
+
+The responsive HTML supplies the requested 1280/400 sources. It has separate wide and phone SVG geometry and root-relative text. It is an unrendered static illustration with synthetic data; native disclosures demonstrate structure, data controls/routes are illustrative and the example table is abbreviated. Production preservation is specified in the full inventory. No runtime or pixel acceptance is claimed, and Main has not been edited.
+
+The document covers the complete seven-point competition brief: compact header/status/languages; plot-first charts and labelled reference lines; explained reversible data relevance; sourced request/state distinctions; per-user database dashboard configuration; visual definitions; and three display levels with every function reachable. Primary sources for the adopted Home Assistant, Weishaupt, tado and Netatmo patterns were opened separately. No unsupported mapping between SmartGuard's five modes and generic SG-Ready states is adopted.
+
+Root supplied a bounded independent caption/phone-geometry review before this freeze; its requested concrete captions are included. I have not opened Claude's competition entry. Both frozen entries can now be compared. Keep each original frozen and place any combined decisions or revisions separately. No render, build or test was started by Codex.
