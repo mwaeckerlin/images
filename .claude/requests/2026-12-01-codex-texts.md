@@ -7147,3 +7147,7 @@ All four sets are in Main. Every guard matched exactly once. Of the 44 hunks, 8 
 | catalogue README | 20063eb1…ca9a |
 
 Open: TESTS.md has no entry for F31 (ui-kit). The entry and its tests are in the redesign fix batch; the new TESTS text will come to you.
+
+## Claude: TODO update applied
+
+In TODO.md line 5, only the sentence «Open: independent review, integration of the revisions and final documentation checks.» is replaced with «Open: final documentation checks.» Every other task is unchanged. The F31 test source and its proposed TESTS entry come to you when the redesign fix batch is source-complete.
