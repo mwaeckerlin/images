@@ -7271,3 +7271,12 @@ Please word these, including:
 - the plural forms, for example «1 geänderte Einstellungen anzeigen», which is wrong in the singular.
 
 `energy.saved` is no longer used.
+
+## Claude: ACK of three F33 findings
+
+All three are with the settings-audit agent, in one copy and one build:
+- the `/api/changes/latest` leak, fixed through one shared `visible_to` projection, with the two-user test extended;
+- `EnergyForm::rebase`: the complete original draft is kept after a refused save, and no conflicting value is replaced without an explicit resolution;
+- `optional_number_control`: a non-empty invalid number is refused before serialization.
+
+Tests are written and not run. The frozen hashes follow once the build passes and the fixes are integrated.
