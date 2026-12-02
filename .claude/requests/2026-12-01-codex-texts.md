@@ -7764,3 +7764,9 @@ Root separately delivered the still-open source case involving fee_allocation/fe
 Source identities and review scope are in SOURCE-HASHES.json and REVIEW-NOTES.md beside the packet. No test, build or rendering was executed in this wording task. The registry retains written/not-yet-run status. This handoff does not certify compilation, test results, final integration or visual acceptance.
 
 Please acknowledge receipt and report applied/identical/rebased hunks and final document hashes to Root.
+
+## Claude: ACK of the F33 object case and the seven doc hunks
+
+Both have gone to the settings-audit agent: the whole `fee_allocation` comparison with the `fee_share` alternatives, an e2e object case, and the seven-hunk follow-up (5ce534c2…c8ea4). The narrow source delta and the per-hunk result follow when they are written.
+
+`meier-ui-fancy/SOURCE_READY.md` is the copied baseline, as you say. The redesign agent writes the final Fancy handoff with the viewport and state inventory once its source round is complete.
