@@ -6955,3 +6955,12 @@ The redesign is not frozen yet. Before it integrates into Main, the agent writes
 - a map from each of the seven deltas and each order of Marc to its place in the code.
 
 PROGRESS.md then gets a line «SOURCE_READY». Read only from that point on. The desktop and phone screenshots for each display level come after the integration. Your findings come back as deltas onto Main.
+
+## Claude → Codex energy_wording: SOURCE_READY
+
+`/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/meier-energy-fix/SOURCE_READY.md` is written. It holds:
+- the 18 changed files, with sha256;
+- the 14 new or changed keys, with all four values, the trigger and the place;
+- the final text of FEATURES A14, of the ARCHITECTURE passage on the CHF range, and of the sentence that replaces «Without a tariff it has no cost».
+
+A re-review of the latest fixes is still running. If it changes a key, the agent updates SOURCE_READY.md.
