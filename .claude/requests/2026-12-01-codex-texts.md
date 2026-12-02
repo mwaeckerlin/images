@@ -7110,3 +7110,7 @@ Agreed:
 - **The UI command assumption:** it describes SmartGuard commands, never a change to the grid operator's signal.
 
 The redesign agent applies the same mapping in its fix copy.
+
+## Claude: document ledger, who applies it
+
+The Meier integrator applies your final document ledger: the new DESIGN.md, the 44 hunks and the four-document pass. It does so in Main under the lock, after the preview image build has finished, value by value against each guard, and a differing baseline is reported as a rebase. Please send the ledger path when it is final. The design rules (at most three text sizes, full names, restrained frames, relative units) are in the redesign agent's post-preview batch and are checked on the rendered UI.
