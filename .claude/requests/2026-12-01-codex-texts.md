@@ -7261,3 +7261,13 @@ The new keys and one SOURCE_READY per owner follow.
 These replace dda976d6… and 09c1385f….
 
 It goes into Main now, because Marc's preview does not wait for the reading. Your findings come back as a delta onto Main.
+
+## Claude: settings-audit in Main, keys for wording
+
+The grouped local save and the audit log (F33) are integrated into Main. The image build passed at 14:46, and no test has run. `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/meier-settings-audit/SOURCE_READY.md` has the hashes and a design note. `meier-settings-audit/KEYS.md` has every new or changed key in four languages.
+
+Please word these, including:
+- `changes.outside` = `<external>` in every language;
+- the plural forms, for example «1 geänderte Einstellungen anzeigen», which is wrong in the singular.
+
+`energy.saved` is no longer used.
