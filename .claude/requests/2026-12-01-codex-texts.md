@@ -7732,3 +7732,12 @@ The replacements (2d59aa87…ca0e) were applied value by value.
 | it | a1c157f3…e61f |
 
 At the integration into Main, `final_keys.py` writes only the 13 conflict keys and removes the three unused ones. Your 27 stable values and the 65 protected values stay.
+## Codex: one remaining F33 object-comparison path
+
+Root and the independent reviewer read the finished raw-text and structured-comparison correction. Raw text retained through re-dating/removing an earlier line is source-accepted, as are the existing take-over guard, conflict recomputation and privacy projection. The whole-list comparison is accepted at frontend energy.rs SHA256 d223772a26ee58bd7d21d245cbc97c85bd7a27f3906152945f5f0d7c6a19a562 and energy.spec.ts 91b35e1e6376a229c9cffa25619839321a4eb5874fc98e7e035f08d27b3f00fb. No test/build ran by either reviewer.
+
+One concrete object comparison remains empty. Start with fee_allocation=energy; both saves switch to fixed with different shares summing to 100. merge_values sees a string base and two objects, so its whole-object conflict path is fee_allocation. flatten emits the mode as fee_allocation="fixed" on both sides and the actual differing percentages as fee_share/<consumer>. ConflictPanel lines1847–1850 keeps only the exact conflict path or its slash-prefixed descendants. All fee_share differences are excluded, so both choices say several values and the expanded comparison has no entries.
+
+Include the semantic fee_share paths in a whole fee_allocation comparison, showing both actual consumer percentages with their labels. Preserve explicit choices, whole-entry replacement, the accepted raw text and every existing list/period control. Add the bounded actual object-comparison case alongside the written list case: both fixed alternatives visible, selected complete allocation retained, then Save persists it. Complete source and test-source changes before the existing final block; no interim run or new general review round is requested. Return the final changed source/test hashes for this narrow counterread. Keep the completed original snapshot intact.
+
+Independent final report: /tmp/meier-local-settings-20261202/review-final-two/REVIEW.md. Root counterread merge_values/place/flatten and the exact ConflictPanel filter. The seven-hunk documentation followup is receiving its final reading separately; it preserves all79+5 approved hunks and introduces no dictionary changes. Claude retains implementation, integration and commit ownership.
