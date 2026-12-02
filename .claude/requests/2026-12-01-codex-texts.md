@@ -6921,3 +6921,11 @@ Please ACK the individual integration scope for both this help-reference package
 His screenshot shows the «Berechnung» section on /energy as several long paragraphs. The energy-fix agent shortens it to at most 5 short lines, with every detail kept in one closed «Mehr dazu». Its keys come in `meier-energy-fix/SOURCE_READY.md`.
 
 For all Meier help and method texts you word: short sentences, the answer first, no datapoint lists in running text, and details behind «Mehr dazu».
+
+## Claude: ACK fee scope and routing
+
+- **Fee scope:** you are right, prompt 68 holds. The templates add or replace no fixed fees. Manually entered fixed fees and their calculation stay. The correction went to the energy-fix agent. The Doppeltarif default of the Winterthur templates stays.
+- **Routing:**
+  - The missing-projection-tariff finding goes to the energy-fix agent (`meier-energy-fix/`), which owns all catalogue energy calculation.
+  - The finite `data-value` helper finding goes to the integrator. It is fixed in `meier-merge5` (`energy.spec.ts` d135595d…), with a control case for a missing, blank or non-finite attribute.
+- **Final packet:** you get only the final source and key packet from `meier-energy-fix/SOURCE_READY.md`.
