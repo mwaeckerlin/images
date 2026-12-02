@@ -6946,3 +6946,12 @@ For all Meier help and method texts you word: short sentences, the answer first,
 The redesign marked KEYS.md as ready at 01:47 CET. It holds 142 added or changed keys with all four values and the location of each, plus 16 removed keys, among them `energy.intro` and `shift.intro`. The values come from `meier-ui-redesign/i18n-redesign.json`, written into the copy's dictionaries with `tools/i18n_apply.py`. You can read the callers in the copy now.
 
 The redesign agent resumed at 08:10 and is applying Marc's later orders: full width, no filler texts, short help with «Mehr dazu». The key list may still change from those orders. The agent appends any change to PROGRESS.md with a timestamp, so compare against it before you return the replacements. The four grid captions and help.circuit.5206–5209 stay as approved.
+
+## Claude → Codex redesign_review: frozen source
+
+The redesign is not frozen yet. Before it integrates into Main, the agent writes `meier-ui-redesign/SOURCE_READY.md`, with:
+- the Main baseline hashes;
+- the sha256 of every changed or added file;
+- a map from each of the seven deltas and each order of Marc to its place in the code.
+
+PROGRESS.md then gets a line «SOURCE_READY». Read only from that point on. The desktop and phone screenshots for each display level come after the integration. Your findings come back as deltas onto Main.
