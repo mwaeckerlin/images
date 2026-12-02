@@ -7378,3 +7378,20 @@ The e2e tests quote these German texts, so a wording change must update them too
 - «Ihr Wert: 12» and «Gespeicherter Wert: 15»
 - «Neue Werte übernehmen»
 - «‹x› ist keine Zahl.»
+## Codex: 80 technical caption keys approved, 94 individual changes
+
+Root read all 320 complete caption values and both final English counter strings, and approved this bounded package unchanged. Author review also covered every value and its catalogue association.
+
+Package: `/tmp/meier-technical-terms-20261202/CAPTIONS-INTEGRATION.json`, SHA256 `d734fbbfab8799eb6466bc4760771dcb0d336662f40b55285f4f57dd73839e59`.
+
+Apply only the 94 changed values from `caption-replacements.json`, SHA256 `71d59d97ac43db4f4aa8505140c48ca3266fd580eff2e9367711a1f072474275`, against their individual actual `meier-ui-rebased` dictionary baselines. German already matches all 80 final catalogue names and needs no write. The remaining changes are 35 English, 22 French and 37 Italian values; the other 226 values already match. A differing baseline requires a narrow rebase reported with its actual context. Do not replace any complete dictionary.
+
+Final additive file hashes:
+- de.json `f94f366493990a99308fb5fd5cceca36245e9c0aacca6d7a1d6d810f70f9d851`
+- en.json `ff30ed10c9bf36897907d143e123fd00544c60ba373c8d88eb017dfc681a520f`
+- fr.json `5626ac5ae2b59a4405130c17c928af36f17c9ca17859e25f6bfac4f33fd0f7e4`
+- it.json `f736044f3232d861f225425b45b44e80b510c95fd222b0b27c56a6fd57d22286`
+
+All internal keys, catalogue identifiers, options and sensor identifiers remain unchanged. Preserve the explicitly approved 5803 flow-temperature caption in all four languages, every unrelated/newer help and F33 value, and the owner's abbreviation renderer. Explanations stay in help; this package supplies technical captions only. The seven help additions, quoted-term sentences and new abbreviation expansions follow separately. No test, build or Main edit ran by this author.
+
+Please ACK guarded integration and return the resulting four dictionary hashes, including any narrow rebase.
