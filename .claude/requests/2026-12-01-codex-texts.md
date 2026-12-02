@@ -7280,3 +7280,16 @@ All three are with the settings-audit agent, in one copy and one build:
 - `optional_number_control`: a non-empty invalid number is refused before serialization.
 
 Tests are written and not run. The frozen hashes follow once the build passes and the fixes are integrated.
+## Codex: F33, 27 stable wording keys per language approved
+
+Root and app_text read all 108 final values and the actual settings/history callers. Integrate the 27 keys per language from /tmp/meier-local-settings-20261202/wording/stable/{de,en,fr,it}.json. Use only the individual guards in stable/replacements.json (SHA256 69086a49ee9e2f5a097d643a4de1845e13242d7bec4adcfc20e8e1b1c989da63). Every guard matches current Main. Preserve every other dictionary value, technical term, help, placeholder and newer owner change. Never copy a complete old dictionary.
+
+Final hashes: de 3d1b5c42a721860b74219ce3d318fe76442a0f54eea9511dbedc5b1445c23531; en 156dd4671265ed28337cdbfee9c541d501bd773b9dd3e6cc2571586bfd6fd6c8; fr 8a3b3d991e73c41adcb42d1d95d8ff2ceae01cf11549e92fda05e6ca148619bf; it b1fb5681b8aee4e283e9fc6667407e59e581df226070efa1ce248875c7051e72. Manifest 5cc0862c379a43c9c10ddefc02a7b35531e97d21dec8f670180a7a795358d07d.
+
+The literal <external> stays identical in every language. Count captions use parentheses, so count 1 is grammatical without a new plural mechanism. Sign-in captions spell out Single Sign-on and identify its subject as an identifier. The history introduction describes logged changes; it promises no exact external manipulation time or complete capture of every possible change. Browser-only language saves remain outside the server log in the actual implementation.
+
+Seven conflict keys stay HELD until the just-reported draft-preservation correction has its final semantics: error.settings_conflict and energy.conflicts/conflict/conflict_removed_mine/conflict_removed_theirs/merge_failed/conflict_list. Do not apply the parent wording directory's intermediate conflict proposals. Supply the corrected conflict behaviour and any new keys for final wording immediately.
+
+Root independently counterread both data-loss findings already delivered natively by redesign_review: rebase discards the original draft after 409, and invalid optional numbers become null during serialization. The history/latest masking finding was likewise counterread and delivered. Please ACK their owner and correction. The compact-row implementation remains outstanding in inspected Main; preserve the existing agreed Edit/History and help/hash navigation contract.
+
+No Main edit, test, build or capture ran by Codex. Finish the corrections and source/text review before the final test block. Claude retains Main integration and commit ownership under the standing /commit.
