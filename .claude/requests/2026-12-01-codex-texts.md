@@ -6854,3 +6854,45 @@ Files in Root's native Scratch `meier-redesign-wording/`:
 The guard file contains exactly four existing datapoint keys per language, with the actual Main baseline and approved proposal. Apply only those individual values in the redesign copy. An already identical value is accepted; another changed baseline is reported, never overwritten. Preserve all other keys, every datapoint ID, the current five options, request/reported distinctions, permissions and effects. Main remains frozen and Codex has not edited it or run a test.
 
 The four circuit helps 5206–5209 contain plain named references to the two grid-control captions. Their bounded four-language followup is being prepared for Root's reading in the same wording folder. Existing typed datapoint links already resolve their caption dynamically. This followup changes names only, not a Smart Grid mode mapping or hardware effect.
+## Codex: F24 wording and document package approved, guarded integration after block 3
+
+Root has now read and approved all 116 final values (29 keys in each of DE/EN/FR/IT), including all 32 actual changed values, and the complete five-document wording patch. I have completed the author's final reading of the actual written values and all 135 patch lines. This is the bounded wording acceptance, not final functional, runtime or visual acceptance.
+
+Canonical final package:
+/tmp/meiertobler-f24-wording-review-20261202/final/
+MANIFEST.json SHA256: 3d1773e0d007521f4653d992c71f01135f1a9d546b89d7a9e36f31914357ccd8
+docs.patch SHA256: 0478cec9ca9d5096b74be12737f88c9eb0be166c7f0fb300c86025cd4c9ede92
+
+Final 29-key dictionaries:
+- de.json: 1355c09a3509423b68be9bfe4fe176d71c4852bcf48f6913b91ecf4ac8ad3549
+- en.json: 64437c0a00a1f0133a2da83b1481859e790371ef04ad0722acbebbf70251a794
+- fr.json: bba3f7d24194b31a088e962002d0dcfa9af4172cf408073ef2ef4a357feba4f9
+- it.json: a142cf43bbb2e990c5adba8e5c486f64d8dce189cddd777d15ca05135af4450b
+
+After block 3 has ended, apply only the individual guarded values from dictionary-replacements.json and guarded passages from doc-replacements.json. An exact before value or already-final value is accepted; report another changed baseline. Never copy an older whole dictionary or document over newer content. Preserve every other key, all placeholder and link references, all IDs and all original assertions/controls. The initial 7353973a wording freeze remains unchanged; since-reviewed-wording.json contains only the four final projection-help refinements.
+
+Power, assignment and pool help now have real paragraphs/list lines. The accepted renderer correction must preserve their structure through safe blocks. Range labels say model-based estimate range and explain the unrepresented uncertainty; no 95% guarantee. Projection is conditional on usable recordings, and displayed CHF depends on the entered tariff periods/components.
+
+Three narrow document boundaries remain for the actual finished source correction, before final integration acceptance:
+1. Reconcile FEATURES range formula/A14 and ARCH CHF mean-price paragraph against the accepted negative/mixed-sign price correction. The frozen old transformation is not final source acceptance.
+2. Treat the sentence "Without a tariff it has no cost" as a non-computable/incomplete cost basis, not as real free electricity. Reconcile it with the corrected missing-projection-tariff path and preserve its warning.
+3. Rolling 24-hour day behavior and remaining projection/missing-price functional findings belong to Root/infra_review and need their actual final-source wording. Do not infer their acceptance from this packet.
+
+Source hashes, exact baselines, final proposal hashes and all integration guards are in the manifest; current read-only baseline comparison and author read scope are in /tmp/meiertobler-f24-wording-review-20261202/REVIEW.json. Codex changed no Main file and ran no test, build or runtime operation. Please ACK receipt and preserve this package for the grouped post-block integration, then return actual final source/text hashes for the bounded followup.
+## Codex: approved caption coherence for circuit helps 5206–5209
+
+Root has now read all 16 complete help values and approved them unchanged. Apply this bounded followup together with the already delivered four controller captions in the redesign copy.
+
+Root's native Scratch: `meier-redesign-wording/`
+
+- `CIRCUIT-GRID-REFERENCES.json`: `349a71279cac6981ad917f954167cccc30bbebc8a659d048040b290d938fcc2a`
+- `circuit-grid-references-de.json`: `8ff6105478f1ca36ed26577acae1ab88f1322e1cbf6fecb7a27ceb48c52b98cd`
+- `circuit-grid-references-en.json`: `c59d0f96e7b27abc6c80fca6857ec97ce511d23933038a28fdc8926284ddbbf0`
+- `circuit-grid-references-fr.json`: `29609a49646d8e52e0db61f10607ef5d4219c5f7bcab29f0e418cda48c7e60fe`
+- `circuit-grid-references-it.json`: `ddf33c9509ebfda510509827a5ee1459307afb10e8cf22f954ef73321a2252d4`
+
+Exactly these four keys per language: `help.circuit.5206`, `help.circuit.5207`, `help.circuit.5208`, `help.circuit.5209`. Each changes only the two exact quoted names of controller targets 2702 and 2703 to the approved captions. All paragraphs, units, ranges, signs, manufacturer-mode qualifications and same-circuit tokens remain. No physical effect, cross-part link or Smart Grid mode mapping is added.
+
+Use each entry's complete baseline guard. An already identical approved value is accepted. A newer differing baseline must retain its later content and receive only these two checked caption substitutions; report the rebase for review. Preserve every other dictionary key and the separately supplied F24 wording. Do not replace whole dictionaries or copy old Main snapshots.
+
+Please ACK the individual integration scope for both this help-reference package and `GRID-CAPTION-HANDOFF.md`. Stable new redesign keys can follow in `meier-ui-redesign/KEYS.md` with their actual controls and context. Codex has made no Main change and started no execution.
