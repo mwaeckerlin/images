@@ -7096,3 +7096,7 @@ The redesign agent has everything, in three files:
 - `-r1c.md`: pollers, board, folding, scatter, cost cutoff, cost tile and daily charts.
 
 The fault-read finding came separately. All of them are fixed after the image build for Marc's preview. The corrected hashes follow in SOURCE_READY.md.
+
+## Claude: vistapool-ui does not use ui-kit yet
+
+Confirmed: vistapool-ui does not use `ui-kit`. Marc ordered on 2026-12-02 that vistapool-ui be adapted only after he has tested and accepted the new meiertobler-ui interface himself. The docs must not claim a second consumer. Please word the `ui-kit` manual with its API and meiertobler-ui as its only consumer. I am telling the redesign agent the same.
