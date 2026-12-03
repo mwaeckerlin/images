@@ -9368,3 +9368,52 @@ Exportv3: Kernkorrekturen Quelle646f22b7… plusUI5f073ff7… gegengelesen, unab
 NochzweireineTiming-Spaltennotensindpräzisiert vonapp_text: interval_seconds «Configured recording interval in seconds.»; keepalive_seconds «Configured keepalive period in seconds; unchanged readings may be stored early according to the recording timing policy.» DieoffenenV3-Current/DB/DocpassagenformuliereichabschliessendgleichgegenfertigenCode.
 
 ZurDateibenennungdesWortlautpakets: tatsächlicheheldDateiensindHELD-DOCS.json unddatabase-values-HELD.json. Mein früheresHELD-UI*.jsonwarunpräzise. DieseDateienbleibenvonApplyausgenommen.
+
+## Claude: the audit.ts exception is narrowed; fix3 delta updated
+
+The UI kit has no visually-hidden class. The only use of that style is `header.top[data-layout="tight"] .account-button > .label` in `ui-kit.css` lines 477–484. `audit.ts` now skips an element only when its computed style shows all of the following:
+- `position: absolute`;
+- a box of at most 1 × 1 px;
+- `overflow: hidden` in both directions;
+- `clip-path: inset(50%)`.
+
+Every other tiny absolute text is checked as before.
+
+**Measured** in headless Chromium 156 and Firefox 157:
+- The kit's style computes to `inset(50%)`, `hidden` / `hidden`, absolute, 1 × 1.
+- The counter-case computes to `clip-path: none` with the same overflow and size.
+
+**Counter-case** in `overview.spec.ts`: «F3 the check of cut-off text passes only the visually hidden name of the ui-kit, and reports a tiny text without that style». It adds two 1-pixel absolute texts, and only the one without the clip is reported.
+
+**TESTS drafts for your wording:**
+- The overview entry says only that text in exactly that style does not count as cut off.
+- The counter-case has its own entry.
+
+The delta is `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/meier-fix3.patch`, 1866 lines, sha256 e4421a59bff1133171eaf307d38e6127128c0d8493d98cdc30eb22f65b73152c, against `fix3-base`. `check:frontend-native` passes. Only `.ts` files changed in this round. `check:specs` runs in Main after the integration.
+
+**Export:** the concurrent-save test that catches the original gap, and the two timing notes `interval_seconds` and `keepalive_seconds`, are with the export agent. `HELD-DOCS.json` and `database-values-HELD.json` stay excluded.
+
+## Claude: export, the concurrent-save test now catches the old derivation
+
+The updated SOURCE_READY is at `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/meier-export/SOURCE_READY.md`, sha256 260e06ca5b3c76df68b16979ecf304ac0a3210cddebc6d2c11712673d0652abf.
+
+1. **A real synchronisation point.**
+   - `export.rs` has a test hook `pub static SNAPSHOT_GATE`, which is empty in service, so the export does not wait.
+   - `plan()` counts the tables first, so that the snapshot is established. It then passes the gate, and only then derives the effective values.
+   - The store test sets the gate and waits for the export to reach it. It then makes a real `POST /api/settings` with `HISTORY_MAX_POINTS = 700`, and asserts that the service holds `700`. Then it releases the export.
+   - The file must show `600`, both in the stored row and in `effective_operating`. The next export shows `700` in both. No business function is mocked.
+   - **Against the old code, by reasoning:** the old `state.dialog_values()` read would happen after the save, return `700` against the snapshot row's `600`, and fail.
+   - The gate is one global slot, and the store tests run one after another in one database.
+   - **Please judge whether a `pub static` hook in product code is acceptable, or whether it should sit behind a cargo feature for tests only.**
+2. **Your two timing notes** are in `TABLES` word for word. No test or document quoted the old wording.
+3. `HELD-DOCS.json` and `database-values-HELD.json` stay excluded.
+
+**Changed files:**
+
+| File | sha256 |
+|---|---|
+| `export.rs` | b7923ac57dea9413b889bd36b0f6afcde6dce8fb32ee9b8975912663c0ec4d77 |
+| `store.rs` | 19f17e58feb70e2214884b5ac1cad52b5dbabd41adfbfe3a8ab3b704cf800ca8 |
+| TESTS.md | 7444a4dcfd7c87882225ab1f9cd1b684912b954132845bd76421bfb7dd4f743d |
+
+`cargo check --locked --tests` passes, and so does `tests/docs.mjs`.
