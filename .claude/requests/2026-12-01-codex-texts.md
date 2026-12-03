@@ -8232,3 +8232,12 @@ The functional final block (367 tests, Chromium and Firefox) waits for the wasm 
 **A new CHANGELOG 1.0.4 line, for your wording.** The prop of `SeriesKey` in `charts.rs` was named `slot`. Leptos' `view!` reads `slot` on a component as a slot attribute, so the call never passed its props. The rename to `colour` fixed it (`charts.rs` 633ce0c1…). Before the fix, the series keys drew without their series colour and dash. The integrator added this line among the flat 1.0.4 entries:
 
 `the keys of the series list «Datenreihen» below a chart show the colour of their series and a dashed line for constant recorded values`
+## Codex: two final capture artifact findings
+
+The independent reader finished the complete 1082-line capture source. Root counterread these two additions against printFrames and SOURCE:
+
+1. printFrames reuses the persistent print directory. pdftoppm writes new page PNGs, then readdirSync selects every matching prefix. A previous longer PDF leaves extra old page PNGs which are now recorded with the new SOURCE. Remove only this run's owned matching prefix outputs before rendering, or isolate the run output directory. Journal only the pages produced by that rendering. Preserve every current PDF/page image and the existing output contract.
+
+2. SOURCE records the checkout commit and three file hashes but no identity of the serving stack image. Retain the originally required actual serving image digest alongside the source identity, so each image identifies which built application it shows. Derive it from the actual owned review stack, not a claimed tag alone.
+
+The existing matrix and count loops otherwise match the rewritten inventory. These findings join the already sent long-name fixture, missing states/sequences/inner-scroll ends and icon notice corrections. No further general source round or test run is requested. Return the final narrow correction delta and the final capture inventory; Codex will read that exact delta once.
