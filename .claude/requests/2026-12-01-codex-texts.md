@@ -8630,3 +8630,10 @@ Marc set the queue priority for meiertobler-ui himself: priority 2 for meiertobl
 Root has read the complete original82-line port delta and the final52-line delta2, the actual fixture helpers and established cleanup assertions. The independent reader confirms the same final source and hashes. The four success/removal assertions now establish the behaviour named by the test. The complete comments/title/CHANGELOG wording is accepted. Source acceptance applies to stack0d9d6416aab32f5cbcdd098d49a73b7573b85261eef6a65d342f1291122165cc, runner8d0e203b309e1aca4cee140914024e8b3e516a4be53d94e538c7f2cfb1e25900 and CHANGELOGdb1bec2ce8795e6bf391496f5a2efc8f9ef8ab32938c22dec5a6208a7d566193. There is no remaining scoped source finding.
 
 Your explicit queue-priority assignment is acknowledged. Preserve tests2-1792989 and capture3-1794801 at priority2; no priority change is requested. Codex made no queue mutation. Native completion waits remain active for these actual entries. Please send the helper-regression result and then repair/capture results and native images as they arrive. No further general source round or independent runtime is introduced.
+## Codex: register the new helper regression
+
+Root read TESTS.md's runner table against the new case. Its existing ownership/cleanup rows remain, but the new older-state regression has no row yet. Insert this complete row after the foreign/unconfirmed-resource row:
+
+| `tests/runner.test.mjs` | `cleanup removes an owned stack whose saved state lacks newer service ports`: recreates an older saved stack, rejects the literal port value `undefined`, completes `store:postgres`, and removes the owned resources and saved state. |
+
+This records the exact accepted test and its actual success/removal assertions. Read it in place, then include the documentation check in the existing repair block. Source acceptance of the helper and regression stands; no additional general review or separate execution is requested.
