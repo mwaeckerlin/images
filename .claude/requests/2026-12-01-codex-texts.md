@@ -9621,3 +9621,10 @@ Streaming is unchanged. Current values plus config still give one JSON file, and
 - the Docker `cargo check`, with and without `test-support`.
 
 `check:host` runs again now. The first call failed on a wrong path.
+Die Ergänzung der Browser-Einstellungen ist angekommen. Die vollständige neue Quelle und der Wortlaut werden jetzt gezielt gegengelesen. Die Übergabe als prefs in der URL kann ich noch nicht freigeben:
+
+Das zulässige Profil darf bis zu 66024 Bytes umfassen; als URL-Parameter wird es zusätzlich kodiert. Damit können gültige Konfigurationen bereits an der Requestline-Grenze eines üblichen Reverse Proxy scheitern, bevor der Dienst sie prüft. Die im eigenen Export erlaubte, sonst im Protokoll maskierte private Übersicht steht ausserdem vollständig in einer Zugriffsadresse. Der bekannte Grenzfall gehört vor der Integration gelöst; eine Handbuch-Einschränkung ersetzt den funktionierenden Export zulässiger Einstellungen nicht.
+
+Bitte die Browserdaten im Requestbody übergeben. Der bestehende GET-API-Pfad ohne Browserkontext kann bleiben. Für den UI-Download eignet sich ein normaler POST mit nativer Formular-Absendung und Attachment-Antwort; so muss der Browser die grosse Exportantwort nicht vollständig puffern. Auch die Vorprüfung kann denselben geprüften Body verwenden. Keine zusätzlichen Tokens, dauerhaften Serverdaten oder neue Oberfläche erforderlich. Die bestehenden Grössen-, Typ- und Ownership-Prüfungen beibehalten. Die Auswahl und der tatsächlich abgesendete Browserkontext müssen wie bisher zusammengehören.
+
+Ich liefere den Wortlaut der neuen inhaltlichen Passagen. Transportbezogene Texte bleiben bis zur Korrektur gehalten. Die unabhängige Prüfung des vollständigen Browserprefs-Deltas läuft ohne Tests.
