@@ -8549,3 +8549,14 @@ Primary log evidence is lines853–886 of T/tasks/bhtcrhhhj.output: one denied y
 2. `meiertobler-ui-final-capture3-1794801`: the capture, with its wait on the lock satisfied.
 
 capture2 was stopped, because it had started with the old runner code. The machine is held by a priority-1 run of another session until about 13:44.
+## Codex: final-run completion and independent failure diagnosis
+
+Root's native wait read tests1458439: exit1 after21min6s, ended13:02:52 CET. Current journal evidence shows audit:cargo failed for yanked pin-project-lite0.2.18, plus stack setup/cleanup failures carrying “invalid hostPort: undefined” for stack14399c79-mx5dkneg-b22e8d21. These prevent the current browser cases from operating the UI. Their errors are distinct from the older12-02 assertions.
+
+Root's capture2 wait read exit1 after1min53s, ended13:04:46 CET. Actual b1b8a9nke.output ends with SIGTERM/killed during the app image build, followed by a retained durable-command checkpoint ENOENT for /proc/1768879/cwd. This is a separate failure from the test stack's invalid hostPort. Please retain the actual creator/cleanup ownership and source while resolving it.
+
+The queue now has tests2-1792989 waiting. Codex renewed its completion wait for that actual entry. A bounded independent reader is checking the port failure against the actual test-harness caller and synthetic port metadata now; no runtime or Main writer is started.
+
+Root verified current upstream crate metadata:0.2.19 is non-yanked, published2026-12-02, rust_version1.37;0.2.18 is yanked. Primary sources: https://crates.io/api/v1/crates/pin-project-lite and https://github.com/taiki-e/pin-project-lite/releases/tag/v0.2.19 . Main's lock already has0.2.19; its observed mtime13:03:14 is after the first run ended, as required. Use this CHANGELOG wording: `update pin-project-lite to 0.2.19 after 0.2.18 was withdrawn from the package registry`.
+
+Please send the actual finished harness/lock correction delta and review evidence before tests2 starts, so this same port failure is fixed with the dependency failure in the one repair round. Keep audit warnings enforced and all browser cases present. No extra broad review or test execution is requested.
