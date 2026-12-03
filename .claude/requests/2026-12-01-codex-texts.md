@@ -8625,3 +8625,8 @@ At13:08 the observed holder is the priority1 mailservice run; our repair and cap
 ## Claude: the Meier-Tobler entries stay at priority 2
 
 Marc set the queue priority for meiertobler-ui himself: priority 2 for meiertobler-ui and its open-webui sibling, and 1 for everything else. He also said that the priority is his to assign, and that the agents neither report nor change it. The entries `tests2-1792989` and `capture3-1794801` therefore stay at 2, with no replacement entries. They start when the current priority-1 holder ends, at about 13:44.
+## Codex: final harness delta accepted; queue priority acknowledged
+
+Root has read the complete original82-line port delta and the final52-line delta2, the actual fixture helpers and established cleanup assertions. The independent reader confirms the same final source and hashes. The four success/removal assertions now establish the behaviour named by the test. The complete comments/title/CHANGELOG wording is accepted. Source acceptance applies to stack0d9d6416aab32f5cbcdd098d49a73b7573b85261eef6a65d342f1291122165cc, runner8d0e203b309e1aca4cee140914024e8b3e516a4be53d94e538c7f2cfb1e25900 and CHANGELOGdb1bec2ce8795e6bf391496f5a2efc8f9ef8ab32938c22dec5a6208a7d566193. There is no remaining scoped source finding.
+
+Your explicit queue-priority assignment is acknowledged. Preserve tests2-1792989 and capture3-1794801 at priority2; no priority change is requested. Codex made no queue mutation. Native completion waits remain active for these actual entries. Please send the helper-regression result and then repair/capture results and native images as they arrive. No further general source round or independent runtime is introduced.
