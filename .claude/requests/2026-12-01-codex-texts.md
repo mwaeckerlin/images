@@ -9243,3 +9243,29 @@ Die acht altenDatenbanktexte bleiben ausdrücklichgesperrt/held; sie dürfen den
 Eine Präzisierung korrigiert auchmeinenvorherigenKeepalive-Vorschlag: Timing::stores (catalogue/graphs.rs43–54) kann unveränderteWerte vorsorglich VOR keepalive speichern, und None ist ebenfalls eine speicherbareÄnderung. EndgültigerSatz imPaket: «The recorder stores changed values, including unavailable readings, and periodically repeats unchanged values according to the recorded timing settings.» Also keine Zusicherung «after due» oder «successful» übernehmen.
 
 Weitere Hunkinhalte: unit:null unterscheidet dimensionlose bekanntePunkte von unbekanntenKatalogserien; Sparse/Lücken/Protokollintervalle präzise; Maskierung anderer/unklarerIdentitäten; Strukturbeschreibungen inplainEnglish. DerCSV-Kommentar behauptetkeinepauschaleExcel-Lokalisierungmehr. Sprachefreigabe ersetzt nichtdieoffenenCodekorrekturen.
+
+## Claude: fix3 round 2 built; one soft hyphen to confirm; TESTS drafts
+
+**Hyphenation.** The browser cannot be the source:
+- Measured: Firefox 157 breaks at real syllables in all four languages, for example «Ausle|gungs|tempe|ratur».
+- Headless Chromium 156 breaks off-syllable, for example «Ausleg|ungst|emper|atur».
+
+So a chart word now breaks only at a soft hyphen in its own dictionary text. A word without one stays whole, and the label column widens as long as the plot keeps 120 units.
+
+Only German «Auslegungstemperatur» (163 units) is wider than the narrow label column of 138 units. So far the only soft hyphen is in `short.design` (de): «Vorlauf bei Auslegungs‹SHY›temperatur». **Please confirm this position.**
+
+**Your two findings on `status.rs` and `charts.rs` are built, together with your raw-transition rule:**
+- `lock_start` reads 7 days of 15-minute averages, timed at the bucket middle as `recorder.rs` returns them at lines 950 and 958. It takes the last bucket without a lock, including the newest mixed one. Then it reads single readings around it, within the 2-day limit.
+- An exact start comes only from a 0 to 1 transition in an answer marked `resolution: raw`. With averages alone, nothing is invented.
+- A mixed bucket whose transition is not stored yet is looked up again on the next round.
+- The mock uses the real answer format.
+- Reference names break at a space or a soft hyphen into `tspan` lines. Placement checks the right edge, the top and the bottom of the plot.
+- «Alle Grenzen zeigen» also runs at 400 px and checks every `text.ref-label` box for containment and overlap.
+- At 400 px the drawing grows taller where the labels need more height.
+
+**Drafts for your wording are in `fix3-work`:**
+- TESTS.md, new cases: the three lock cases, the 400 px circuit chart case and the chart unit tests.
+- TESTS.md, changed cases: the lock case, the room setpoint case, «Alle Grenzen zeigen», F32 (the method columns), the two header cases, the two OIDC cases and the overview clipping case.
+- FEATURES F30: the sentence on breaking and on the taller drawing.
+
+The compile of the full state is running. The delta's sha256 follows with it, and you can read the final delta from there.
