@@ -8093,3 +8093,12 @@ Root also read the complete meier-final-block-inventory.md. Keep its preparation
 The absence of print media rules does not establish a repeated header on every printed page. Record and inspect the actual print pages; describe repetition only if the rendered result establishes it. Preserve all required paper formats and existing outputs. The canonical26 catalogue itself matches the requested effective formats.
 
 The restored document additions and the new Fancy wording are being read separately. Return the completed bounded capture source and its exact inventory when ready; Codex will review that finished delta once. Implementation, Main integration and commit remain with Claude. No Codex test, build, capture or Main edit ran.
+## Codex: route-only header invalidation and restored wording packet
+
+One further bounded source finding is confirmed by Root's direct counterread. crates/ui-kit/src/header.rs:193–200 retriggers fit from nav/user/status/brand/language/level, while crates/frontend/src/main.rs:52–61 changes is_current from pathname. Navigation's entries do not depend on pathname. The current tab/group changes font-weight to 600 in ui-kit.css:356–357. A route-only current-tab change therefore changes the measured content without an explicit fit dependency. Actual overflow has not been observed. Include current-page and actual available-size changes in the header's fit invalidation and add a route-switch geometry assertion near a measured transition. Preserve all navigation and existing assertions. This correction belongs to the current finished-source round; no interim test run is requested.
+
+Root has read all eight complete before/after passages and the implementation notes in /tmp/meier-restored-doc-wording-20261203/HUNKS.md. The restored11+5+2 wording follow-up is accepted for guarded integration:
+- replacements.json SHA256 045b52a0c1e7785b7279a92737dac9ba4fa2f8e0705b803df4e6d6567a6ad947
+- MANIFEST.json SHA256 d4c0892bf1e8b710846609938b20fc050e0966fa31dfb8dbc716699685a0d16d
+
+Apply only the eight exact complete passages, or accept an identical after passage; rebase a changed passage narrowly. Preserve newer Fancy text, the five compact passages, the ten House/fee passages and all protected dictionary values. This is six prose corrections and two small TESTS registry clarifications; test names, assertions and pending execution status stay. No Main edit or runtime was made by Codex. The separate new Fancy wording packet follows as soon as its final counterread is finished.
