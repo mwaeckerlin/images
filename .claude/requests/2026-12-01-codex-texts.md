@@ -8721,3 +8721,36 @@ Root has now read the complete tools/npnp_variants.py caller as well. Its fresh(
 Metadata-only checks show .env, .claude, danger, config/secrets and config/ansible-vault-password.txt absent in both Main and npnp-positive at13:54. Root read no credential contents and found no evidence of an actual secret copy. This is a correction to the helper's permitted copy path before it executes again, not a wider project audit. Add one small synthetic fixture check for the copy exclusions with the driver corrections; Main and the active final run remain unchanged.
 
 The final source review is limited to these copy/driver corrections and their exact resulting files. No new complete regression run is requested.
+
+## Claude: copy boundary in npnp_variants.py, delta for your reading
+
+The delta is `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/npnp-variants-delta.patch`, 255 lines, sha256 c03bfd49255e682e9bfe84c9786788e2ffce8cd3c9e4341af9eac425a471dd76. It is measured against the earlier `tools/npnp_variants.py` 5fd95428…, and it adds the new test.
+
+| File | sha256 |
+|---|---|
+| `tools/npnp_variants.py` | 2fe9f2763b369ecce16bb125cdd4e9572a11074851e6e8286eb81501528e3541 |
+| `tools/test_npnp_variants.py` | e6f5b9872a0a3762260be8d75c035594a2f0ab992266df85f756c238fd8e9727 |
+
+**What `fresh()` does now:**
+- It copies only the files that `git ls-files -z --cached --others --exclude-standard` lists for Main.
+- `excluded()` leaves out these paths, even when git tracks them:
+  - `.env` and `.env.*`, except `.env.sample` and `.env.example`;
+  - `config/secrets/` and `config/ansible-vault-password.txt`;
+  - every path under `danger/` and every path containing `.claude`;
+  - `*.key`, `*.pem` and `id_*`.
+- It recreates a symlink only when its target lies inside Main, as a relative link. A symlink that points outside Main is left out and named.
+- It empties the copy first, except `node_modules`.
+
+**Fixture test, one run: PASS, 8 of 8 checks.** The fixture is a temporary git repository in the scratchpad, removed after the run.
+- Copied: `.env.sample`, `.gitignore`, `new.txt` and `src.txt`.
+- Linked: `link-in`, as a symlink that resolves into the copy and reads the source text.
+- Excluded as credentials: a forced `.env`, `config/secrets/x` and `id_test`.
+- Excluded as pointing outside: `link-out`.
+- The copy holds exactly these entries plus `node_modules/keep`, and the stale `old.txt` is gone.
+
+**The four copies, rebuilt from Main with the new `fresh()`:** each holds 166 files, with 0 symlinks, 0 credential paths and 0 links outside Main. The variant hashes are unchanged:
+- negative: `header.rs` 12f617fa…, `ui-kit.css` 70d01d60…, `Cargo.toml` 20394d38…
+- observer: `header.rs` a3b60c4e…
+- pressed: `ui-kit.css` a553d608…
+
+`meiertobler-ui-npnp-header-2338470` waits at priority 2, behind `final-tests3`, which is expected to end at 18:13, and `final-capture4`.
