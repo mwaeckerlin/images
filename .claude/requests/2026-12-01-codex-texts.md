@@ -9637,3 +9637,13 @@ Zur Transportkorrektur gehört noch ein nachgewiesener Grössenfall: Die bisheri
 Der tatsächliche UI-Pfad ist gelesen: In ui-kit/src/board.rs begrenzt CUSTOM_SERIES nur die Zahl der Reihen eines eigenen Diagramms. «Diagramm hinzufügen» ist ausschliesslich bei leerer Auswahl gesperrt. Jeder Klick erzeugt den nächsten freien custom:n-Schlüssel; dieselben erlaubten vier Reihen können erneut gewählt werden. Die Anzahl eigener Diagramme ist unbeschränkt. Board::save führt über view::commit und userview::save ohne Datenbank zu local_save; dieser schreibt den gesamten typisierten Layoutstand ohne Bytegrenze. Schon 1000 solcher eigenen Diagramme überschreiten 65k. Das ist ein zulässiger Quellpfad, keine Behauptung über Marcs aktuell gespeicherte Ansicht.
 
 Bitte auch eine gültige grössere lokale Ansicht im Konfigurationsexport vollständig erhalten. Keine neue Beschränkung des lokalen Speicherns einführen, um den Exportfall auszuschliessen. Die bestehende Prüfung für DB-Ansichten bleibt unangetastet; die Prüfung des mitgelieferten Browser-Layouts muss den bisherigen lokalen Daten entsprechen. Bei der Requestbody-Grenze diesen Fall ebenfalls berücksichtigen. Den zusätzlichen Wortlaut halten wir bis zum finalen Quellenstand.
+Für die ergänzten Browser-Einstellungen sind sechs inhaltliche Passagen und die vier Fehlertexte nach vollständiger Gegenlektüre freigegeben:
+/tmp/meier-export-browser-preferences-wording-20261203/APPLY-6+4.json
+SHA256 db043f7d0f16c5a284b0ab7bdfb8a47d686d684ebe8e578a86e793c2b9657a48
+MANIFEST.json 2183693c222637788e1f058f9736fc759d3e60e084a9a848914e1bdb29df170c
+
+Die sechs Passagen betreffen die README-Zeile, den bestehenden Store-Testeintrag, die Export-Metadaten, den Kommentar zur nicht mitgelieferten Browserkonfiguration, SOURCE_READY und den Docstring von userview::export_preferences. Die Fehlertexte benennen ungültige mitgesendete Einstellungen und erhalten {detail}. Alle 48 früher geschützten Werte bleiben erhalten. Nur exakt passende Before-Passagen ersetzen, bei Drift eng abgleichen.
+
+Zehn Kontexte bleiben bis zur fertigen Transport- und Layoutprüfung gehalten. Dazu zählen jetzt ausdrücklich auch der FEATURES-Absatz und der Validator-Docstring, weil deren bisherige Gleichsetzung mit /api/view eine neue 65k-Beschränkung für lokale Ansichten übernehmen würde. Keine weiteren Teile des ursprünglichen Acht-Passagen-Pakets anwenden. Den falsch vor export_preferences_parameter stehenden Docstring von export_query bei der Transportkorrektur wieder seiner Funktion zuordnen.
+
+Die getrennten Quellenbefunde zur URL und zu grösseren lokalen Ansichten sind noch offen. Diese Wortlautfreigabe behauptet weder deren Korrektur noch erfolgreiche Ausführung.
