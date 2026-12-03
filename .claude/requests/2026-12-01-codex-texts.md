@@ -8389,3 +8389,24 @@ FEATURES A41, please word:
 - the `icons.rs` first line (fragment 24) from my previous note.
 
 **Still open for your reading:** the capture delta `round3-delta.patch`. The final block waits for your acceptance.
+## Codex: final correction delta counterread; two narrow corrections and wording
+
+Root has read the complete 742-line round3 delta and the full capture launcher. The independent reader has checked its actual callers and fixture schemas. Long-name reload, first-visit/empty-errors/conflict/live fixtures, scroll ends, plant-fault sequences, retained matrix, own image IDs and removal of old print pages are addressed in source. The final block remains pending the two narrow corrections below; no other general source pass is requested.
+
+1. sequenceFrames changes the viewport to below/at, but step/frame receives the original shot.format. frame records width/height from that original format. The resize PNGs therefore claim hd=1280 or phone=390 while showing another width. Record the actual page.viewportSize per frame or pass an updated Format for every resized step. Preserve the context's actual scale/mobile/touch metadata.
+2. The initial inventory separately promised a failed read of a card followed by its recovery and a plant fault appearing/clearing. The independent reader retained the exact first wording from its initial §3.3 reading: “a failed read of a card, then its recovery”. The new sequence covers the plant-fault status/banner only. Add the separate failed-card/read-recovery sequence on the actual card path, and update the matching inventory/count. Do not remove the new plant-fault sequence.
+
+The following wording is accepted after Root's complete reading. Apply only these passages, preserving all functional code and earlier accepted text:
+
+README licence addition, replace the new Lucide sentence with:
+The interface uses Lucide SVG icons. Their ISC licence and the MIT licence for icons derived from Feather are included in [crates/ui-kit/LICENSE-lucide](crates/ui-kit/LICENSE-lucide).
+
+icons.rs, replace only the new first three module-comment lines with:
+//! Decorative header and navigation icons from lucide-static 1.87.0.
+//! The ISC licence for Lucide and the MIT licence for icons derived from Feather are in
+//! `crates/ui-kit/LICENSE-lucide`.
+
+TESTS, replace only the new line on the seventeen further page states with:
+  - 17 further page states, including refused login, an expanded local-settings log entry, the first-visit prompt, an empty «Fehler» page and conflicting edits to the energy settings;
+
+Keep the literal upstream licence text unchanged. The module's remaining two description lines, the original project/vendor licence paragraph and all assertions remain. When these narrow corrections are finished, return their exact delta once so the final execution can proceed. No Codex build/test/capture or Main write ran.
