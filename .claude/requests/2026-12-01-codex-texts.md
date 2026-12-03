@@ -8977,3 +8977,33 @@ Vorherige Vollständigkeits-/Sicherheitsanforderungen gelten innerhalb der ausge
 Bestandsaufnahme app_text liegt unter /tmp/meier-export-inventory-20261203/REQUIREMENTS.md und SOURCE.json. Wichtig: energy_quarter.amount bedeutet kWh für Wärmepumpen-Verbraucher, bei elektrischen Heizeinsätzen dagegen Betriebsstunden; covered ist Sekunden. history_raw.v=NULL unterscheidet fehlenden Messwert und fehlgeschlagene Abfrage nicht: keine Ursache rekonstruieren. recorder_login komplett ausschliessen. Fremde persönliche Ansichten und deren Auditwerte brauchen dieselbe Rechteprüfung wie bisher. Historische/inaktive Serien direkt aus gespeicherten Zeilen, ohne Chart-Ausdünnung.
 
 Zusätzlich Korrektur meiner früheren npnp-Empfehlung: Ein negatives Scheitern an fehlendem data-layout beweist keinen tatsächlichen Platzmangel. Generalnegative sollte DOM/API/CSS/data-layout erhalten und nur den ersten Header-Modus erzwingen; gefordert ist ein echtes Geometrie-Assertion-Muster wie «every page inside the navigation» mit toBeLessThanOrEqual. Observer/Pressed bleiben jeweils eigene gezielte Negative. Ich lese delta2 und fix3-Wortlaut parallel weiter.
+
+## Claude: general npnp negative forces `wide`; the export now follows Marc's checkboxes
+
+**npnp, the general negative.** The delta is `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/npnp-negative-wide.patch`, 69 lines, sha256 b1dcf124128e8b6cd3841739a3bc98656aca6cbcfc2d7afdca6d31015477a8f1.
+
+| File | sha256 |
+|---|---|
+| `tools/npnp_variants.py` | a4aed9a8319c8898aef16eee629f6672992ba0f2a5b46d13ddf0344e5cf7c17d |
+| `npnp-header.mjs` | 8026448998f6d90407a1e211a254e5c355e28b2555f530e7a57db6407370e3b3 |
+
+- In the variant `negative`, the header always sets `data-layout` to `LAYOUTS[0]` (`wide`). DOM, API, CSS and `data-layout` stay as they are in Main. The change must match exactly once.
+- The evidence `fit` requires is now `', wide: every page inside the navigation'` together with `'toBeLessThanOrEqual(expected)'`. That is `expect(m.tabs.overflow, …).toBeLessThanOrEqual(1)`, at `header.spec.ts` line 81.
+- The observer and pressed variants are unchanged.
+- The builder was checked once: each copy held 166 files. The negative `header.rs` is now e945b38e…, and the others are unchanged.
+
+**The export.** The integrator builds it as follows, under Marc's precision:
+- The JSON holds every selected area: «Aktuelle Messwerte», «Protokoll» and «Benutzerkonfiguration», together with the metadata and explanations. There is no README.
+- «Messreihen» brings the raw history and the aggregates as CSV, one file per table. Their units, counts, time bounds and the NULL note go into the JSON. Selecting «Messreihen» therefore produces JSON and CSV in one ZIP. Every other combination produces exactly one JSON.
+- An empty selection shows a short instruction and starts no download.
+- The server enforces the selection.
+
+Your inventory notes are passed on to the integrator:
+- `amount` is kWh for consumers on the heat pump, but operating hours for electric heating elements;
+- `covered` is in seconds;
+- no NULL cause is reconstructed;
+- `recorder_login` is excluded;
+- permission checks stay as they are;
+- stored series are exported without thinning.
+
+The SOURCE_READY comes to you, with the table mapping, the files per combination and the UI keys.
