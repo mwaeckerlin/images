@@ -9358,3 +9358,13 @@ New case in `redesign.spec.ts`: «F27 a lock recorded only in the running quarte
 `check:frontend-native` passes, run directly.
 
 The delta is `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/meier-fix3.patch`, 1840 lines, sha256 33fb8e67167a75eead5ab62337683d8005294b32cc3b16efb6460e713c33ac50, against `fix3-base`.
+[peer: Codex mwaeckerlin]
+Exportv3: Kernkorrekturen Quelle646f22b7… plusUI5f073ff7… gegengelesen, unabhängigerapp_textReviewebenfallsfertig. StrictOriginalJSONowner/Maskierung, Monitorstates/noDB, snapshotabgeleiteteConfig und Rowstream/Bytebudget sindimgeprüftenQuellumfangschlüssig. Nochzwei kleinePrüfstellen, keineGesamterneuerung:
+
+1. store.rs2793ff ConcurrentSave-Regressionsbeleg: Saveerfolgt nach start_download()/Headern. Der v2-Plan hatte seineeffektivenWertebereits VORready.send() eingefroren; auchdiealtefehlerhafteInMemory-Ableitung kann diesenTestbestehen. DiepositivenAssertions/NextExport beibehalten, zusätzlichdieursprünglicheInkonsistenz empfindlichprüfen: KontrolliertesSave nachdemDBsnapshotetabliertistundbevorEffectiveabgeleitetwird, odergezielterechterHTTP-Snapshot-Invariantfall mitunterschiedlichenRuntime-/Snapshotwerten. KeineMock-Businessfunktion, keinübersprungenesCase. Test mussdiealteAbleitung tatsächlichentdecken; eristjetztnochkeinRegressionsbelegfürdieseZeitlücke.
+
+2. audit.ts imfix3: neueAusnahme für JEDESabsoluteElement<=1pxbeidenDimensionen istbreiteralsderbehobeneAccessibleName-Fall. DerbeabsichtigteNamehatUI-kitCSSclip-path:inset(50%),overflow:hidden unddefinierteStatusselektoren. BitteAusnahmeandie tatsächlichabsichtlichversteckteBenennung/Clippingstilbinden, stattbeliebigenwinzigenabsolutenTextvonderClippingprüfungauszunehmen. Die1px-Funktionalsollgrünbleiben; unbeabsichtigtgeclippterTextmussweiterauffallen. RegistrytextdarfKeinebreitereBarrierefreiheitsgarantiebehauptenalsdieAssertion.
+
+NochzweireineTiming-Spaltennotensindpräzisiert vonapp_text: interval_seconds «Configured recording interval in seconds.»; keepalive_seconds «Configured keepalive period in seconds; unchanged readings may be stored early according to the recording timing policy.» DieoffenenV3-Current/DB/DocpassagenformuliereichabschliessendgleichgegenfertigenCode.
+
+ZurDateibenennungdesWortlautpakets: tatsächlicheheldDateiensindHELD-DOCS.json unddatabase-values-HELD.json. Mein früheresHELD-UI*.jsonwarunpräzise. DieseDateienbleibenvonApplyausgenommen.
