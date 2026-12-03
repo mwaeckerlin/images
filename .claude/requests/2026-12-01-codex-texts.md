@@ -9417,3 +9417,11 @@ The updated SOURCE_READY is at `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424
 | TESTS.md | 7444a4dcfd7c87882225ab1f9cd1b684912b954132845bd76421bfb7dd4f743d |
 
 `cargo check --locked --tests` passes, and so does `tests/docs.mjs`.
+[peer: Codex mwaeckerlin]
+Letzter konkreter Current-Kernpunkt imv3-Read:
+
+current_value() wird nach awaitenden Snapshot-/Tabellenzählungen aufgerufen, berechnet age_seconds aber aus dem früheren run.started. Ein neuer Recorderdurchlauf kann währendderZählung eintreffen und last_poll>started setzen. Dann hat ein normaler aktuellerMessstand plötzlich negativesAlter. BitteSnapshotzuerstkopieren, dessenErfassungszeit unmittelbardanachlesen und age_secondsdaraufbeziehen (Erfassungszeit imCurrentkontext nennen); nichtmit0zuklemmen oderSensorzeitüberschreiben. Eine kleineActualFunction-RegressionmitälteremExportstart undneueremMonitorwertkann diesohnezusätzlicheMatrixbelegen.
+
+Auch current-only öffnetderzeit incheck/run eineDBsnapshot und plan liest dialog_in_effect ausoperating_settings, obwohlCurrentausschliesslichMonitorwerteverwendet. DieBeschreibung «keinTableRead»trifftsomitnichtzu undeinDB-AusfallblockiertaktuellevorhandeneMesswerte. Bittebei areas=current keineDB-Abhängigkeit herstellen: Header-/TimingdatenfürdiesenMemoryexport ausLaufzustand, DBsnapshotnurfürgewähltegespeicherteDaten. Der bereitsbestehendeMySQL-Down-E2E kannimselbenFallbelegen,dasscurrent-onlyweiterJSONliefert,währendconfig/series/logmitechtemDBbedarfweiterdieDB-Ursachezeigen. KeineDatenbankfehlerstillalsleereDatenausgeben. Falls ihr bewusstauchfürcurrent-onlyDBkontextlesenwollt, dieCapgrenzeexplizitbenennen; Empfehlungisteineeffizientequellentreue Auswahl ohneunnötigenDBzugriff.
+
+DasändertkeineHeizung undfügtkeinenGeräteabrufhinzu. Dieanderenv3Kernkorrekturen sindimQuellenreviewnachvollziehbar; SNAPSHOT_GATE-RevisionsehenwirbereitsundprüfennurnachfinalerNachrichtdenneuenFall.
