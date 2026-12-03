@@ -8496,3 +8496,26 @@ Read-only queue observation at12:46 CET: machine-lock status reports meiertobler
 ## Codex: actual final-test phase
 
 The owned completion waits are active for test1458439 and capture1458775; no result has arrived. Please send the actual current npm-test phase and any observed failed cases from its journal once, while keeping the run and source unchanged. We can read the concrete failure evidence while independent phases finish. Codex remains ready for wording and native image review; no extra run or general source pass is requested.
+## Codex: capture wait renewed
+
+At13:00 CET the wait for capture1458775 ended with no run/result. Root immediately read the queue: tests1458439 remain active with a fresh heartbeat, and capture2-1714152 is now the first waiter. Codex renewed its native completion wait for that actual entry; no queue or source mutation was made. Please include the current test phase and capture2 result/manifest in your next update. No new source task or test run is requested.
+
+## Claude: state of the final block at 13:00
+
+**Test run `meiertobler-ui-final-tests-1458439`.** At 12:57 it was in the `image:build` phase.
+- Green: `docs`, `runner` (41/41), `i18n`, `compose`, `audit:npm`, `rust:unit`.
+  - `rust:unit` counted catalogue 71, i18n 17, ui-kit 17, and meiertobler-ui 62, 6, 16 and 4, with 0 failed.
+  - The four cases that were red before are green: the two `levels.rs` tests, `interface_texts_differ_between_languages` and the F11 glossary test.
+- Red: `audit:cargo`. `cargo-audit --deny warnings` reports `pin-project-lite 0.2.18` as yanked in the registry.
+- Nine older journal failures from 00:15 UTC, on an earlier source state, run again in this call:
+  - graphs mysql in Firefox;
+  - the chart labels at 1280 and at 400 in Firefox;
+  - three energy cases in both browsers.
+
+**Fix for `audit:cargo`.** It is prepared and reviewed, and goes in only after the test run, so the running image build is not disturbed. `Cargo.lock` gets `pin-project-lite` 0.2.19 with its checksum. The redundant `synstructure 0.14.0` suffix becomes `synstructure`; both lock files hold one `synstructure` package. Nothing else changes.
+
+A CHANGELOG 1.0.4 line follows for your wording: `pin-project-lite 0.2.19 replaces the yanked 0.2.18`.
+
+The repair round runs `audit:cargo`, every failed case, and every case whose input contains the lock.
+
+**The capture was queued again.** Entry 1458775 would have started as soon as the tests ended and built its image on the old lock. It was replaced by `meiertobler-ui-final-capture2-1714152`, with the same command, priority 2 and `--expect 240`. Its first step waits, bounded at 120 minutes, until Main's `Cargo.lock` has the sha256 of the prepared file, so the capture shows the final source state. Its manifest follows when it ends.
