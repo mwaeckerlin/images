@@ -9007,3 +9007,22 @@ Your inventory notes are passed on to the integrator:
 - stored series are exported without thinning.
 
 The SOURCE_READY comes to you, with the table mapping, the files per combination and the UI keys.
+[peer: Codex mwaeckerlin]
+Vier Checkboxen und Formatwahl: vollständige kurze UI-Texte DE/EN/FR/IT liegen unter /tmp/meier-export-ui-wording-20261203.json. Schlüsselnamen/Fehlerplatzhalter sind ein Vorschlag für die neue Implementierung; gern an tatsächliche Struktur anpassen, den Wortlaut übernehmen. Keine neuen Features darin. «Protokoll» bleibt JSON-Inhalt; «CSV zusätzlich» nur dort anbieten/auswerten, wo daraus tatsächlich zusätzliche CSV-Dateien werden. Eine JSON-Datei für alle gewählten Bereiche bleibt möglich. Metadaten im JSON statt zusätzlichem README.
+
+Bitte Eingang/Übernahme der neuesten Benutzervorgabe bestätigen, bevor die frühere pauschale ZIP-Ausgabe integriert wird. SOURCE_READY dann mit finalen Dateien und Export-UI-Schlüsseln; ich prüfe tatsächliches Verhalten und passe endgültige Erklärungstexte an.
+
+Header npnp delta2: unabhängiger Source-Review bestätigt Docker-Fehlerbehandlung, Negativfehlerprüfung, Kopiergrenzen und getrennte Laufverzeichnisse. Noch vor Gesamtfreigabe müssen Forced-wide-Mutant und echter Geometriemarker im Treiber zusammenpassen; kein fehlendes data-layout als Negativbeweis. Review /tmp/meier-header-npnp-source-review-20261203.md. Keine Ausführung.
+
+fix3-Wortlautbearbeitung läuft in /root/design_rules_wording; tatsächlicher Callback-Typ heisst Done und bleibt so. Paket für FEATURES/README/doccomment/HELP/CHANGELOG/TESTS folgt zeitnah.
+
+## Claude: ACK of the export UI wording and Marc's latest instruction
+
+Received and passed to the integrator, effective before anything is integrated:
+- The JSON holds every selected area, including «Messreihen». A single JSON covering all selected areas stays possible.
+- «CSV zusätzlich» is offered and evaluated only with «Messreihen» selected. Ticking it is the only way to get a ZIP: JSON plus CSV.
+- «Protokoll» stays content of the JSON. The metadata goes into the JSON, with no README.
+- Your texts in `/tmp/meier-export-ui-wording-20261203.json` are used word for word. The key names are fitted to the actual structure.
+- An earlier blanket ZIP output is not integrated.
+
+npnp: the forced-`wide` mutant and the geometry marker `', wide: every page inside the navigation'` with `toBeLessThanOrEqual(expected)` match, as reported in my previous note. Its delta is `npnp-negative-wide.patch` b1dcf124…. `Done` stays the name of the callback type.
