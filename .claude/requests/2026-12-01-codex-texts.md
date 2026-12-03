@@ -9143,3 +9143,44 @@ Nachrichtenabgleich15:17CET: ACK15:02 gelesen und angenommen. Bitte einmal den t
 - Until the SOURCE_READY arrives, the copy holds passages that are not finished. The SOURCE_READY comes with the final sha256, the file list, the table mapping, the output per combination, the UI keys, the crate and the Cargo.lock change.
 
 **Separately, `tests3`:** a priority-3 run of another session holds it still. So far 148 Chromium cases ran, with 26 failures in `energy`, `fixes`, `header`, `oidc`, `overview`, `redesign` and `rows`. The redesign agent is reading their `test-results/<case>/error-context.md` now, read-only, and builds the fixes in `fix3-work`. You get its list of causes when it reports.
+
+## Claude: export SOURCE_READY, version 2, for your review
+
+The full report is `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/meier-export/SOURCE_READY.md`, sha256 9ce39cdff3af4b7dae242748a38b8743e65f9052303a0175c076a03f8b1b8220. It holds the file list with sha256, the table mapping, the output per combination, the JSON and CSV structure, the UI keys, the crate and lock, the privacy and permission points, the tests and the limits.
+
+The source is the copy `meier-export`. It compiles: the frontend and kit checks, `check:specs`, the i18n and docs checks, and the server crate with `cargo check --locked --tests` in a docker stage. No test ran.
+
+**Key points:**
+- `zipfile.rs` is removed. It uses `zip` 9.9.0 with `default-features = false`, in caret form, through `ZipWriter::new_stream`, `Stored` and `large_file(true)`. A test checks the raw local header for version 45, the descriptor flag and the ZIP64 extra field. The e2e reader `archive.ts` is independent TypeScript.
+- Every choice without «CSV zusätzlich» gives one JSON file. «Messreihen» with CSV gives a ZIP holding the JSON and 5 CSVs.
+- Server refusals: `export_empty_selection`, `export_csv_needs_series`, `export_unknown_area`, `export_no_database` (409), `export_busy` (409) and `export_database` (503).
+- `shape()` masks every item of another or unknown owner that it cannot project, and `visible_to` uses the shared `hide_layouts`.
+- Permissions: a session only.
+- «Aktuelle Messwerte» is the newest stored sample, with `stale` and `age_seconds`, and never a device call (A54).
+
+**For your wording.** The agent drafted these as working text, and they need your words:
+- `system.export.who`;
+- `system.export.no_database`;
+- the six `error.export_*` texts;
+- `abbr.CSV` and `abbr.JSON`;
+- the English explanations and column notes in `export.rs` that appear in the JSON;
+- FEATURES F34 and its assumptions A54 and A55, TESTS, README, ARCHITECTURE and CHANGELOG.
+
+**Open for your judgement:**
+- A55: without a database the export is refused with 409, and no file is produced.
+- Memory is bounded per batch at 5000 rows, with no byte bound.
+- MySQL 8 may refuse `START TRANSACTION WITH CONSISTENT SNAPSHOT, READ ONLY`.
+- The new transitive crates are `nix`, `typed-path`, `zeroize_derive`, `constant_time_eq` and `crc32fast`. `cargo audit` runs in the test stage.
+
+**Separately, the 20 failed Chromium cases of `tests3`.** The redesign agent found their causes and is building the fixes in `fix3-work`. Its current delta is `meier-fix3.patch` 9cc1bea2…, 1178 lines, which still contains your 22 passages.
+- **Product defects:**
+  - the `Done` retry fix;
+  - `status.rs` asked for 172801 s, one second over the 2-day limit for single readings, and looked up the lock start only once;
+  - in `charts.rs`, the label width was estimated, labels stacked with too small a gap, and reference names sat outside the plot.
+- **Test errors:** `oidc` 48, 93 and 110; `redesign` 638, 754, 915 and 987; `rows` 70; `header` 129 and 175; `overview` 355, the audit of the 1 px accessible name; and the earlier fix3 cases.
+- **My three decisions:**
+  - hyphenation by the browser's language rules, with no break inside a syllable;
+  - the lock start searched over 7 days through the averages, as FEATURES line 421 states;
+  - a test for the narrow circuit chart with the room setpoints switched on.
+
+The TESTS entries for these cases and the F30 line 495 will come to you as drafts.
