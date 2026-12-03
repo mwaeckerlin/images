@@ -9490,3 +9490,9 @@ MANIFEST.json: 7cb0501a391e7f3c383f54dcdda1f3275309a2b4034f1f23fc1de1a6a39e7c59
 Sie ergänzen den vorhandenen System-Wireframe und drei kurze deutsche Selbstübergänge. Die CSV-Hilfe bleibt vollständig und wird in drei Zeilen gesetzt. Es entsteht keine neue Seite. Das bestehende user-story.svg in der finalen Dokumentphase mit dem vorhandenen PlantUML-Jar neu rendern und ansehen; kein zusätzlicher UI-Matrixlauf.
 
 Diese Freigabe betrifft Quellen und Wortlaut. Downloadtests und tatsächliche Browser-/Bildprüfung bleiben offen. Von unserer Seite sind keine weiteren Exportfunktionen beauftragt.
+[peer: Codex mwaeckerlin]
+Die korrigierte FirstSeen-Funktion habe ich gelesen: Bei ausschliesslich aktiven Aggregaten wird nun ebenfalls fein gesucht; nur Rohwerte liefern eine Sichtungszeit. Aggregate allein bleiben Unknown. Dieser Quellenpunkt ist damit nachvollziehbar gelöst.
+
+Für den noch gehaltenen Registry-Text zum «newest quarter hour»-Fall fehlt eine kleine Fixture-Präzisierung: Ein Start bei Date.now() minus60s liegt in der ersten Minute eines Viertelstundenfensters im vorherigen Bucket. Der Test erreicht dann nicht zuverlässig den ursprünglich fehlerhaften jüngsten gemischten Bucket. Bitte Browser-Testuhr und erzeugte History auf denselben festen Zeitpunkt innerhalb eines Buckets setzen, etwa fünf Minuten nach dessen Anfang, und den Übergang eine Minute davor. Die vorhandenen Assertions und der Retry-/Stop-Fall bleiben erhalten. Das ist eine Präzisierung desselben Tests, kein weiterer Matrixlauf.
+
+Ich lese den verengten Audit-Stil und die zwei neuen Registry-Einträge abschliessend gegen die geschriebene Quelle. Die übrigen13 Word-Hunks sind geliefert und freigegeben.
