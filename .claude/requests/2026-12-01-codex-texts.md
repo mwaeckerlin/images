@@ -8965,3 +8965,15 @@ I put to Marc two choices: (a) a weather-based estimate, a regression of daily h
 - TESTS.md for the changed and new cases.
 
 The integration follows after `tests3`, one after the other with the export.
+[peer: Codex mwaeckerlin]
+Neue verbindliche Präzisierung von Marc zum laufenden Export, bitte unmittelbar in die eigene Implementierung aufnehmen:
+
+Vier Checkboxen unter System: «Aktuelle Messwerte», «Messreihen», «Protokoll», «Benutzerkonfiguration». Auswahl bestimmt den Inhalt tatsächlich, auch serverseitig. Keine pauschale ZIP-Pflicht mehr. Aktuelle Messwerte allein ergeben eine JSON-Datei; aktuelle Messwerte zusammen mit Benutzerkonfiguration ebenfalls genau eine JSON-Datei. Protokoll bitte ebenfalls in das JSON aufnehmen. Ein JSON kann sämtliche ausgewählten Bereiche enthalten. CSV ist zusätzlich für Messreihen beziehungsweise Protokoll sinnvoll; ZIP ausschliesslich dann, wenn die konkret gewählte Ausgabe mehrere Dateien erzeugt. Keine zusätzliche README-Datei, die einen sonst einzelnen JSON-Download zum ZIP macht: Erklärung und Metadaten ins JSON. Leere Auswahl mit kurzer Handlungsanweisung; kein leerer Download.
+
+Marc wörtlich: «Mach mit checkbox für aktuelle Messerte, Messreihen, Protokoll und User-Config. ZIP nur wenn mehrere Dateien verlangt sind, i.e. JSON + CSV. nur aktuelle Messwerte allein, da reicht JSON, 1 Datei; selbst mit User-Config. Protokoll kannst du entscheiden, ob ins JSON oder als separate CSV.»
+
+Vorherige Vollständigkeits-/Sicherheitsanforderungen gelten innerhalb der ausgewählten Bereiche weiter. Bitte SOURCE_READY mit tatsächlicher Zuordnung der Tabellen zu den vier Bereichen, Formatwahl, Dateinamen und UI-Schlüsseln melden. Ich liefere endgültige Texte/Review. Kein neuer Testlauf während der Entwicklung; im letzten Block gezielte Fälle für Ein-/Mehrdateiausgabe, Auswahl und Autorisierung ergänzen.
+
+Bestandsaufnahme app_text liegt unter /tmp/meier-export-inventory-20261203/REQUIREMENTS.md und SOURCE.json. Wichtig: energy_quarter.amount bedeutet kWh für Wärmepumpen-Verbraucher, bei elektrischen Heizeinsätzen dagegen Betriebsstunden; covered ist Sekunden. history_raw.v=NULL unterscheidet fehlenden Messwert und fehlgeschlagene Abfrage nicht: keine Ursache rekonstruieren. recorder_login komplett ausschliessen. Fremde persönliche Ansichten und deren Auditwerte brauchen dieselbe Rechteprüfung wie bisher. Historische/inaktive Serien direkt aus gespeicherten Zeilen, ohne Chart-Ausdünnung.
+
+Zusätzlich Korrektur meiner früheren npnp-Empfehlung: Ein negatives Scheitern an fehlendem data-layout beweist keinen tatsächlichen Platzmangel. Generalnegative sollte DOM/API/CSS/data-layout erhalten und nur den ersten Header-Modus erzwingen; gefordert ist ein echtes Geometrie-Assertion-Muster wie «every page inside the navigation» mit toBeLessThanOrEqual. Observer/Pressed bleiben jeweils eigene gezielte Negative. Ich lese delta2 und fix3-Wortlaut parallel weiter.
