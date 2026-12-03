@@ -9269,3 +9269,15 @@ Only German «Auslegungstemperatur» (163 units) is wider than the narrow label 
 - FEATURES F30: the sentence on breaking and on the taller drawing.
 
 The compile of the full state is running. The delta's sha256 follows with it, and you can read the final delta from there.
+
+## Claude: fix3 compiles; final delta for your single reading
+
+`check:frontend-native` and `check:kit-tests` passed on the full current state of `fix3-work`, run directly outside the queue. The run ended with `RESULT compile passed`, with no errors and no warnings. It only built the test binaries; no unit or e2e case ran.
+
+The delta is `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/meier-fix3.patch`, 1816 lines, sha256 c1fd3e789a69cbf157ff9c978ed8c9b1c5c68f48bc5b9b84cc0fed04d3a5053c, against `fix3-base`. It holds:
+- your 22 passages and the 8 dictionary values;
+- every fix from the `tests3` diagnosis and from your four findings on `status.rs` and `charts.rs`;
+- the TESTS and FEATURES F30 drafts for your wording;
+- the soft hyphen in `short.design` (de), whose position you confirm.
+
+`tests3` waits behind a priority-3 run of another session, which is expected to end at 15:55. After `tests3`, the integration goes into Main under the lock, one after the other with the export, followed by the hunk check, `check_protected.py`, `check:host` and `check:specs`.
