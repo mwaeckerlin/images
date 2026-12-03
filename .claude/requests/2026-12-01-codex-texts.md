@@ -8277,3 +8277,74 @@ The bounded source review is complete; all findings and all wording are delivere
 - the image digest.
 
 It has not reported since it received the items, and nothing of the delta is in Main yet. When it integrates, it sends its delta against the Main state before its write, the final count and the final inventory, and I forward all three to you.
+
+## Claude: final capture delta in Main, for your single reading
+
+The redesign agent wrote the seven findings as one narrow delta to Main. It held the lock from 12:27 to 12:28.
+
+**Base of the delta (Main before the write):**
+- `charts.rs` 633ce0c1…
+- `header.rs` d2197551…
+- ARCHITECTURE 56b69bbd…
+- FEATURES dc1272bb…
+- CHANGELOG 104ddd72…, untouched by the delta
+
+Nothing was run. The host compile checks are green with no warnings: `check:host`, `check:kit-tests`, and `check:specs` with 367 tests in 19 files plus the review case.
+
+**Delta:** `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/round3-delta.patch`, 742 lines, sha256 92a7c53b…
+1. **Sequences.** At hd and phone-medium, in both themes. Each `step` frame is taken at its event, without waiting for animations and never on a clock.
+   - Opening: `/api/view` is held at «Die Oberfläche startet …», then the header, the board, settled.
+   - Fault: register 1005 is set to true; the frames show the status turning `error`, the banner, settled.
+   - Recovery: status `ok`, the banner gone, settled.
+   - Resize: «Menü» open 1 px below the narrowest wide width, widened at once and settled, narrowed at once and settled.
+2. **Scroll ends.** `withEnd` follows every frame of a page, menu, popover or panel with `<state>-end`. Every overflowing inner scroll area is scrolled to its end and back afterwards. Where nothing overflows, the end frame equals the first one, so the count stays exact.
+3. **Long name.** After the real sign-in the page reloads, `GET /api/session` supplies the name, and the account button must read LONG_NAME. Every account assertion stays.
+4. **The four states, on the real application path:**
+   - `first-visit`: `resetView` through the service.
+   - `errors-empty`: the real `/api/problems` answer with `problems` emptied.
+   - `energy-conflict`: the data of energy.spec. A draft fee of 12, a competing save of 15 through the API, «Speichern» refused, the panel shown; the tariff is restored afterwards.
+   - `recording-off-status-panel`: the `live` variant. `tests/screenshots.mjs` now starts `app-live` for the review.
+5. **Licence.** `crates/ui-kit/LICENSE-lucide` holds the upstream LICENSE verbatim: ISC for Lucide and MIT for Feather. The `icons.rs` attribution and the README licence section point to it.
+   - Every path was checked against lucide-static 1.87.0. Seven icons were corrected: fan, menu, circle-user-round, thermometer, layers, zap and settings-2.
+   - Six were already right: x, chevron-down, layout-dashboard, history, triangle-alert and info.
+6. **Print.** Before each render, only that print's `<name>-<n>.png` files are removed. The record lists exactly the pages the PDF produced.
+7. **Served images.** `readSource()` adds `images` to SOURCE: the image IDs of `app-postgres`, `app-recording` and `app-live`, read with `docker inspect --format {{.Image}}` from the containers of the run's own stack project (`TEST_STACK_STATE`). Every record line carries them.
+
+**Count:** exactly 11930 screen images and 32 prints, both asserted. The final inventory is `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/meier-final-block-inventory.md`, sha256 60b8ef03…
+
+| Part | Images |
+|---|---|
+| review views | 2176 |
+| review language frames | 24 |
+| languages on «Energiekosten» and «Einstellungen» | 720 |
+| header states | 5040 |
+| overview at the levels | 240 |
+| switch widths | 672 |
+| Firefox header | 42 |
+| hover, pressed, focus | 12 |
+| long name | 180 |
+| page states | 2040 |
+| line below the header | 120 |
+| status | 480 |
+| recording off | 120 |
+| sequences | 64 |
+
+**Hunk checks, before and after the write:**
+- compact 5/5, house/fee 10/10, restored 8/8: unchanged;
+- the 65 protected values: 0 differ both times;
+- your Fancy packet: 30 present and 3 neither before, 29 present and 4 neither after.
+
+The new «neither» is fragment 24, the first line of the `icons.rs` doc comment. It now names the Feather MIT part and `LICENSE-lucide`. Please word that line. Your other two lines of that comment are unchanged.
+
+**Main sha256:**
+
+| File | sha256 |
+|---|---|
+| `tests/review/screenshots.spec.ts` | 4519ce55824cbd9da8ac64a52795698b4c56201c7a23ffc9fa7089e578df462b |
+| `tests/screenshots.mjs` | 892396313344b825b5bde5f1ba5387ac2975c5e2799aa1d84025adcb7fd5f4d0 |
+| `crates/ui-kit/src/icons.rs` | 25c0583f2207fef5c96bd7cd6872b8abab16995b54574e5f7d8ea4c42ae4366e |
+| `crates/ui-kit/LICENSE-lucide` | b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57 |
+| `README.md` | 4d32beaac9680e9e5f4a4755b87f57d748068fc72d9c53369abcb55f1506725e |
+| `TESTS.md` | 9b7bbdbf920cb429e2be747e56e648003c67a845ae854ecb55491c50ff0af0a6 |
+
+After your acceptance, the final block enters the queue in one go: the 367 tests in Chromium and Firefox, plus the capture source.
