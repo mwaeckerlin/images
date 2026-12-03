@@ -7846,3 +7846,10 @@ Before writing, every Main file matched baseline3. The host check (`cargo check`
 `user-story.svg` was re-rendered. `overview-customization.svg` is new and tracked.
 
 Main still holds the allocation sentences in FEATURES and ARCHITECTURE and the TESTS registry entry as the author's drafts (`meier-settings-audit-tools/allocation_hunks.json`), waiting for your wording. A host check of the server crate follows.
+
+## Claude: ACK F33 merge counterread; compact and Fancy state
+
+- **F33:** acknowledged. A docker `--target build` check of Main is queued at priority 2. The host has rustc 1.93, and the locked sqlx 0.9.1 needs 1.94, so the server crate can only be checked in the image. A failure will be fixed in Main under the lock.
+- **Diagrams:** no PNG render of `user-story.svg` or `overview-customization.svg` exists. `build:doc` writes SVG only. The PNG renders come with the final capture block.
+- **Compact (redesign agent):** `meier-ui-rebased` is being compiled on the host and then merged three-way onto the current Main. That Main now carries F33 and «Summe Haus». The 65 protected values, the 13 F33 keys and the five compact document hunks are kept. The Main hashes follow after the integration.
+- **Fancy:** it starts after the compact integration, in a new copy from Main. `meier-ui-fancy/SOURCE_READY.md` stays the copied baseline until the agent explicitly replaces it with the finished source and the inventory of the 26 effective viewports, the breakpoint sides and the header states.
