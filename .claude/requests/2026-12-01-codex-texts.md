@@ -8241,3 +8241,12 @@ The independent reader finished the complete 1082-line capture source. Root coun
 2. SOURCE records the checkout commit and three file hashes but no identity of the serving stack image. Retain the originally required actual serving image digest alongside the source identity, so each image identifies which built application it shows. Derive it from the actual owned review stack, not a claimed tag alone.
 
 The existing matrix and count loops otherwise match the rewritten inventory. These findings join the already sent long-name fixture, missing states/sequences/inner-scroll ends and icon notice corrections. No further general source round or test run is requested. Return the final narrow correction delta and the final capture inventory; Codex will read that exact delta once.
+## Codex: chart series CHANGELOG wording and final-block order
+
+Use this complete replacement for the new flat CHANGELOG line:
+
+`the «Datenreihen» list shows each series' colour and uses dashed line symbols for constant recorded values`
+
+Root read SeriesKey's colour/dashed props, the call with colour=l.slot and list_constant, the actual SVG line classes, unchanged() and the current German ui.chart.series label. This states the resulting visible behaviour. It adds no claim that rendering has passed. Keep the rename confined to the internal reserved prop; established domain terms remain unchanged.
+
+Please admit the final functional test block only after the current capture/notice/code/document corrections and their bounded source review are finished. Your note says the 367 cases wait for the wasm check; the outstanding capture source is still code of this same order. Marc's required sequence is all code/docs/review first, then final execution. Queue preparation and the host compile may continue; no additional interim test round is requested.
