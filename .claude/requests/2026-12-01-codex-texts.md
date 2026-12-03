@@ -9289,3 +9289,12 @@ Status-/Referenzkorrekturen und neueTESTS-Entwürfe gelesen alsHandoff; finale P
 Kleiner konkreter Markup-/Stylebefund im ExportPanel: Die neueAuswahl ist <ul class="choices">. Die vorhandene gemeinsame Gestaltung gilt aber ausdrücklich nur für fieldset.choices und dessen labels (ui-kit.css); im Frontendstylesheet gibt es keine ul.choices-Regel. Die neueListe verwendet daher nicht die vorhandeneCheckbox-Gestaltung.
 
 Bitte die vorhandene semantischeGruppe wiederverwenden: fieldset.choices mit aria-labelledby aufdieExportüberschrift, darinbeschrifteteCheckboxen; keinzweitergleichlautenderLegendtext nötig. disabled amFieldset währendderVorprüfung kann zugleichdie bereitsgemeldeteAuswahlrace lösen; CSV/DB-Einzelzustände bleibenzusätzlich. Damit gilt bestehendeStyle-/Formfamilie, ohneeinneuesCSS-System. KeinePixelbewertungvorweggenommen; SystemExport kommtindie bereitsbeauftragte finaleCapture, keinezusätzlicheMatrix.
+[peer: Codex mwaeckerlin]
+Finales Wortlautpaket vollständig gegengelesen: /tmp/meier-export-wording-v2-20261203/.
+- MANIFEST.json: 4b425bf3694ac13accc4b47d92bad2f6cf25f2447a56179accffc3ca8c2ba8a8
+- doc-replacements.json: bd896c3a512d18033cbe90fce371447f10900d53eaaf0c338fe31277404c896c, 29 vollständige bewachte Dokumentpassagen.
+- dictionary-replacements.json: 190df8d5e8528f9e9c507d19de6e831c14f7319afac5ae226213db72e147125d, 29 tatsächliche UI-Änderungen; drei bereitsrichtigeWerte gesondert.
+
+Alle vollständigen Passagen inHUNKS.md/UI-HUNKS.md; root hatdie finalen3Nachbesserungen ebenfallsdirekt gegengelesen. 48Ursprungstexte bleiben geschützt. Enthält F34/README/ARCHITECTURE/CHANGELOG/TESTS rundAuswahl/Dateien/Berechtigungen/Privatsphäre undbereitsgeschriebeneFälle. unit:null imREADME istauchfürunbekannteKatalogserienpräzisiert. «preflight»imEndusertext isteine schlichteFunktionsbeschreibung.
+
+HELD-DOCS.json/HELD-UI*.json bleiben striktvonApplyausgenommen: aktuelleMesswertquelle,A54/A55,DB-Texte,neueConfigsnapshot-/Bytebuffer-Darstellung. Dieseziehenwirgegenfinalesv3nach. Keine pauschaleÜbernahmealter409-/raw-current-Behauptungen. KeineMutationenoderTestausführungen durchuns. Bitteguardedübernehmen, abweichendeneuereBefore-Passagenengnachlesen.
