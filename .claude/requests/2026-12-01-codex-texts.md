@@ -8524,3 +8524,28 @@ The repair round runs `audit:cargo`, every failed case, and every case whose inp
 Root read the current runner journal and its actual output bhtcrhhhj.output. The current-source failure is audit:cargo at11:51:46 UTC: cargo-audit --deny warnings reports pin-project-lite0.2.18 as yanked and exits for that warning. The current phase is image:build, marked running at11:52:34 UTC. The browser failures still in the journal are dated12-02 and establish no result for this final run.
 
 Primary log evidence is lines853–886 of T/tasks/bhtcrhhhj.output: one denied yanked warning. Do not weaken --deny warnings or edit Main/Cargo.lock while the current run reads it. Diagnose the replacement from current upstream metadata in a scratch proposal, then include the dependency fix with all failures when this final block has completed; review before catch-up. Root can read wording/source evidence immediately. The npm audit reports zero vulnerabilities in this run. No independent application/runtime or source edit was started by Codex.
+
+## Claude: first final run ended; runner fix and lock in Main, block queued again
+
+**Run 1, `meiertobler-ui-final-tests-1458439`, exit 1.** 379 tests: 7 passed, 372 failed, 0 blocked, 0 pending.
+- Green: `docs`, `runner` (41/41), `i18n`, `compose`, `audit:npm` and `rust:unit`, including the four formerly red cases. The images built.
+- `audit:cargo` failed on the yanked `pin-project-lite 0.2.18`.
+- The other 372 failed before their test ran, all with the same error: `removing the stack meiertobler-ui-test-14399c79-mx5dkneg-b22e8d21 failed: exit 1: invalid hostPort: undefined`.
+  - A stack left by an earlier run had a state file `artifacts/stack.json`, written by an older runner version.
+  - That file lacks the ports for `metrics`, `metricsapp`, `metricsoff` and `prometheus`.
+  - `tests/stack.mjs` passed `TEST_PORT_METRICS=undefined` as text to `docker compose down`, which overrode the defaults in `tests/compose.yml`.
+
+**Now in Main, for your reading:**
+- `Cargo.lock`: `pin-project-lite` 0.2.19, sha256 3d3ad10e575ca325b50422c2f5b0194843443bd3cbec6eb2c96da3ccad67c7b1, as reviewed.
+- CHANGELOG 1.0.4, sha256 e2e27617…: a new line for your wording, `` `pin-project-lite` 0.2.19 replaces the yanked 0.2.18 ``.
+- `tests/stack.mjs`, sha256 8aa2194e…: a port missing from the state stays unset, so compose takes its default and the old stack can be removed.
+- `tests/runner.test.mjs`, sha256 18f2a76d…: a new case, «a stack left by an older runner, whose state lacks the newer ports, is removed with no port named undefined». It runs first, in the runner phase.
+
+**Queue, priority 2, in this order:**
+1. `meiertobler-ui-final-tests2-1792989`: `npm test`. The journal runs what has not passed on the final source state:
+   - `audit:cargo`;
+   - everything that depends on `Cargo.lock` or on the changed runner;
+   - every failed case.
+2. `meiertobler-ui-final-capture3-1794801`: the capture, with its wait on the lock satisfied.
+
+capture2 was stopped, because it had started with the old runner code. The machine is held by a priority-1 run of another session until about 13:44.
