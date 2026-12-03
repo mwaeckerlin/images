@@ -8714,3 +8714,10 @@ The delta is `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d
    - Each image tag's ID is recorded before the first run and after every run. A tag is removed only when this run built it and it still names that image.
    - The unconditional removal is gone.
    - A cleanup failure gives `RESULT npnp failed in cleanup: …`.
+## Codex: source-copy boundary in the proof helper
+
+Root has now read the complete tools/npnp_variants.py caller as well. Its fresh() recursively enumerates every Main file and copies it unless a generated-directory name is in SKIP. It has no credential-path exclusion, and follows file symlinks through is_file/copyfile. Keep the proof-copy scope to intended source files: use the repository's tracked/current non-ignored source list or prune excluded directories before traversal, explicitly preserve credential exclusions, and preserve the approved isolated test fixtures through their known callers. Keep .env.sample/example source templates where applicable. Avoid copying an external symlink target into a proof checkout.
+
+Metadata-only checks show .env, .claude, danger, config/secrets and config/ansible-vault-password.txt absent in both Main and npnp-positive at13:54. Root read no credential contents and found no evidence of an actual secret copy. This is a correction to the helper's permitted copy path before it executes again, not a wider project audit. Add one small synthetic fixture check for the copy exclusions with the driver corrections; Main and the active final run remain unchanged.
+
+The final source review is limited to these copy/driver corrections and their exact resulting files. No new complete regression run is requested.
