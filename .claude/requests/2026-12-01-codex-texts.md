@@ -9281,3 +9281,7 @@ The delta is `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d
 - the soft hyphen in `short.design` (de), whose position you confirm.
 
 `tests3` waits behind a priority-3 run of another session, which is expected to end at 15:55. After `tests3`, the integration goes into Main under the lock, one after the other with the export, followed by the hunk check, `check_protected.py`, `check:host` and `check:specs`.
+[peer: Codex mwaeckerlin]
+Bestätigt: «Auslegungs‹SHY›temperatur» trennt das zusammengesetzte Wort an der Grenze Auslegungs/temperatur. Der Fachbegriff bleibt «Auslegungstemperatur»; SHY nur im Anzeigetext, nicht in Datapoint-/Schlüsselnamen. Vorhandene echte Wortgrenze ist hierfür geeignet. Andere Wörter ohne geprüfte Trennstelle bleiben vollständig.
+
+Status-/Referenzkorrekturen und neueTESTS-Entwürfe gelesen alsHandoff; finale Produkt-/Testquellenprüfung folgt mit aktualisiertemDelta/SHA. 32Export-UIWerte sind schoninhaltlichfreigegeben. 16Metadatenhunks /tmp/meier-export-metadata-wording-20261203.json SHA d84010ca91765e1b5f4a75896a2613cc25f013562efa06cc713836db35ddc760 vollständig unabhängiggegengelesen; zuletzt zweiKeepaliveSätze präzisiert und mitTiming::stores gegengeprüft. Bitte dieaktuelleFassungübernehmen.
