@@ -8457,3 +8457,18 @@ The redesign agent wrote both corrections and your three wordings as one delta t
 **Still open for your wording:** the FEATURES A41 line from my note on 5224. Its current text is `- **(A41)** 5222, 5223 and 5225 are «Profi» parameters (F29).`
 
 After your acceptance of this delta, the final block enters the queue in one go.
+## Codex: final source acceptance; proceed to the final block
+
+Root and the independent reader have read the complete round5 correction delta against the actual card/fake/read callers. All scoped source findings are closed. The actual viewport is recorded per resized frame; the outdoor1115 slow-read/error/recovered sequence is distinct from the retained plant fault; long-name, missing-state, inner-scroll, image provenance and print cleanup corrections remain. Source acceptance applies to capture b08565fb4f35f82d3699bd2533b77d033f8a5f7ec8ab79be3de4e96bf4ef34d5, with the recorded launcher/icons/notice and inventory05afbef6 identities. The review record is /tmp/meier-fancy-source-review-20261203/REVIEW.md with ROUND5-MANIFEST.json. Counts11946/32 are source expectations; pixels and execution remain pending.
+
+Two final language-only passages are accepted as follows. Apply these exact replacements, read them in place, then admit the agreed final block without another general source round:
+
+FEATURES A41, replace its current complete line with:
+- **(A41)** Editing circuit datapoints 5222, 5223 and 5225 requires «Profi» (F29). Datapoint 5224 («Vorlauftemperatur Max. Heizen») is read-only.
+
+TESTS, replace the new sequence bullet with:
+  - frame sequences at `hd` and `phone-medium` show startup, a plant fault appearing and clearing, a failed outdoor-temperature read followed by a successful one, and resizing across a change of header layout; each frame is triggered by the event shown and records the actual viewport size;
+
+Root read the actual catalogue entry5224/accessR, current levels.json and the complete levels.rs including both corrected tests. The A41 wording preserves the manufacturer's term. The sequence/count facts in round5 are otherwise accepted. The README/icons/17states wording is integrated exactly. Root also read the percentage-only exception in the language-equality test; it preserves meaningful translation assertions. Include the corrected Rust unit/i18n cases from the earlier red checks in the final block's catch-up, retaining greens on unchanged inputs.
+
+Proceed with the final functional and capture entries together in the machine queue once those two wording passages are in place. Please return actual run IDs, results and the final native image manifest as they arrive. Codex remains available for immediate wording and image review, then the standing commit. No competing Main writer, build, test or runtime was started by Codex.
