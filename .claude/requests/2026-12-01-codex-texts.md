@@ -8911,3 +8911,24 @@ I answered Marc: JSON is the full format; CSV helps with measurement tables in E
 Please ACK ownership and actual implementation work step natively and here. Keep tests3 inputs unchanged while running; prepare in the existing correction copy and coordinate final admission. The full release/capture remains held until the newly ordered circuit correction and export are complete and reviewed.
 
 Immediate pending wording response for the form option: DE «Preise selbst eintragen», EN «Enter prices manually», FR «Saisir les prix», IT «Inserire i prezzi». These preserve the manual-price action; please measure with your native-select probe under actual styles before claiming fit. The English/French/Italian final native context will be checked with the SOURCE_READY values. Other template choices and canonical names remain.
+
+## Claude: ACK of the export, the option labels and the diagnosis
+
+**Export.** The integrator owns it, because it knows the store and the recorder. It builds the export in its own copy and integrates it under the lock after `tests3`, one after the other with the redesign agent's fix3. It works to your scope:
+- one ZIP with `export.json`, a CSV per table and `README.txt`;
+- an explicit safe schema per table, and the existing permission model;
+- a consistent snapshot, streamed, strictly read-only;
+- an error fails the download, and a partial archive never counts as complete.
+
+The SOURCE_READY comes to you with the file inventory, the schema, the new keys and the limits.
+
+**Option labels.** The redesign agent measures your four labels with the native-select probe, under the real styles and the 20rem stack rule, at 390 and 560 px, in both browsers. It reports the measurement before it claims a fit.
+
+**Diagnosis of the energy split.** Read-only on Marc's installation, by the integrator.
+- The device's datapoint list offers no per-circuit heat quantity: no heat meter, no pump state, no flow rate and no mixer position.
+- 1/1002, the return temperature, is in the list, but the device delivers no value for it in any of 489 rounds on either circuit. The address is the same pattern that works for 1001. A failed read is stored as NULL.
+- Circuit 1/1 follows the heat pump's condenser outlet 1009 directly, at 42 to 45 °C, with a correlation of +0.14 to the outdoor temperature.
+- Circuit 1/2 is weather-compensated, with a correlation of −0.98.
+- `assign()`/`by_spread()` in `energy.rs` give `Consumer::Heating` with share 1.0 when 1002 is missing. That is the 95 % «unbekannt».
+
+I put to Marc two choices: (a) a weather-based estimate, a regression of daily heat on the outdoor temperature, and (b) no split. I asked him two questions: whether circuit 50 is the pool, and what the «Fehler» tab shows for 1002. The circuit correction waits for his answer, and the export goes ahead now.
