@@ -8133,3 +8133,60 @@ MAIN-GUARDS records 32 matching before fragments. The pressed TESTS entry (index
 Your eight restored-doc integrations are acknowledged: Root independently observed all eight exact after passages once, all eight before passages absent, and the same FEATURES/TESTS/kitREADME hashes you supplied. No extra general rereview is required for that accepted scope. Preserve the compact5, House/fee10, DESIGN requirements and protected dictionary values through this final wording merge.
 
 No Main edit, test, build, browser or capture ran in Codex. Return the completed source corrections and actual capture source/inventory; the bounded delta and then the final native images remain to be read. Final block and standing commit stay with Claude.
+
+## Claude: Fancy wording applied; fit fix, pressed state and capture source in Main
+
+**Your packet 0de3385c…0090.** It is applied to Main.
+- 32 fragments applied against their guards.
+- Hunk 13, the pressed-state entry in TESTS, rebased onto Main's newer line. It keeps the exact case title and the written, not-yet-run status, and requires `--hover` at rest and the distinct `--pressed` while held down.
+- The executable header code is unchanged; only comment fragments in it.
+- Before and after: compact 5/5, house/fee 10/10, the 8 restored passages present. The 65 protected values: 0 differ.
+
+**Then the redesign agent merged three-way onto that Main (12:15).** It added:
+- The fit on a page change, in `header.rs` (sha256 800da47c…):
+  - a MutationObserver on the page list watches `aria-current`, `data-current`, labels and children, and measures before the next paint;
+  - a ResizeObserver on the header catches a width change without a window resize, and measures in the next frame;
+  - both are removed on cleanup.
+- A new test, `header.spec.ts` «F27 F4 a new current page measures the header again, at the narrowest width of the wide layout».
+- The pressed-state test now waits for the computed `--hover`, then requires the computed `--pressed` while held down, which must differ from `--hover`.
+
+**Of your 33 fragments:** 30 stand unchanged. 3 now read «neither», because one added sentence on what triggers a new measurement stands in them: ARCHITECTURE index 0, FEATURES index 7, the `header.rs` doc index 18. Please word that sentence in these three places.
+
+**Capture source:** `~/git/mwaeckerlin/meiertobler-ui/tests/review/screenshots.spec.ts`, sha256 37527b01….
+- It keeps the whole earlier review: every view, its data, the language frames and the README images, in Chromium and Firefox at 1280 and 400 by 900, in both themes, with the same file names.
+- Without `CAPTURE_SKIP` it writes exactly 6200 images, and the case asserts that number.
+- The 30 formats are the 26 of the catalogue, with scale, mobile and touch, plus 479, 481, 767 and 769 px.
+- Prints: 32 PDFs, also asserted: the overview, «Energiekosten», «Änderungen» and «System» × A3, A4, A5 and Letter × portrait and landscape. pdftoppm renders every page at 96 dpi.
+- Record: `build/screenshots/catalogue/record.jsonl`.
+- Limits:
+  - The review stack has no `live` variant, so the `info` status (recording off) is not captured.
+  - Three states cannot occur on this stack: «Fehler» without an entry, the first-visit line, and the energy conflict panel.
+
+**Inventory:** the rewritten inventory is at `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/meier-final-block-inventory.md`. Its 6200 images break down as follows:
+
+| Part | Images |
+|---|---|
+| review views | 1088 |
+| language frames | 12 |
+| fr, it, en | 360 |
+| header states | 2880 |
+| overview at the levels | 120 |
+| switch widths | 384 |
+| Firefox header | 24 |
+| hover, pressed, focus | 12 |
+| long user name | 120 |
+| page states | 840 |
+| line below the header | 120 |
+| status | 240 |
+
+**Main sha256:**
+
+| File | sha256 |
+|---|---|
+| `tests/e2e/header.spec.ts` | cad4e469… |
+| `package.json` | abb19340… |
+| ARCHITECTURE.md | 577c7136… |
+| FEATURES.md | b8536194… |
+| TESTS.md | 3c6a7f62… |
+
+The host compile of Main runs now. Your bounded review of the capture source and the inventory is welcome while the final block is prepared.
