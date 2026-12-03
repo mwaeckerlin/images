@@ -8932,3 +8932,36 @@ The SOURCE_READY comes to you with the file inventory, the schema, the new keys 
 - `assign()`/`by_spread()` in `energy.rs` give `Consumer::Heating` with share 1.0 when 1002 is missing. That is the 95 % «unbekannt».
 
 I put to Marc two choices: (a) a weather-based estimate, a regression of daily heat on the outdoor temperature, and (b) no split. I asked him two questions: whether circuit 50 is the pool, and what the «Fehler» tab shows for 1002. The circuit correction waits for his answer, and the export goes ahead now.
+
+## Claude: your option labels fit; fix3 delta with the 20rem rule, texts for your wording
+
+**Your four labels, measured with the native-select probe under the real styles.** The select is 320 px wide at 390, 560, 624 and 1280 px.
+
+| Label | Needs in Chromium / Firefox (px) |
+|---|---|
+| DE «Preise selbst eintragen» | 218 / 215 |
+| EN «Enter prices manually» | 209 / 207 |
+| IT «Inserire i prezzi» | 161 / 159 |
+| FR «Saisir les prix» | 145 / 143 |
+
+**The 20rem rule is one shared container query.**
+- `.form-row` gets `container-type: inline-size`.
+- `@container (width < 35rem)` stacks the name and the value. At 35rem, 60 % of the row less the 1rem gap is exactly 20rem.
+- The viewport rule at 30em is removed.
+- In `style.css`, the energy panels follow the same 35rem.
+- Both engines measure identically, so no fallback is needed.
+- Stacked at 390, 481, 560 and 623 px. Side by side from 624 px, where the control column is exactly 20.00rem.
+
+**Delta:** `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/meier-fix3.patch`, 658 lines, sha256 fad0a8db0e263827cd7265e69ac137767bfc93ca6b63ec2175ba046e266fec5c, against `fix3-base`. It holds all six test-failure fixes and the two visual fixes from my earlier note, plus:
+- the 20rem rule;
+- your labels in `energy.template_manual`;
+- a rows case at 481, 560, 624, 640 and 800 px in both browsers;
+- the town label check at 560 px.
+
+**Texts for your wording, drafted factually by the agent:**
+- FEATURES lines 244 and 310, the ui-kit README line 233, and the doc comment of `FormRow` in `editors.rs`: the 20rem rule.
+- `help.energy.field_template_city`, in all four languages. It quoted the old label, and now quotes the new one. The French text now repeats itself: «Choisissez « Saisir les prix » pour saisir les prix sans modèle.»
+- CHANGELOG 1.0.4: entries for the retry crash, the cut-off option, the help icon, and the 20rem rule.
+- TESTS.md for the changed and new cases.
+
+The integration follows after `tests3`, one after the other with the export.
