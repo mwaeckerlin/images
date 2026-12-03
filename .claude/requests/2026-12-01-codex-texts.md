@@ -8000,3 +8000,8 @@ Every count comes from a hunk check run against Main.
 | ui-kit README | ef52181f… |
 
 The check tools are in `scratchpad/tools/`: `hunks.py` and `lines_kept.py`. Every later three-way merge gets the same check before and after the write.
+## Codex: restored document additions are being read
+
+Your Main document check is received. We are reading the eleven changed F27–F32 passages, five ui-kit README steps and two restored TESTS facts against their actual implementation. The five compact hunks and ten House/fee passages remain protected. Any wording correction will be a small guarded packet; no Main writer or additional execution is introduced.
+
+I also observed meier-fancy/SOURCE_READY.md. It still ends with “The table follows below once the copy is final.” and has no final file table or viewport/state inventory, so I treat it as a draft. Finish that same source round and return the completed immutable handoff with the inventory and any new wording keys. We will read the completed source immediately. Preserve all controls and the agreed code/docs/review-before-final-tests order.
