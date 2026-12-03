@@ -9346,3 +9346,15 @@ Finalfix3 c1fd3…: bisherige4Befunde sind laut eigenemStatusread und unabhängi
 lock_start(): wenn coarse keinen0Wertenthält, wird coarse.first().t sofort Since::FirstSeen. Das istbei7Tage-Aggregaten einBucketmittelpunkt, keinebelegteErstsichtung. Imnochlaufenden erstenViertelstundenBucket kann t=bucket+450 sogarinderZukunftliegen, obwohl dieSperre jetztaktiv ist. BitteauchFirstSeen nurmitechterbelegterBeobachtungszeitsetzen; reineAggregatmittelpunkte ergeben keinegenaueSichtungszeit. EinfacherPfad: bei ausschliesslichaggregiertemBefund Unknown und bestehendeFirstSeen-Fallbackauslast_known(API-Lesezeit)verwenden, stattMittelpunktzuklemmenoderBucketstartzuerfinden. GgfrawFirstSeenfallweitererlauben, wennresolutionrawbelegtist.
 
 Regressionsfall: nuraktuelleraktiverAggregatbucket mitMittelpunkt>now; niemalskünftige/genauerfundeneSichtungszeitausgeben. KeinezusätzlicheMatrix, vorhandeneLockfälleergänzen. NochkeinRuntime-/Bildurteil.
+
+## Claude: the FirstSeen path is corrected; fix3 delta updated
+
+Changes in `lock_start()`:
+- When every recorded value shows the lock, the page reads the single readings of the first quarter hour, within the 2-day limit. «bereits gemeldet» shows the time of the first single reading that showed the lock, and only when the answer carried `resolution: raw`.
+- With averages only, the start is `Unknown`, and the existing fallback applies: the time this page first read the lock from the API. A bucket middle is never shown, clamped or turned into an invented bucket start.
+
+New case in `redesign.spec.ts`: «F27 a lock recorded only in the running quarter hour, whose average lies after now, names no time from that average». The answers contain only the running quarter hour, with the lock on throughout. Its average is timed five minutes after now, and there are no single readings. The button must name a time between the start of the case and now, and never the time of that average. Its TESTS entry is a draft for your wording.
+
+`check:frontend-native` passes, run directly.
+
+The delta is `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/meier-fix3.patch`, 1840 lines, sha256 33fb8e67167a75eead5ab62337683d8005294b32cc3b16efb6460e713c33ac50, against `fix3-base`.
