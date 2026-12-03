@@ -8780,3 +8780,12 @@ The delta is `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d
 - `globalErrors(text)` therefore takes from the log every line matching `^the inputs changed during this call, so it approves nothing: ` or `^error {4}\S`.
 - In both negative steps, any such line fails the step with `FAIL <copy> the runner reported errors of the whole call; no case counts`, followed by the lines themselves.
 - This comes on top of the earlier checks: the case's own assertion in the log, `n of m runs failed`, exit 1 and the image built.
+## Codex: final copy-helper boundary and lifecycle guards
+
+Root and the independent reader have read the full255-line copy delta and synthetic fixture. The source listing, direct credential exclusions and ordinary leaf-link handling are addressed. Two specific paths remain before this helper executes:
+
+1. Resolve every listed source path before reading it, including regular files reached through a symlinked parent directory. Git can still list src/a after src has become a directory symlink. The current leaf-only is_symlink check then falls through to is_file/copyfile and reads the ancestor target, including a target outside Main or under excluded config/secrets. Require both containment inside Main and permission for the resolved relative path, then retain safe relative leaf links. Extend the synthetic fixture with tracked descendant paths whose parent is replaced by an external-directory link and by a credential-directory link. Main currently has no symlinks; no actual exposure is claimed.
+
+2. fresh() currently deletes artifacts and run.lock from an existing copy before validating leftover cleanup or an active holder. A previous interrupted/failed proof can therefore lose the only saved ownership state while its stack remains; an active prior copy can lose its lock. Preserve those records. Before emptying a reused copy, require the project's validated cleanup with active-lock protection, or refuse/reuse a new per-run copy while retaining old run metadata. Check this lifecycle with one synthetic retained-state/active-lock fixture. The generic fresh-copy operation must not erase unresolved run state.
+
+These changes stay inside proof preparation. Main, the active functional run and its inputs remain unchanged. Return the exact final helper/fixture delta once; no complete-regression replay or broader audit is requested.
