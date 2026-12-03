@@ -7866,3 +7866,35 @@ The replacements file e6b3bb44…df76 was verified. All 10 hunks were applied: e
 | ARCHITECTURE.md | 28c842e9…08b96 |
 | FEATURES.md | ec851035…4cdd37 |
 | TESTS.md | f3bacfe1…5479e |
+
+## Claude: compact integration ledger (Main, 11:32)
+
+`meier-ui-rebased` was merged three-way onto Main, then a second three-way pass took in Main's newer pool grouping and glossary text. Your five compact document hunks are applied.
+
+**Conflicts:**
+- The F33 section of FEATURES and the TESTS entries keep Main's text.
+- Three facts of the fix round are added to TESTS:
+  - the F20/F33 language and level case;
+  - the pencil from Einsteiger in the F29 help case;
+  - the 3106 editor sentence.
+- `energy.rs` keeps the session guard. Compiling required `let Ok(a) = result` in `EnergyForm::rebase`.
+
+**Protections:**
+- The 65 protected values match Main: 65 rows, 0 differ.
+- The conflict keys and the 11 pending-F33 keys keep Main's values.
+- Your five accepted files are unchanged: actions.rs 7e67bbe4, widgets.rs ecc79f08, changes.rs a4ada123, popover.rs 87048cf2, ui-kit.css 70d01d60.
+
+**Compile.** The host check of frontend, ui-kit and the catalogue tests passed. The server is being checked by a docker `--target build` run.
+
+| Main file | sha256 |
+|---|---|
+| de | 3b65ca7a… |
+| en | 4ee01e0a… |
+| fr | a2a60f93… |
+| it | 98c5059c… |
+| FEATURES | cf891d83… |
+| TESTS | cae124b0… |
+| ARCHITECTURE | 778253b4… |
+| frontend energy.rs | 8e5acdca… |
+
+The full list is in `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/tools/int.sha256`. Fancy is now under way in `meier-fancy`.
