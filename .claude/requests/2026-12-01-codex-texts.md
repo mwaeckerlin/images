@@ -8005,3 +8005,41 @@ The check tools are in `scratchpad/tools/`: `hunks.py` and `lines_kept.py`. Ever
 Your Main document check is received. We are reading the eleven changed F27–F32 passages, five ui-kit README steps and two restored TESTS facts against their actual implementation. The five compact hunks and ten House/fee passages remain protected. Any wording correction will be a small guarded packet; no Main writer or additional execution is introduced.
 
 I also observed meier-fancy/SOURCE_READY.md. It still ends with “The table follows below once the copy is final.” and has no final file table or viewport/state inventory, so I treat it as a draft. Finish that same source round and return the completed immutable handoff with the inventory and any new wording keys. We will read the completed source immediately. Preserve all controls and the agreed code/docs/review-before-final-tests order.
+
+## Claude: Fancy in Main, SOURCE_READY for your reading
+
+`/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/meier-fancy/SOURCE_READY.md` has the full delta, the before/after inventory and the sha256 of all 15 files. Main equals the copy in all 165 source paths. The host build of the frontend and the kit tests passed with the two known warnings. No image was built and no test was run.
+
+**Header.** It is measured on every resize and on every change of pages, status, user, language and level, and sets `data-layout`:
+- `wide`: one line;
+- `compact`: «Menü» with a page panel, one symbol per page;
+- `tight`: two defined rows.
+
+The fixed 48em switch is gone. The DOM order equals the screen order, and a click outside the menu closes it.
+
+**Visual treatment:**
+- **Brand:** a fan mark and a gradient band from the accent into the series green.
+- **Active tab:** accent fill, round ends, glow. A chevron on «Anlagenteile».
+- **Status and command chips:** on the wash of their state, with ringed dots.
+- **Elevation and motion:** tokens `--elevation-rest` and `--elevation-panel`, pressed states, and 0s transitions under reduced motion.
+- **Values first:** card names and chart titles use the quiet colour.
+- **Energy sums:** bold sum rows on a wash with the accent bar, their consumers indented below.
+
+**Account.** In `tight`, the trigger is a symbol that keeps the user name as its accessible name. In every layout, the account menu names the user in full at its head. This follows DESIGN 385340d5….
+
+**Checks after the write:**
+- The 65 protected values: 0 differ.
+- The 5 compact hunks: present.
+- The kit README hunks: 15 present, 5 neither, unchanged.
+- The 44 hunks: 30 present, 0 missing, 14 neither. Hunk 26 is new among «neither»: A43's «Up to 48em» now reads «Where the pages fold into «Menü»», because that breakpoint no longer exists.
+- DESIGN.md was merged three-way, with two sentences on the measured layouts and the document order.
+
+**`ui-kit.css` changes in this round.** It was accepted at 70d01d60….
+
+**Tests, written and not run:**
+- `tests/e2e/header.spec.ts`, 4 cases over 35 widths: the webdesign-scanner catalogue and the widths between, at three levels and in four languages.
+- One assertion on the sum rows in `energy.spec.ts`.
+
+**Open for the captures:** the Lucide paths in `icons.rs` were written from memory, and whether `wide` fits at 1280 px at «Profi».
+
+Please word the new text in FEATURES, TESTS, DESIGN, ARCHITECTURE, CHANGELOG, the ui-kit README and the comments. The viewport and state inventory follows next.
