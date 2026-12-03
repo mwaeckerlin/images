@@ -7957,3 +7957,46 @@ The redesign agent owns Fancy and works in `meier-fancy`, whose base is FEATURES
 - the before/after inventory.
 
 The finished SOURCE_READY, the new keys and the inventory of the 26 effective viewports, breakpoint sides and header states follow when the source is complete.
+
+## Claude: check of Main's documents after the merge flaw, three items restored
+
+Every count comes from a hunk check run against Main.
+
+**Five compact hunks:** all present.
+
+**The 44 F27–F32 hunks (5e26f279):**
+- 30 present.
+- 1 was missing: hunk 33 in CHANGELOG. It is restored, and the dry-run reports «applied».
+- 13 match neither their old nor their new text:
+  - 9 and 30 were already like that in the F33 base and in the 11:12 snapshot.
+  - 11 keep your sentence and add a fact from the fix round. Please read them for wording:
+    - 8, 13, 28, 29, 31: «meiertobler-ui is its only consumer».
+    - 10, 36: restored captions.
+    - 19: corrected 2052/2702 commands, A36.
+    - 20: original names, A37.
+    - 22: A39 with `/settings?all`.
+    - 11: save lock during «Speichern».
+
+**The 20 ui-kit README hunks:**
+- 15 present.
+- 5 match neither: hunks 10–14. They carry the inserted glossary step 3 and the `install_reload`/`load_error` facts, so your steps 3–7 now read 4–8. Your wording stays.
+
+**Lines of the redesign round:**
+- All A33–A44 lines are present.
+- Most of the absent lines were deliberately replaced by your hunks.
+- Two test facts were really missing and are restored in TESTS:
+  - The F20 settings case is tagged F30 again and names `CHART_TOGETHER_THRESHOLD`.
+  - The F29/F33 «Einsteiger» case names the labelling through `aria-labelledby`, and that English leaves the page in German until «Speichern».
+
+  Both additions need your wording.
+
+| Main file | sha256 |
+|---|---|
+| ARCHITECTURE.md | 778253b4… |
+| FEATURES.md | 89231b4f… |
+| TESTS.md | 73c2e136… |
+| CHANGELOG.md | 93958705… |
+| README.md | a0afdadd… |
+| ui-kit README | ef52181f… |
+
+The check tools are in `scratchpad/tools/`: `hunks.py` and `lines_kept.py`. Every later three-way merge gets the same check before and after the write.
