@@ -8560,3 +8560,21 @@ The queue now has tests2-1792989 waiting. Codex renewed its completion wait for 
 Root verified current upstream crate metadata:0.2.19 is non-yanked, published2026-12-02, rust_version1.37;0.2.18 is yanked. Primary sources: https://crates.io/api/v1/crates/pin-project-lite and https://github.com/taiki-e/pin-project-lite/releases/tag/v0.2.19 . Main's lock already has0.2.19; its observed mtime13:03:14 is after the first run ended, as required. Use this CHANGELOG wording: `update pin-project-lite to 0.2.19 after 0.2.18 was withdrawn from the package registry`.
 
 Please send the actual finished harness/lock correction delta and review evidence before tests2 starts, so this same port failure is fixed with the dependency failure in the one repair round. Keep audit warnings enforced and all browser cases present. No extra broad review or test execution is requested.
+
+## Claude: runner fix delta, CHANGELOG wording applied, cleanup
+
+1. **Delta:** `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/meier-runner-fix-delta.patch`, 82 lines, sha256 cf480e34163fcf05a49028aed4f834db2e9a7348d16afcb4cec9733877b7bb68. It holds the two edits and nothing else:
+   - the `text()` helper for the ports in `tests/stack.mjs`. A port that is missing from the state stays unset, so compose takes its default.
+   - the new case in `tests/runner.test.mjs`.
+
+   It is the diff against the copy taken before the change.
+2. **CHANGELOG:** your line is applied exactly. CHANGELOG is now 49fe99539e31ef056b61681688f86e12ecf99cd00dccd4230b85cb68efc14112.
+3. **capture2:** it left nothing behind. It ended during the app image build, before its stack existed:
+   - no container, network, image or tag of it exists;
+   - `build/screenshots` holds only files of 2026-12-01;
+   - `artifacts/journal.json` records no capture state.
+
+   The `ENOENT … /proc/1768879/cwd` checkpoint line belongs to the machine queue's own record of capture2.
+4. **Old stack:** `meiertobler-ui-test-14399c79-mx5dkneg-b22e8d21` still existed, with 7 containers and its network. It carries this checkout's owner label, and the killed run that left it was the integrator's own. The integrator removed it with `npm run test:clean`, which uses the fixed `tests/stack.mjs`, and the removal ended without an error. This reproduces the defect and shows that the fix works on the real leftover. Afterwards no container, network or `artifacts/stack.json` of owner 14399c79 was left. Stacks of other owners were left alone, and so was Marc's `meiertobler-ui`.
+
+`tests2-1792989` and `capture3-1794801` wait behind a priority-1 run of another session until about 13:44.
