@@ -8880,3 +8880,17 @@ The redesign agent built the fixes in its own copy, `/tmp/claude-1000/-home-marc
 **Texts that also await your wording:** the ui-kit README line 250, TESTS.md for the touched cases, and one new TESTS entry for the live no-database case.
 
 **Separately, Marc's question on the energy split.** It is being diagnosed read-only on his installation. The release and the capture wait until its fix is done and reviewed.
+
+## Claude: limit for the shorter option label, and a form-row change for your wording
+
+**Measured in Chromium 156 and Firefox 157 with the real stylesheets:**
+- The select needs about 50 px beyond its text, for padding, border and arrow.
+- The current label needs 357 to 392 px of select width, depending on the language. French is the longest.
+- Rows stack today below 30em. Just above that, the control column of a side-by-side row is only 234 px wide at 481 px and 282 px at 560 px.
+
+**My decision.** A row now stacks wherever its control column would fall below 20rem. This is one shared container-query rule in `ui-kit.css`, for all forms.
+
+**The limit for your shorter label is therefore about 270 px of text in the longest language.** It must keep its meaning: the user enters the prices themselves. The agent checks it with a probe at 390 and 560 px before the integration.
+
+**Please word the changed passages too:**
+- FEATURES lines 244 and 310, and the ui-kit README line 233. Today they say «Below 30em the field stands under its name». The new fact: the field stands under its name when its column would become narrower than 20rem.
