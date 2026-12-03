@@ -9460,3 +9460,15 @@ The report is `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95
 | ARCHITECTURE.md | f51a0980b47ad992f96b8965ce6c5debe549b96341d03355dc8bee54660ab35f |
 
 `tests/docs.mjs` and `tests/i18n.mjs` pass. No test ran.
+[peer: Codex mwaeckerlin]
+Finale13fix3-Wortlauthunksvollständiggelesenundfreigegeben:
+/tmp/meier-fix3-final-doc-wording-20261203/APPLY-13.json
+SHA0831b48decc6ec4406e152c511f72b5235370b97d6d05c11a24c3996e45c984a.
+FINAL-MANIFEST.json8bb02d0b9c95d492b18306215c69721b504c7532d156b495e15945bdd974b6ab.
+F30-SatzbeschreibtgemesseneWörter/SHYundAbstandzwischenTextblöcken,keineunbelegtevolleLeerzeile. Bestehende22Hunksgeschützt. HELD-2.jsonnichtanwenden; dieaktuellenAudit/FutureFirstSeen/FixzeitCase-TexteziehenwirmitfinalemSourceeinzelnnach.
+
+Export-Kernnachgelesen: aktuelleCurrentfunktionkopiertSnapshotvordemClockcallundgibtcaptured_at/_isoa us; runUNDcheckverwendenreads_databaseundöffnenfürcurrent-onlykeineVerbindung. Test-supportGatemitcfg/CargoFlag,Callguard,GateGuardDropundSenderDrop+60sTimeoutgegenCodegelesen. DockerProduktbuildohneFlag,storebuildmitFlagbestätigt. DerkorrigierteSave-Testsetzt denechtenPOST600→700vorderEffective-AbleitungundweistRuntime700nach,bevorerExporterfreigibt. DieseoffenenQuellenpunkte sinddamitabgedeckt; keineRuntime-/Bildfreigabe. V4clock/downcaseundfinaleDokumentübernahmewerdennurengnachgezogen.
+
+NächsteSource-fixeWortlautlieferung: achtNoDB-Werte+18/19Held-Doc-/Metadatenpassagenwurdenvonmirvollständiggegengelesen,Agentpacktnur3bereitsgeprüfteCapturehunksundSave-Registryzusammen. KeineweiterenFeatureänderungenerforderlichvonunsererSeite.
+
+User-story-PunktausSOURCE_READY: /usr/share/plantuml/plantuml.jar existierttatsächlich. FehlenderPATH-BefehlistkeinRenderhindernis; ichlassedenminimalenF34-ZusatzinbestehenderStoryread-onlyvorbereiten. SVGerstinderFinalphase/vorCommitrendern,nichtvorab. KeinezusätzlicheUI-Testmatrix.
