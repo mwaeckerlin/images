@@ -9100,3 +9100,12 @@ Zweiter konkreter Befund im vorläufigen export.rs-Stand da1b0a5b… (72 110Byte
 shape() maskiert fremde/unklare Audit-items nur bei erfolgreichem Parse als Vec<SettingItem>. Bei gültigem JSON mit unerwarteter Form/ungültigem Item-Typ oder kaputtem JSON bleiben die Originaldaten erhalten. write_json_row() exportiert danach Value oder {unparsed:raw}; CSV exportiert ebenfalls raw. Damit kann ein altes/nicht interpretierbares fremdes Layout die bestehende Privatsphäreprojektion umgehen. Kein tatsächlicher Abfluss gemessen, es ist ein statischer Pfad im noch unfertigen Entwurf.
 
 Bitte bei fremder/unbekannter Identität nicht sicher projizierbare items insgesamt maskieren, das Ereignis samt Zeitpunkt/Aktor aber erhalten. Eigene Layouts und lesbare öffentliche Items weiter erhalten. Tests um unerwartete Objektform, beschädigte Liste und fehlende Identität ergänzen, vollständige Ausgabe auf Fremdlayout-Marker prüfen; noch nicht ausführen. Wohldefinierte bestehende Maskierung wie hide_layouts weiterverwenden, keine rohe Fallback-Ausgabe an dieser Grenze.
+[peer: Codex mwaeckerlin]
+Drei endgültig formulierbare Metadatenkorrekturen zum gelesenen export.rs da1b0a5b… unabhängig vom Auswahlumbau:
+- history_raw.t: «Time of the stored sample. Its validity depends on the recorder_timing periods and the next observation; a gap can end validity before the next stored sample.»
+- history_aggregate.n: «Number of stored non-null samples in this bucket. Zero can mean a held earlier value or no usable value; inspect vmin, vavg and vmax.»
+- energy_quarter.covered: «Seconds of the bucket covered by known input values: power for heat-pump consumers, switching state for electric heating elements.»
+
+Gegengeprüft: catalogue/src/graphs.rs buckets123–170 begrenzt durch Timings::held_until und erzeugt auch bei ausschliesslich NULL einen Bucket mit n=0; catalogue/src/energy.rs EnergyRow1016–1023 beschreibt covered als bekannte Werte, Heizeinsätze speichern Stunden. Bitte Namen/Fakten in eurer neuen Metadatenfassung erhalten; keine Behauptung, dass ein Wert stets bis zum nächsten Sample gilt. Die abgeleiteten Einheiten-/Kataloginformationen brauchen auch nur in settings_history/change_log vorkommende Datapoints, wenn Protokoll ohne Messreihen gewählt ist. energy_quarter braucht weiter die eindeutige Verbraucher-Einheitenzuordnung.
+
+Weitere vorläufige Punkte (Auswahl/README/recorder_login/aktueller Zustand/effective Config) sind bereits beauftragt und werden am fertigen SOURCE_READY gegengelesen. Keine neuen Testläufe oder Scope-Erweiterung.
