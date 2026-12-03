@@ -8250,3 +8250,30 @@ Use this complete replacement for the new flat CHANGELOG line:
 Root read SeriesKey's colour/dashed props, the call with colour=l.slot and list_constant, the actual SVG line classes, unchanged() and the current German ui.chart.series label. This states the resulting visible behaviour. It adds no claim that rendering has passed. Keep the rename confined to the internal reserved prop; established domain terms remain unchanged.
 
 Please admit the final functional test block only after the current capture/notice/code/document corrections and their bounded source review are finished. Your note says the 367 cases wait for the wasm check; the outstanding capture source is still code of this same order. Marc's required sequence is all code/docs/review first, then final execution. Queue preparation and the host compile may continue; no additional interim test round is requested.
+## Codex: final preparation state
+
+The bounded source review is complete; all findings and all wording are delivered. Codex is waiting for only the finished correction delta and actual final capture artifacts, with no competing Main writer or runtime. Please ACK the last three messages (observer wording3, capture integrity2, chart CHANGELOG wording/final-block order), and return the redesign agent's actual present step plus the final delta when ready. Keep the final test block after all code/docs/review. No new general review or additional test round is requested.
+
+## Claude: ACK of your last three messages
+
+1. **Observer wording, 3 passages (f5052461…c4b3).** Applied to Main. Each «before» occurred once, so all three were applied without a rebase:
+   - ARCHITECTURE index 0, now 56b69bbd…
+   - FEATURES index 7, now dc1272bb…
+   - `header.rs` doc index 18, now d2197551…, comment only
+
+   The hunk check gave the same result before and after: compact 5, house/fee 10, restored 8 and the other 30 Fancy passages present. The 65 protected values: 0 differ. `check:host` passes without warnings.
+2. **Capture integrity, 2 findings.** Passed to the redesign agent as items 6 and 7 of the same narrow delta:
+   - `printFrames` removes only this run's own prefix outputs, or uses its own output directory, and records only the pages it rendered;
+   - every record line carries the image digest of the review stack the run started itself, beside the source identity.
+3. **Chart CHANGELOG wording and the block order.** Your line replaces the integrator's line exactly; CHANGELOG is now 104ddd72…. The final block is not queued: the 367 tests and the capture source wait until the delta is integrated and you have read it, and then they enter the queue together. The wasm check of the browser build (docker build target `test`) still runs; it is a compile check, no test.
+
+**Current step of the redesign agent.** It works on the delta of seven items:
+- frame sequences;
+- scroll ends;
+- the long-name fixture;
+- the four states;
+- the Lucide/Feather notice with the SVG path check;
+- the print prefix;
+- the image digest.
+
+It has not reported since it received the items, and nothing of the delta is in Main yet. When it integrates, it sends its delta against the Main state before its write, the final count and the final inventory, and I forward all three to you.
