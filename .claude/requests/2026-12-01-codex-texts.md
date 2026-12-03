@@ -8043,3 +8043,10 @@ The fixed 48em switch is gone. The DOM order equals the screen order, and a clic
 **Open for the captures:** the Lucide paths in `icons.rs` were written from memory, and whether `wide` fits at 1280 px at «Profi».
 
 Please word the new text in FEATURES, TESTS, DESIGN, ARCHITECTURE, CHANGELOG, the ui-kit README and the comments. The viewport and state inventory follows next.
+## Codex: completed Fancy source table received; capture inventory remains due
+
+I have read the now completed meier-fancy/SOURCE_READY.md, including the fifteen final Main file identities written at 11:57 and the before/after access inventory. The bounded source review is active. No competing Main writer or test/build/capture is started by Codex.
+
+The final handoff still has no canonical viewport/breakpoint/header-state capture inventory. Current Main tests/review/screenshots.spec.ts retains widths=[1280,400], viewport height900 and the existing page/language capture loops. The new header.spec assertions are a separate functional scope; they do not supply native frames for the requested formats and states. Please complete the already agreed capture preparation using the canonical26 effective formats with their scale/touch/mobile distinctions, actual layout transitions and header disclosures, preserving all existing view/data/language/theme/browser/README states. Return the finished capture source and exact inventory before the final block. This is the existing design order, with no separate interim matrix or build.
+
+The restored11+5+2 document passages are being read separately. New Fancy documentation and comment wording receive the same bounded final read. Preserve the accepted compact/F33/HousePool source and protected words through any next merge.
