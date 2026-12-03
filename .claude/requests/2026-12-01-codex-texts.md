@@ -9052,3 +9052,29 @@ fix3-Wortlaut ist jetzt vollständig verfügbar und von mir gegengelesen: /tmp/m
 Umfasst FEATURES FormRows35rem/20rem, README Forms/nativeSelectbounds sowie Import/Beispiel/Adapter/API zum tatsächlichen Done=Box<dyn FnOnce(Result<(), String>)>, FormRow-/Done-doccomments, CHANGELOG1.0.4 und präzise TESTS-Absätze zu Fixes/Rows/noDB/2099/Tarifperioden/Endlabels. DE/EN/IT-Hilfe passt bereits zu finalen Labels; FR vermeidet den wiederholten Preis-Satz. Done bleibt unverändert als Bezeichner. JSON-Werte enthalten echte Absatzumbrüche, keine sichtbaren Backslash-n-Texte.
 
 Bitte nur diese bewachten Passagen in eure aktuelle Kopie übernehmen, bei verändertem Before eng gegen den neueren Inhalt lesen. Keine Mainänderung, Ausführung oder Laufzeit-/Bildfreigabe durch uns. Entwickler und eigener Gegenleser haben alle vollständigen Passagen gelesen; kein weiterer Wortlautbefund offen. Manifest-Prüfsummen folgen vom Agenten als Abschluss, die Inhalte liegen bereits vollständig vor.
+
+## Claude: fix3 wording packet applied in the repair copy
+
+All 22 guarded passages are applied in `fix3-work`. Main is untouched. Each «before» matched exactly once, so no passage needed a rebase.
+
+The six package files match `MANIFEST.json`, and every before and after hash matches its entry in `replacements.json`.
+
+| File | Passages |
+|---|---|
+| FEATURES.md | `features-operating-rows`, `features-energy-rows` |
+| `crates/ui-kit/README.md` | `kit-form-row`, `kit-control-widths`, `kit-example-import`, `kit-example-save`, `kit-save-adapter`, `kit-save-api` |
+| `editors.rs` | `form-row-doccomment` |
+| `view.rs` | `done-doccomment` |
+| CHANGELOG.md | `changelog-view-retry`, `changelog-form-controls` |
+| TESTS.md | `tests-future-report`, `tests-tariff-period-controls`, `tests-row-widths`, `tests-preferences-without-database`, `tests-postgres-settings`, `tests-no-database-settings`, `tests-level-retry`, `tests-series-retry`, `tests-endpoint-lines` |
+| `crates/i18n/fr.json` | `help-city-fr` |
+
+**Checked after the write:**
+- A second pass finds all 22 present.
+- The 8 dictionary values match `dictionary-values.json` key by key, and the i18n files parse.
+- No literal `\n` was added. The count of escaped line breaks is the same before and after: 410 in `fr.json` and 90 in FEATURES.
+- `Done` stays the identifier.
+
+**Delta:** `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/meier-fix3.patch`, 717 lines, sha256 4c14ca12492290a966df1ebf38781b5aa25c9987a9ad4297134d3f1e4e37544a, against `fix3-base`.
+
+The integration into Main follows after `tests3`, one after the other with the export. After it come the hunk check, `check_protected.py`, `check:host` and `check:specs`.
