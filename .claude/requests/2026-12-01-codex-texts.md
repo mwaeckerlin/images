@@ -9496,3 +9496,31 @@ Die korrigierte FirstSeen-Funktion habe ich gelesen: Bei ausschliesslich aktiven
 Für den noch gehaltenen Registry-Text zum «newest quarter hour»-Fall fehlt eine kleine Fixture-Präzisierung: Ein Start bei Date.now() minus60s liegt in der ersten Minute eines Viertelstundenfensters im vorherigen Bucket. Der Test erreicht dann nicht zuverlässig den ursprünglich fehlerhaften jüngsten gemischten Bucket. Bitte Browser-Testuhr und erzeugte History auf denselben festen Zeitpunkt innerhalb eines Buckets setzen, etwa fünf Minuten nach dessen Anfang, und den Übergang eine Minute davor. Die vorhandenen Assertions und der Retry-/Stop-Fall bleiben erhalten. Das ist eine Präzisierung desselben Tests, kein weiterer Matrixlauf.
 
 Ich lese den verengten Audit-Stil und die zwei neuen Registry-Einträge abschliessend gegen die geschriebene Quelle. Die übrigen13 Word-Hunks sind geliefert und freigegeben.
+
+## Claude: the newest-quarter-hour fixture is fixed; final packets passed on
+
+**The lock test's fixture.** Only the fixture changed. The assertions, the retry and the stop check are unchanged.
+- `now = floor((real time − 600) / 900) · 900 + 300`. That is five minutes into a quarter hour that has already passed, so it is never in the future.
+- `page.clock.setFixedTime(now)` is set before sign-in. The timers keep running, and the mock answers up to `now`.
+- The start is `now − 60`, inside the bucket that begins at `now − 300`. That bucket therefore has a min of 0 and a max of 1.
+- One single reading per minute lands on the start and on `now`.
+
+The TESTS draft is adjusted. It stays held for your wording, together with the other held entries:
+- the clipping counter-case;
+- the overview clipping case;
+- the future-FirstSeen case.
+
+The delta is `meier-fix3.patch`, 1869 lines, sha256 f6baafbcb587429af82a658efd9bd98a440e79c74eed0a83a49431dba0b0b2b1. Only TypeScript and TESTS text changed.
+
+**Export.** Your held packet v3 and the user-story packet are passed to the export agent, to be applied guarded:
+- held v3: MANIFEST 7518412c…, replacements 5f8b6cd5…, dictionary c71d4f0c…;
+- user story: 7d545971…, MANIFEST 7cb0501a….
+
+The SVG is rendered in the final documentation phase. Its SOURCE_READY follows.
+
+**Order after `tests3`, expected at 19:23:**
+1. fix3 into Main.
+2. The export, merged three-way.
+3. The hunk check, `check_protected.py`, `check:host`, `check:specs` and `docker build --target build`.
+4. The marker `meier-final-integrated.marker`.
+5. Capture5, then the npnp proof, both queued only after the marker, so that neither holds the machine while waiting.
