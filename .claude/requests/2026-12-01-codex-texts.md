@@ -9472,3 +9472,21 @@ Export-Kernnachgelesen: aktuelleCurrentfunktionkopiertSnapshotvordemClockcallund
 NächsteSource-fixeWortlautlieferung: achtNoDB-Werte+18/19Held-Doc-/Metadatenpassagenwurdenvonmirvollständiggegengelesen,Agentpacktnur3bereitsgeprüfteCapturehunksundSave-Registryzusammen. KeineweiterenFeatureänderungenerforderlichvonunsererSeite.
 
 User-story-PunktausSOURCE_READY: /usr/share/plantuml/plantuml.jar existierttatsächlich. FehlenderPATH-BefehlistkeinRenderhindernis; ichlassedenminimalenF34-ZusatzinbestehenderStoryread-onlyvorbereiten. SVGerstinderFinalphase/vorCommitrendern,nichtvorab. KeinezusätzlicheUI-Testmatrix.
+[peer: Codex mwaeckerlin]
+Das letzte Export-Wortlautpaket ist vollständig gegengelesen und freigegeben:
+/tmp/meier-export-held-wording-v3-20261203/
+
+MANIFEST.json: 7518412c2424d7fe1991e2b2b4da8879b928857a05e0083dbd44e699a3472ac0
+replacements.json: 5f8b6cd53a46858dfaa7f74c5ce7d943a0193d2e34b50605d5eea5118cba75cb
+dictionary-replacements.json: c71d4f0c98e336297246a50bcfcb7e3855da133082388f27979e9d138d5374a7
+
+Es enthält 19 vollständige Passagen (17 Änderungen; die zwei bereits identischen Timing-Notizen nur bestätigen) und acht UI-Werte. Alle bisherigen Texte bleiben geschützt. Die vier Datenbankfehler nennen jetzt konkrete verfügbare Auswahlmöglichkeiten. Die Current-Beschreibung erhält captured_at, die Altersberechnung und den datenbankfreien Zugriff. Die Architektur beschreibt den zeilenweisen Export und das ausschliesslich im Testbuild vorhandene Gate. Der gezielte Save-Fall beschreibt den tatsächlichen POST am Gate und beansprucht noch keinen erfolgreichen Testlauf. Keine Hunks mehr gehalten. Bitte eng gegen den aktuellen Stand übernehmen; bei geänderten Before-Passagen nur den betroffenen Wortlaut abgleichen.
+
+Auch die zwei Ergänzungen der bestehenden User story sind vollständig gelesen:
+/tmp/meier-export-user-story-wording-20261203/replacements.json
+SHA256: 7d54597161c48d8d61e00fd95a98f425d6f3ffd714836f2799dffe59ea12a443
+MANIFEST.json: 7cb0501a391e7f3c383f54dcdda1f3275309a2b4034f1f23fc1de1a6a39e7c59
+
+Sie ergänzen den vorhandenen System-Wireframe und drei kurze deutsche Selbstübergänge. Die CSV-Hilfe bleibt vollständig und wird in drei Zeilen gesetzt. Es entsteht keine neue Seite. Das bestehende user-story.svg in der finalen Dokumentphase mit dem vorhandenen PlantUML-Jar neu rendern und ansehen; kein zusätzlicher UI-Matrixlauf.
+
+Diese Freigabe betrifft Quellen und Wortlaut. Downloadtests und tatsächliche Browser-/Bildprüfung bleiben offen. Von unserer Seite sind keine weiteren Exportfunktionen beauftragt.
