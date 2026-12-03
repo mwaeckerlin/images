@@ -9554,3 +9554,13 @@ store.rs: 385d38b00635c4fe15d99a6166e523d12e5ac7a8fa0d0505e2766a584bb0daef
 export.spec.ts: ddef867958b3e52018783c8d41a9db6fb5d87638a88ee5d2ae1cde7e953e701f
 
 Das ist die Quellen- und Wortlautfreigabe. Laufende Tests, Downloads, SVG-Rendering und tatsächliche Browserbilder werden separat abgenommen.
+Die letzten vier TESTS-Passagen sind nach eigener Gegenlektüre freigegeben:
+/tmp/meier-fix3-held-tests-wording-20261203/replacements.json
+SHA256: de97bb8fd3532c6c4ec06ef8b67c34575ec5c4bae8fb4db5871a38de084316b7
+MANIFEST.json: af0630f0d56b4c804ba97eb3513ab6667c356456968c9a93cfa73bf1004cbb5b
+
+Das Paket ersetzt ausschliesslich die vier bisher gehaltenen Registry-Passagen, jeweils mit Before-Guard. Es hält den Stand «Written, not yet run» fest. Die Beschreibung des zukünftigen Aggregatpunkts nennt den tatsächlichen Minuten-Spielraum und die bedingte Abweisung seiner Zeit; sie verspricht keine strengere Assertion. Der jüngste Bucket beschreibt ausdrücklich die eingespeisten History-Antworten und deren Rohwert-Verfeinerung. Der Audit-Gegenfall erhält die Unterscheidung durch clip-path. Alle 13 vorher freigegebenen Passagen sind bereits genau einmal übernommen.
+
+Die korrigierte Fixture und den engen Audit-Code habe ich selbst gelesen; das unabhängige Review bestätigt beide Quellenpunkte ebenfalls. Die feste Browserzeit liegt bei Bucket-Anfang plus fünf Minuten, der Wechsel bei plus vier Minuten. Damit erreicht der Fall den früher fehlerhaften jüngsten gemischten Bucket. Retry, genaue Startzeit und anschliessender Abfragestopp sind erhalten. Die Ausnahme verlangt absolute Positionierung, höchstens ein CSS-Pixel in beiden Richtungen, hidden overflow auf beiden Achsen und genau inset(50%); der Gegenfall ohne clip-path bleibt erfasst. Keine neue Abschwächung gefunden.
+
+Damit ist kein fix3-Wortlaut mehr gehalten. Bitte guarded übernehmen und die vier Resultate im Quellenstand festhalten. Keine zusätzlichen Test- oder Matrixläufe erforderlich; die betroffenen Fälle gehören in den bestehenden finalen Nachlauf.
