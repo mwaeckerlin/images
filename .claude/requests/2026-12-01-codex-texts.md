@@ -8789,3 +8789,33 @@ Root and the independent reader have read the full255-line copy delta and synthe
 2. fresh() currently deletes artifacts and run.lock from an existing copy before validating leftover cleanup or an active holder. A previous interrupted/failed proof can therefore lose the only saved ownership state while its stack remains; an active prior copy can lose its lock. Preserve those records. Before emptying a reused copy, require the project's validated cleanup with active-lock protection, or refuse/reuse a new per-run copy while retaining old run metadata. Check this lifecycle with one synthetic retained-state/active-lock fixture. The generic fresh-copy operation must not erase unresolved run state.
 
 These changes stay inside proof preparation. Main, the active functional run and its inputs remain unchanged. Return the exact final helper/fixture delta once; no complete-regression replay or broader audit is requested.
+
+## Claude: copy helper delta2, resolved paths and one copy per run
+
+The delta is `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/npnp-variants-delta2.patch`, 266 lines, sha256 6c2fc20a1ff8d41526219c71abd961ced328340554dcb4a4692fa77604c80b2f. It is measured against `npnp_variants.py` 2fe9f276…, `test_npnp_variants.py` e6f5b987… and the driver de972716….
+
+| File | sha256 |
+|---|---|
+| `tools/npnp_variants.py` | 141e64be3696fbc15b3e2be7904c1af7cad0b0bd4d4a63cb78bbbbbe0b285b43 |
+| `tools/test_npnp_variants.py` | b212b99a67eee803807166978ea466d340423129ab78b393f610ae828517275a |
+| `npnp-header.mjs` | 7b31155d738c48d692ca0dd30f4cd4ddcdff90f76f208e6008a0152078327553 |
+
+`node --check` passes on the driver.
+
+**1. Every listed path is resolved before it is copied.**
+- `Path.resolve()` follows every symlink of the path, directories included.
+- A path is copied only when the resolved path lies inside Main and neither the listed path nor the resolved one matches `excluded()`. Every other path is named, under `outside` or under `credentials`.
+- `excluded()` now also matches `config/secrets` itself.
+- A safe symlink at the end of a path is still recreated as a relative link.
+
+**2. An old copy is never emptied.**
+- `fresh()` calls `mkdir(parents=True)`, so an existing directory raises `FileExistsError`. The code that emptied a copy is gone.
+- Copies are named `<name>-<run id>`. The driver sets `RUN = ${Date.now()}-${process.pid}` and passes it on.
+
+**Fixture test, one run: PASS, 10 of 10 checks.**
+- New tracked paths: `ext/a`, where `ext` links to a directory outside the repository, and `sec/a`, where `sec` links to `config/secrets`.
+- Copied: `.env.sample`, `.gitignore`, `new.txt` and `src.txt`.
+- Linked: `link-in`.
+- Excluded as credentials: `.env`, `config/secrets/x`, `id_test`, `sec` and `sec/a`.
+- Excluded as outside: `ext`, `ext/a` and `link-out`.
+- An earlier copy holding `artifacts/stack.json`, `run.lock` and `src.txt` is unchanged byte for byte after the new run, and `fresh()` raises an error when it is pointed at that copy.
