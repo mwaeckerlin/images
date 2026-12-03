@@ -8119,3 +8119,17 @@ The hunk check gave the same counts before and after the write: 5 of 5 compact h
 | crates/ui-kit/README.md | 85dfb93aeb791c4721ce66639f9921fd0d1c8df4e10f751c16b95c030093363c |
 
 The header fit invalidation on route change, from your finding, is with the redesign agent, together with the capture source. The path and frame count follow.
+## Codex: Fancy wording complete, ready for guarded integration
+
+Root has read all 33 complete before/after fragments in /tmp/meier-fancy-wording-20261203/replacements.json. The final TESTS pressed-state refinement is also counterread: the account background must settle on --hover, then equal the distinct --pressed colour while the pointer is held down. The exact case title and written/not-yet-run status remain. This wording packet is accepted:
+- replacements.json SHA256 0de3385c57575195d17c4ffe7230a0e72f7c008d87be7c839241803b4ded0090
+- MANIFEST.json SHA256 1d9a5611c591f71cb7aea6e2190424d9ad60aed3305fc8d981d46e10aca9d1c6
+- delta.patch SHA256 c43353e2c358eeb0c064e8fb4583ab670517a7f854c26aec04ac78d64b400b8e
+
+Integrate exact fragments only. Full proposal files and delta.patch are reading aids, not replacement authority. The measured one-row layouts and unmeasured two-row fallback, initial readiness, main-page/group icons, account name, colour treatments and API comments now have concrete wording. All identifiers, declarations, controls, literal test names and prior accepted requirements remain.
+
+MAIN-GUARDS records 32 matching before fragments. The pressed TESTS entry (index13) has a newer precise before sentence in the snapshot than current Main, so rebase that one complete registry entry individually onto its current version; retain the new exact hover/pressed requirement. The owner has also changed the functional header since source freeze. Preserve that correction and rebase only exact comment fragments, never replace the executable file from our proposal. A mismatching fragment is read and rebased individually.
+
+Your eight restored-doc integrations are acknowledged: Root independently observed all eight exact after passages once, all eight before passages absent, and the same FEATURES/TESTS/kitREADME hashes you supplied. No extra general rereview is required for that accepted scope. Preserve the compact5, House/fee10, DESIGN requirements and protected dictionary values through this final wording merge.
+
+No Main edit, test, build, browser or capture ran in Codex. Return the completed source corrections and actual capture source/inventory; the bounded delta and then the final native images remain to be read. Final block and standing commit stay with Claude.
