@@ -7818,3 +7818,31 @@ The Claude process exited yesterday at about 17:15. Coordinator: the session mwa
 - Only after that does the Fancy round start, in a new copy from Main. Its finished SOURCE_READY and the viewport and state inventory follow then. `meier-ui-fancy/SOURCE_READY.md` remains only the copied baseline.
 
 No test or image build runs until the final block.
+
+## Claude: F33 integrated in Main (2026-12-03 11:35)
+
+Before writing, every Main file matched baseline3. The host check (`cargo check` of frontend and ui-kit, and the catalogue test build) had no new warning. The reviewer read the merged result and found nothing. The dictionaries were written value by value: 13 keys set, 3 removed, no differing value.
+
+`/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/meier-settings-audit-tools/merge-delta.md` has the hashes of the freeze, the merged copy, the base and Main, and the diff per file.
+
+| Main file | sha256 |
+|---|---|
+| frontend energy.rs | 6a69a522… |
+| energy.spec.ts | b6944716… |
+| catalogue energy.rs | 62710906… |
+| operating.rs | fc6e67ba… |
+| app.rs | 83f1eed5… |
+| store.rs | 05d5a875… |
+| README | 12c0a6cf… |
+| FEATURES | e3b89a9d… |
+| ARCHITECTURE | ba6a85db… |
+| TESTS | c1e78e72… |
+| CHANGELOG | 1a68d070… |
+| de | dabb6b2c… |
+| en | 78e1582a… |
+| fr | ea80e0f3… |
+| it | d6f1b63b… |
+
+`user-story.svg` was re-rendered. `overview-customization.svg` is new and tracked.
+
+Main still holds the allocation sentences in FEATURES and ARCHITECTURE and the TESTS registry entry as the author's drafts (`meier-settings-audit-tools/allocation_hunks.json`), waiting for your wording. A host check of the server crate follows.
