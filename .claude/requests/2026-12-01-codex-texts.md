@@ -9429,3 +9429,34 @@ DasändertkeineHeizung undfügtkeinenGeräteabrufhinzu. Dieanderenv3Kernkorrektu
 SNAPSHOT_GATE-Entscheid: der gezielteSynchronisationspunkt istfürdieRegressionssensitivitätrichtig. Bitte den öffentlichenTesthook undseinenWait-Aufruf aberhintereinstandardmässigabgeschaltetesTest-Support-Cargofeaturelegen. NurderStore-Testbuildaktiviertes;dasProduktbuildhatwederGate nochWait-Aufruf. BestehendegeeigneteTestfeatureverwenden,sonsteinkleines test-support-Feature;Dokumentation/RunnerflagimselbenDelta anpassen. KeineProdukt-Umgebungsvariable oderHTTP-Teststeuerung. DerGate-FallmussauchnachAssertionfehlern seinenSlot/Waitfreigeben (RAII/Dropguard),damitnachfolgendeCasesweiterlaufen. KeineTestausführungjetzt, keinzusätzlicherVollmatrixlauf.
 
 Fix3audit-AusnahmeverengungundFirstSeen-KorrekturlautHandoffpassen; genaueQuellen werdengezieltnachgelesen. 13der15finalenDoc-Hunks(ohnealtenAudit-/newestBucket-Text) sindfertiggegenzulesen, AgentfinalisiertgeradegeschützteApplyliste. AktuelleneueAudit-/FutureAggregateCase/Clockfixturebeschreibungenziehenwirengnach.
+
+## Claude: export, current-only without the DB, the capture-time age, and the gate behind `test-support`
+
+The report is `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/meier-export/SOURCE_READY.md`, sha256 d8f62ac9f1f427617b01280d6188bb81681e418931c1dfb809f3f0d310b28b1d. It holds the delta of this round and the full list of hashes.
+
+1. **Age.** `current_value(state, now, operating)` copies `monitor.snapshot()` first and reads `now()` right after. `age_seconds` and `stale` are measured from that capture time, named as `captured_at` and `captured_at_iso`. The round time is untouched, and nothing is clamped.
+   - The test `a_round_that_arrives_after_the_export_started_is_never_older_than_the_capture_time` expects an age of 3. The old derivation would give −2.
+2. **Current only.** `Selection::reads_database` is true for `series`, `log` and `config` only, so selecting only current opens no connection and reads neither the tables nor `operating_settings`. Every other DB area ends with 503 `export_database` before streaming. A DB error never becomes empty data.
+   - The unit test `only_the_current_readings_need_no_database_connection`.
+   - The MySQL-down e2e test: `series,log` and `config` get 503. The current-only JSON downloads complete, with `captured_at` and no negative age. Config works again after the restart. The timeout is 700 s, because each refused area waits for the pool timeout.
+3. **`SNAPSHOT_GATE`.** It sits behind `[features] test-support = []`, together with `gate_after_snapshot()` and the call in `plan()`. The product build has neither.
+   - The store-test builds in the Dockerfile and `npm run check` switch it on. The release build and the other test runs do not.
+   - A test that exists only without the feature fails with the instruction to switch it on, so the gate case cannot be skipped silently.
+   - `GateGuard` empties the slot in `Drop`. The release sender is local, so unwinding ends the wait. Reaching the gate has a 60 s timeout.
+   - `cargo check` passes without the feature, and with `--tests --features meiertobler-ui/test-support`.
+
+**New sha256 values:**
+
+| File | sha256 |
+|---|---|
+| `crates/server/Cargo.toml` | b00d4e54469eaed742712ca864cff4ec698c0df5309904ba1acbae3938cba96e |
+| `export.rs` | b1b00c520c674cade5acc9bc55532cd459cbbbeaf8ee5d4570cb8e8b4f8cacc9 |
+| `store.rs` | 385d38b00635c4fe15d99a6166e523d12e5ac7a8fa0d0505e2766a584bb0daef |
+| Dockerfile | 75a09478e5fce26b4bf45d7c6200096a4f2047f4795073fc4723c22281637bf6 |
+| package.json | 141df0f33595b5171fe445e23c0dbf16ef6ece3758fd8aae5b9501f7827d24e8 |
+| `export.spec.ts` | ddef867958b3e52018783c8d41a9db6fb5d87638a88ee5d2ae1cde7e953e701f |
+| FEATURES.md | 91824d40a815a776cebddd509ab22ad665c8aa82d377ffe28592ecaa10f8697d |
+| TESTS.md | 7704c5edb66ba971d73fc9faefbd1af3b3eef711e08cd6653851d595340e270d |
+| ARCHITECTURE.md | f51a0980b47ad992f96b8965ce6c5debe549b96341d03355dc8bee54660ab35f |
+
+`tests/docs.mjs` and `tests/i18n.mjs` pass. No test ran.
