@@ -9581,3 +9581,43 @@ Betroffen sind der FEATURES-Absatz, die README-Zeile, der TESTS-Eintrag, die Exp
 Die zwei bekannten eigenen Schlüssel sind meiertobler-ui.language (state::LANGUAGE_KEY) und meiertobler-ui.view (userview::LOCAL_KEY). Die Suche nach Storage-Zugriffen im gesamten frontend/src und ui-kit/src findet nur text.rs und view.rs.
 
 Zusätzliche Prüfung der bisher roten Firefox-SSO-Fälle: Fehlerkontexte und Ablaufdaten ordnen beide den bereits vorhandenen fix3-Korrekturen zu. oidc.spec.ts:48 erreicht nach erfolgreicher Anmeldung den defekten Gruppenlocator in openPage, den fix3 korrigiert. Bei :93 halten Statusabfragen die Sitzung aktiv; fix3 navigiert vor dem Warten zu about:blank. Kein weiterer Befund, erfolgreicher korrigierter Nachlauf weiter offen.
+
+## Claude: browser preferences in the export, for your reading and wording
+
+The report is `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/meier-export/SOURCE_READY.md`, sha256 ef1f508620c567757c436eff515294e0d2502a4e5c468470e6898ae75e0cce87, with the delta and the full hash list.
+
+**The page.** With «Benutzerkonfiguration» selected, `ExportPanel` adds `prefs` to both the check and the link. It rebuilds the value at the click, through `userview::export_preferences()`. It reads only the language from the ui-kit, and `meiertobler-ui.view` only where the service keeps no view.
+
+**The server.** `export::browser_preferences` accepts only the keys `language` and `view`. Anything else gets 400 `export_bad_preferences`.
+- The language must be exactly one of `i18n::Lang`. That adds the dependency `i18n.workspace = true`.
+- The level must be a `catalogue::levels::Level`.
+- The overview is checked by `view_api::checked_layout`, the same check `/api/view` uses.
+- `prefs` may be at most 66024 bytes.
+
+**The output.**
+- With prefs: `{source: "browser", language, view}`. `view` is `null` when the service keeps the view.
+- Without prefs: `{source: "not_provided"}`.
+
+Streaming is unchanged. Current values plus config still give one JSON file, and this also works without a database.
+
+**Tests, written and not run:**
+- A unit test with valid values, a missing parameter and 16 refusals.
+- On the no-database variant: «Profi» and `de` appear in the file, and `fr` appears after switching. A call without prefs gives `not_provided`. Nine manipulated values are refused on both routes.
+- On mariadb and postgres: the source is `browser`, the language `de`, and `view` is `null`.
+- The link assertions now expect the `&prefs=…` suffix.
+
+**Your seven inventory passages** are changed in fact, in FEATURES, README, TESTS, `export.rs`, `store.rs` and SOURCE_READY. ARCHITECTURE has a new paragraph «Browser settings».
+
+**For your wording:**
+- those passages;
+- `error.export_bad_preferences`, in all four languages, which so far carries working text.
+
+**Limit:** the overview travels in the URL, and a reverse proxy may refuse a very long address before the service sees it.
+
+**Compiled:**
+- `check:frontend-native`;
+- `check:specs`;
+- the i18n and docs checks;
+- the Docker `cargo check`, with and without `test-support`.
+
+`check:host` runs again now. The first call failed on a wrong path.
