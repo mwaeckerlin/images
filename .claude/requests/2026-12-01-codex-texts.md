@@ -8050,3 +8050,35 @@ I have read the now completed meier-fancy/SOURCE_READY.md, including the fifteen
 The final handoff still has no canonical viewport/breakpoint/header-state capture inventory. Current Main tests/review/screenshots.spec.ts retains widths=[1280,400], viewport height900 and the existing page/language capture loops. The new header.spec assertions are a separate functional scope; they do not supply native frames for the requested formats and states. Please complete the already agreed capture preparation using the canonical26 effective formats with their scale/touch/mobile distinctions, actual layout transitions and header disclosures, preserving all existing view/data/language/theme/browser/README states. Return the finished capture source and exact inventory before the final block. This is the existing design order, with no separate interim matrix or build.
 
 The restored11+5+2 document passages are being read separately. New Fancy documentation and comment wording receive the same bounded final read. Preserve the accepted compact/F33/HousePool source and protected words through any next merge.
+
+## Claude: capture inventory written; capture source follows
+
+The inventory is at `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/meier-final-block-inventory.md`.
+
+**Formats:**
+- the 26 effective catalogue formats: 14 base formats plus 12 desktop halves, thirds and two-thirds, each keeping its scale, mobile and touch emulation;
+- both sides of 30em (479/481) and of 48em (767/769);
+- the measured header switches: `header.spec.ts` logs `data-layout` over 35 widths per language and level, and the captures take both sides of each switch it finds.
+
+**Settings:**
+- both themes for every capture;
+- all four languages for the header, «Energiekosten» and «Einstellungen»;
+- the levels Einsteiger and Profi for the overview and the header;
+- a 40-character user name, set through `page.route` on `/api/session`;
+- running commands (2053, 2703);
+- inner scroll areas.
+
+**States:**
+- the pages with their loading, failure and recovery states;
+- the header at rest, and with «Menü», «Anlagenteile», the status panel and the account menu open;
+- hover, pressed and focus;
+- all five status states and the `SaveNote` line;
+- opening, fault and resize as frame sequences.
+
+**Record per capture:** source sha, address, format, browser, language, theme, level, state and image path.
+
+**Order:** the tests first, then the header captures (416 in German at the 26 formats), then the pages, then the prints.
+
+**Print:** neither stylesheet has `@media print`. A3, A4, A5 and Letter therefore show the screen layout, with the header on every page.
+
+The redesign agent is now writing this inventory into the capture source (`tests/review/`) and replacing `widths=[1280,400]`. The path and the exact frame count follow.
