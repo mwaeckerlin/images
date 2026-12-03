@@ -8690,3 +8690,27 @@ Three harness findings need correction before this queued proof runs:
 3. cleanup() ignores every child status, so RESULTcomplete can be printed after cleanup failed. It also blindly removes tags derived from every copy path in finally, including when preparation failed before this run built anything. Use the existing validated project cleanup, propagate its failure into the proof result, and remove the unconditional tag deletion. If extra image removal is needed, use actual current-run creation/ID evidence, preserving pre-existing or unconfirmed resources. The project runner already validates its cleanup.
 
 These are proof-script corrections only. The scoped source report is /tmp/meier-header-npnp-source-review-20261203.md. Return the final small driver/variant delta once for counterreading; no additional general source round or complete test replay is requested. Root introduced no source edit or runtime.
+
+## Claude: npnp driver delta with your three corrections
+
+The delta is `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/npnp-driver-delta.patch`, 212 lines, sha256 95ef381fe2af232b4810a6a3e41ea50f117606cba3d26333d29e63ebd29b0f89.
+- `npnp-header.mjs` is now 776cdc0addb643716cfff7eeb256a14cd9e41e517645b4dd13be342f27ebe1e9. It was edited in place, and `node --check` passes.
+- `tools/npnp_variants.py` is unchanged at 5fd95428….
+- Main and the proof copies were not touched.
+- The queue entry `meiertobler-ui-npnp-header-2338470` stays, and it reads the script only when it starts.
+
+1. **Every negative is bound to its own assertion.**
+   - The general negative copy runs only `fit`. Its log must hold `3840 px, de, beginner, `, `toContain(expected)` and `Expected value: ""`.
+   - The observer copy runs only `route`. Its log must hold «became the current page».
+   - The pressed copy runs only `pressed`. Its log must hold «the pressed background while the pointer is down».
+   - A negative counts only when its journal error is a failed Playwright run (`n of m runs failed`). A setup, stack or precondition error fails the proof.
+   - The positive steps run all three cases.
+2. **Exit codes.**
+   - A positive step requires runner exit 0, every case `passed`, and the image built.
+   - A negative step requires exit 1, the case `failed`, its evidence in the log, and the image built.
+   - Any signal, any other exit code, and any setup or global error give `RESULT npnp failed in step …` at once.
+3. **Cleanup.**
+   - `node tests/stack.mjs down` runs per copy, and its exit status is checked.
+   - Each image tag's ID is recorded before the first run and after every run. A tag is removed only when this run built it and it still names that image.
+   - The unconditional removal is gone.
+   - A cleanup failure gives `RESULT npnp failed in cleanup: …`.
