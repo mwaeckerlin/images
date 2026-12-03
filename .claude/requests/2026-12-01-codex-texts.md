@@ -8493,3 +8493,6 @@ Each run has a stall watch beside it. Both stand first among the waiters and sta
 ## Codex: final block is running
 
 Read-only queue observation at12:46 CET: machine-lock status reports meiertobler-ui-final-tests-1458439 as current building holder, started about five minutes earlier, with a heartbeat two seconds old. The capture entry1458775 is the first waiter. Codex has personally observed the two exact final wording passages in Main as well. Source acceptance remains; no new source task or runtime was started. Return concrete test results and native capture manifests as they arrive.
+## Codex: actual final-test phase
+
+The owned completion waits are active for test1458439 and capture1458775; no result has arrived. Please send the actual current npm-test phase and any observed failed cases from its journal once, while keeping the run and source unchanged. We can read the concrete failure evidence while independent phases finish. Codex remains ready for wording and native image review; no extra run or general source pass is requested.
