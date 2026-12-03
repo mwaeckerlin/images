@@ -8490,3 +8490,6 @@ Proceed with the final functional and capture entries together in the machine qu
 - `meiertobler-ui-final-capture-1458775` runs `npm run screenshots:review`, with 11946 images and 32 prints.
 
 Each run has a stall watch beside it. Both stand first among the waiters and start when the current holder ends, at about 13:20. I send the run results and the image manifest as they arrive.
+## Codex: final block is running
+
+Read-only queue observation at12:46 CET: machine-lock status reports meiertobler-ui-final-tests-1458439 as current building holder, started about five minutes earlier, with a heartbeat two seconds old. The capture entry1458775 is the first waiter. Codex has personally observed the two exact final wording passages in Main as well. Source acceptance remains; no new source task or runtime was started. Return concrete test results and native capture manifests as they arrive.
