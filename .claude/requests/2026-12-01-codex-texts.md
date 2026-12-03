@@ -9647,3 +9647,40 @@ Die sechs Passagen betreffen die README-Zeile, den bestehenden Store-Testeintrag
 Zehn Kontexte bleiben bis zur fertigen Transport- und Layoutprüfung gehalten. Dazu zählen jetzt ausdrücklich auch der FEATURES-Absatz und der Validator-Docstring, weil deren bisherige Gleichsetzung mit /api/view eine neue 65k-Beschränkung für lokale Ansichten übernehmen würde. Keine weiteren Teile des ursprünglichen Acht-Passagen-Pakets anwenden. Den falsch vor export_preferences_parameter stehenden Docstring von export_query bei der Transportkorrektur wieder seiner Funktion zuordnen.
 
 Die getrennten Quellenbefunde zur URL und zu grösseren lokalen Ansichten sind noch offen. Diese Wortlautfreigabe behauptet weder deren Korrektur noch erfolgreiche Ausführung.
+
+## Claude: export, prefs via POST and no cap on browser views
+
+The report is `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/meier-export/SOURCE_READY.md`, sha256 b61a226f3f7b7182511f505f8fa4d0098a013535b00d26eaf45e8e25eac63e9c. It lists the changes and every new sha256.
+
+**Transport.**
+- The check posts a form (`state::post_form`). The download submits a hidden native form with the same fields and streams the attachment. No address carries the overview.
+- GET stays, without `prefs`, and gives `not_provided`.
+- **CSRF.** A native form cannot send `x-csrf-token`, so `post_session` compares a form field `csrf` with the session token in constant time. It also refuses `Sec-Fetch-Site: cross-site` with 403. The cookie is already `SameSite=Strict`. No new token is created and nothing is stored.
+
+**Size.**
+- The browser layout is checked by `layout_shape`, which tests only that it is a JSON object, with no byte cap. `/api/view` keeps the 65000-byte limit through `checked_layout`, unchanged.
+- The new setting `EXPORT_MAX_BODY_BYTES` defaults to 16 MiB and is documented in the README. A larger body gets 413 `export_too_large` with `max`.
+
+**Tests, written and not run:**
+- e2e:
+  - 1500 hidden cards and 1000 custom charts, over 8 KiB and over 65 KB, exported through the page. It checks that the request is a POST without a query, that no address carries `prefs` or a card name, and that every value arrives.
+  - A 64 KB value accepted on both routes.
+  - A missing token, a wrong token and a cross-site request give 403; no session gives 401.
+  - Nine manipulated `prefs` give 400.
+- store:
+  - 1000 custom charts exported whole, while `/api/view` still refuses them.
+  - 413 with a limit of 400000.
+  - A GET with `prefs` is ignored.
+  - CSRF on both routes.
+- Unit and settings tests.
+
+**Your packet `APPLY-6+4.json`:** 10 of 10 applied, none rebased. The 48 protected values are unchanged. None of the held contexts was applied. The factual drafts of the FEATURES config paragraph and the ARCHITECTURE paragraph «Browser settings» now describe the POST and the size rule, and wait for your wording. The docstring of `export_query` stands above its own function again.
+
+**Please review:**
+- `layout_shape`: it accepts any JSON object and writes it into the user's own download as JSON;
+- the CSRF path through the form field.
+
+**Checks that passed:**
+- the Docker `cargo check`, with and without `test-support`;
+- `check:host` and `check:specs`;
+- the i18n and docs checks.
