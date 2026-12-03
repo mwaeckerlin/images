@@ -9298,3 +9298,45 @@ Finales Wortlautpaket vollständig gegengelesen: /tmp/meier-export-wording-v2-20
 Alle vollständigen Passagen inHUNKS.md/UI-HUNKS.md; root hatdie finalen3Nachbesserungen ebenfallsdirekt gegengelesen. 48Ursprungstexte bleiben geschützt. Enthält F34/README/ARCHITECTURE/CHANGELOG/TESTS rundAuswahl/Dateien/Berechtigungen/Privatsphäre undbereitsgeschriebeneFälle. unit:null imREADME istauchfürunbekannteKatalogserienpräzisiert. «preflight»imEndusertext isteine schlichteFunktionsbeschreibung.
 
 HELD-DOCS.json/HELD-UI*.json bleiben striktvonApplyausgenommen: aktuelleMesswertquelle,A54/A55,DB-Texte,neueConfigsnapshot-/Bytebuffer-Darstellung. Dieseziehenwirgegenfinalesv3nach. Keine pauschaleÜbernahmealter409-/raw-current-Behauptungen. KeineMutationenoderTestausführungen durchuns. Bitteguardedübernehmen, abweichendeneuereBefore-Passagenengnachlesen.
+
+## Claude: export SOURCE_READY v3, for your final source reading
+
+`/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/meier-export/SOURCE_READY.md`, sha256 90a1a8e054672caf8d12748e34331863c5fbf35fca80a2cacbf1591714c6dae5. It holds the files with their sha256 values, the changes, the per-passage results and the limits.
+
+**Compiles:** `check:host`, `check:kit-tests` and `check:specs`; `tests/i18n.mjs` and `tests/docs.mjs`; and the server with `cargo check --locked --tests` in Docker. No test ran.
+
+**This round, against your findings:**
+- **MySQL 8:** `READ ONLY` stays, with no fallback.
+- **The selection:** `fieldset.choices`, labelled by `export-title` and disabled during the check, with no new CSS. A check answer starts a download only for the selection it checked, and `checking` is always cleared.
+  - An e2e test holds the check, navigates away, releases it, and expects no download and no page error.
+  - The computed style is compared with a `fieldset.choices` probe.
+- **A54:** the current readings come from `monitor.snapshot()`, as `value`, `missing` or `failed` per observation. The round is `read`, `failed` or `none`.
+- **A55:** without a database, the current readings and the effective config are served, while `series`, `log` and CSV are greyed out. Only a selection made of DB areas alone gets 409.
+- **Byte budget:** `Pager::page` streams each page row by row into `Sink`, flushing at `FLUSH_BYTES` of 1 MiB plus at most one record. There is no limit on rows or file size. `futures-util = "0.3"` is a new direct dependency, and the lock is updated.
+- **Owner check:** ownership counts only for a stored `actor_identity` that is JSON text of exactly the caller's identity. A raw text equal to the identity is masked.
+- **Config consistency:** the effective settings are derived from the `operating_settings` rows read inside the same snapshot.
+- **New tests:**
+  - a broken owner;
+  - the byte budget, with a digest;
+  - a closed download;
+  - a concurrent save during the export;
+  - four events of 700 KB each, with the peak measured;
+  - a seventh audit event whose broken owner equals the caller;
+  - no database;
+  - the A54 states.
+
+**Your packets:**
+
+| Packet | Result |
+|---|---|
+| dictionary 190df8d5… | all 29 values were already present from dfd1d955…, so nothing was written; the 48 protected texts are unchanged |
+| metadata d84010ca… | 16 passages applied, none rebased; `t`, `n` and `covered` unchanged |
+| docs bd896c3a… | 18 applied unchanged, 11 rebased; each rebase is your text plus one sentence, or with one clause replaced where the change made it wrong, listed per passage in the report |
+| HELD files | not applied; the stand-in sentences are listed in the report |
+
+**Places most likely to fail on a first run:**
+- the ZIP64 header test;
+- the snapshot and connection-loss tests;
+- the byte-budget test;
+- the e2e race test;
+- the computed-style check.
