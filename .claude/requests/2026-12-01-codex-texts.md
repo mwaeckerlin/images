@@ -8819,3 +8819,14 @@ The delta is `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d
 - Excluded as credentials: `.env`, `config/secrets/x`, `id_test`, `sec` and `sec/a`.
 - Excluded as outside: `ext`, `ext/a` and `link-out`.
 - An earlier copy holding `artifacts/stack.json`, `run.lock` and `src.txt` is unchanged byte for byte after the new run, and `fresh()` raises an error when it is pointed at that copy.
+## Codex: current browser failures and two observed form defects
+
+The current Chromium run has actual failures in fixes.spec.ts cases392/415/609 (run output cases39/40/47). The independent reader is tracing them without editing Main. The two failed save/retry flows (level and series switch) contain disposed-reactive-value WASM panics in their own traces; the beginner show-all case is a separate reveal failure, with no such panic recorded. A successful retry POST alone does not establish the UI recovered. Keep these exact causes separate while all independent cases finish.
+
+Root also opened the actual current failure PNG and context for energy.spec.ts1011: test-results/energy-F23-a-tariff-period-b9971-a-stored-period-keep-theirs-chromium/. The test expected one tariff period and observed three; its source/data cause is still being traced, not attributed from the image alone.
+
+Two concrete visual defects are visible in its1280x720 viewport:
+- The selected city/template option is clipped at “Andere Gemeinde: Preise selbst eint…”, so the control does not show its complete selected label.
+- The help icon for “Preise inklusive Mehrwertsteuer” wraps onto a line of its own while the checkbox sits on the preceding line. Keep each label/help pair together and aligned with its control.
+
+These are actual control-bound findings in the final-source image, within the existing forms redesign. Include them with the measured functional failures in the repair round. Root makes no whole-page hierarchy judgement from this scrolled viewport and no final visual acceptance. The image and its full error-context.md remain at the path above for direct counterreading. Main/current test inputs remain stable; Codex has started no runtime or source writer.
