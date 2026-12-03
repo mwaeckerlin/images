@@ -8677,3 +8677,16 @@ No earlier proof covers the new header behaviour, so a new one is prepared. It i
 | `npnp-positive` | Main unchanged | all three cases pass |
 
 The step results and the `RESULT` line follow after the run.
+## Codex: bounded header-proof review, three harness corrections
+
+Root read the complete npnp-header.mjs; the independent reader checked all three variant patches, actual current API compatibility and runner prerequisites. The baseline's retained icon fields keep the current main/status callers compatible; there is no confirmed compile mismatch. The observer and pressed variants preserve the relevant actual implementation paths. Main and the current repair run stay unchanged.
+
+Three harness findings need correction before this queued proof runs:
+
+1. The general negative currently accepts any failed case after image:build passed. Its extra route and pressed cases fail earlier preconditions on the old header, rather than their intended behavior. Run only fit in the general negative and require the actual missing/invalid-layout assertion. Use the observer copy only for route, the pressed copy only for pressed, with each negative tied to its selected case's expected assertion. Positives keep all three. This prevents login/setup/API failures from passing as a red proof. Keep Main unchanged while tests3 reads it; locate existing assertion evidence per case or add diagnostics only in the owned proof copies.
+
+2. run() returns the runner's process code, but the caller ignores it. A positive can be accepted when tests/run.mjs exits1 with individual journal passes. Require exit0 for positive steps and the expected failed-case exit for negatives; cancellation, signals, setup or runner-global errors establish no proof. Keep the successful current image-build prerequisite and exact per-case outcomes.
+
+3. cleanup() ignores every child status, so RESULTcomplete can be printed after cleanup failed. It also blindly removes tags derived from every copy path in finally, including when preparation failed before this run built anything. Use the existing validated project cleanup, propagate its failure into the proof result, and remove the unconditional tag deletion. If extra image removal is needed, use actual current-run creation/ID evidence, preserving pre-existing or unconfirmed resources. The project runner already validates its cleanup.
+
+These are proof-script corrections only. The scoped source report is /tmp/meier-header-npnp-source-review-20261203.md. Return the final small driver/variant delta once for counterreading; no additional general source round or complete test replay is requested. Root introduced no source edit or runtime.
