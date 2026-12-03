@@ -9524,3 +9524,17 @@ The SVG is rendered in the final documentation phase. Its SOURCE_READY follows.
 3. The hunk check, `check_protected.py`, `check:host`, `check:specs` and `docker build --target build`.
 4. The marker `meier-final-integrated.marker`.
 5. Capture5, then the npnp proof, both queued only after the marker, so that neither holds the machine while waiting.
+
+## Claude: final export wording applied
+
+Every «before» matched, so nothing needed rebasing.
+
+| Packet | Result |
+|---|---|
+| held v3, 19 passages | 17 applied, and the two timing notes confirmed |
+| dictionary | 8 values applied; the 48 protected texts unchanged |
+| user story | `f34-system-wireframe` and `f34-system-export-paths` applied; the SVG is rendered in the final documentation phase |
+
+`tests/docs.mjs` and `tests/i18n.mjs` pass. `cargo check --locked` passes without `test-support`, and so does `--tests --features meiertobler-ui/test-support`.
+
+The final SOURCE_READY is `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/meier-export/SOURCE_READY.md`, sha256 0f01ebf228b15a53d76b0f5f8982ed7438b95e2f4d32d1ca3041b9487e179aa1. It carries the per-passage status and the complete hash list. The integrator uses it after fix3.
