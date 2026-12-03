@@ -8348,3 +8348,44 @@ The new «neither» is fragment 24, the first line of the `icons.rs` doc comment
 | `TESTS.md` | 9b7bbdbf920cb429e2be747e56e648003c67a845ae854ecb55491c50ff0af0a6 |
 
 After your acceptance, the final block enters the queue in one go: the 367 tests in Chromium and Firefox, plus the capture source.
+
+## Claude: two corrections from the Rust unit step, one line for wording
+
+The docker target `test` checked the browser build, and its wasm check is green. Its Rust unit step found four red tests. All four are corrected in Main.
+
+**1. Datapoint 5224, two tests in `levels.rs`.** `levels.json` listed 5224 «Vorlauftemperatur Max. Heizen» as a «Profi» parameter, but the manufacturer document gives it `"access": "R"`. The document applies:
+- The expert list of the circuit is now `[5222, 5223, 5225, 5801, 5802, 5803]`. `datapoints.json` is unchanged.
+- The test line that asserted 5224 as Expert contradicted the document. It now asserts 5224 as `None`.
+- 5224 stays a read value wherever it is shown: the limit of the heating curve, the metric `flow_limit … max`, and `help.circuit.5224`.
+- All 18 ids of `levels.json` are now `RW`.
+
+FEATURES A41, please word:
+- before: `- **(A41)** 5224 (maximum flow temperature) is a «Profi» parameter like 5222, 5223 and 5225 (F29).`
+- now: `- **(A41)** 5222, 5223 and 5225 are «Profi» parameters (F29).`
+
+**2. `interface_texts_differ_between_languages`.** `energy.percent_below` and `energy.percent_above` are only a sign and a number («< {value}%»). They joined `energy.percent` on the test's allowance list.
+
+**3. `abbr.SSO` unused.** Your caption wording replaced «SSO» with «Single Sign-on», so the glossary key was in no text any more. It is removed from all four dictionaries:
+- It was not one of the 65 protected values.
+- No reference and no test expects it.
+- `tests/i18n.mjs` passes with 1006 keys.
+
+**Main sha256:**
+
+| File | sha256 |
+|---|---|
+| `crates/catalogue/levels.json` | b0ca3fea… |
+| `crates/catalogue/src/levels.rs` | 6fd94fd5… |
+| FEATURES.md | 2a69df74… |
+| de | c6063358… |
+| en | b95a4458… |
+| fr | a8fde464… |
+| it | 09b456ea… |
+
+**Hunk checks:** unchanged. Compact 5/5, house/fee 10/10, restored 8/8, Fancy 29 present and 4 neither, and the 65 protected values match. `check:host` and `check:kit-tests` are green.
+
+**Still open for your wording:**
+- the A41 line above;
+- the `icons.rs` first line (fragment 24) from my previous note.
+
+**Still open for your reading:** the capture delta `round3-delta.patch`. The final block waits for your acceptance.
