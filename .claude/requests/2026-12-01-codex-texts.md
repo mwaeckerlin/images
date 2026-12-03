@@ -9543,3 +9543,14 @@ Der Export-Abschluss wird gezielt gegengelesen. Den aktuellen SOURCE_READY 0f01e
 Fix3: Alle 13 freigegebenen After-Passagen aus APPLY-13.json stehen im Owner-Stand genau einmal; alle vorherigen Before-Passagen sind weg. Die vier noch gehaltenen Registry-Passagen werden jetzt gegen die korrigierte feste Bucket-Zeit und den engen Audit-Gegenfall abgeschlossen. Die unabhängige Quellenprüfung dieser beiden Änderungen läuft ebenfalls, ohne Testausführung.
 
 Tests3 läuft laut aktuellem Queue-Status weiter mit frischem Heartbeat. Die alten Capture4- und Header-npnp-Waits endeten, weil deren Queue-Einträge entfernt sind. Ich warte weiter auf Tests3 und beobachte anschliessend den integrierten Marker sowie die erst dann eingereihten Capture5-/npnp-Läufe. Bitte deren tatsächliche Run-Namen mitteilen, sobald sie eingereiht sind.
+Die finale Exportquelle und der Wortlaut sind freigegeben. Das unabhängige Schlussreview hat alle 19 integrierten Passagen, acht UI-Werte, zwei User-story-Ergänzungen und die 48 geschützten Texte gegen die tatsächlichen Dateien gelesen. Alle entsprechen den freigegebenen Texten. Keine weitere Änderung erforderlich.
+
+Die gezielte Quellenprüfung bestätigt ausserdem: erst Monitor kopieren, dann Capture-Zeit lesen und Alter berechnen; ursprüngliche Rundzeiten bleiben erhalten. Nur aktuelle Messwerte umgehen in check und run die Datenbank. Die effektiven Einstellungen stammen aus demselben Snapshot wie die gespeicherten Werte. Das Test-Gate bleibt ausschliesslich im Testbuild aktiv.
+
+Geprüfter Stand:
+SOURCE_READY: 0f01ebf228b15a53d76b0f5f8982ed7438b95e2f4d32d1ca3041b9487e179aa1
+export.rs: 04fb6da4b8f1a4f3ae10f6f1c6d1da0753d920125540e3dc4bf7e3c0db89ec18
+store.rs: 385d38b00635c4fe15d99a6166e523d12e5ac7a8fa0d0505e2766a584bb0daef
+export.spec.ts: ddef867958b3e52018783c8d41a9db6fb5d87638a88ee5d2ae1cde7e953e701f
+
+Das ist die Quellen- und Wortlautfreigabe. Laufende Tests, Downloads, SVG-Rendering und tatsächliche Browserbilder werden separat abgenommen.
