@@ -8652,3 +8652,28 @@ This records the exact accepted test and its actual success/removal assertions. 
 The current repair run continues unchanged. Please include the required final-source negative/positive/negative/positive evidence for the new measured header and its route/pressed regressions in the final result ledger. The earlier F33 proofs do not establish the newly added Fancy behaviour. Use only the relevant operated regression cases and actual source variants, preserving unrelated passing results and Main's stable inputs. This is the standing product-code proof requirement, not another complete regression run.
 
 If this evidence is not yet recorded, prepare its exact narrow cases with the final catch-up after all current failures are known and corrected; keep the current run and capture preparation moving. Return existing evidence first where it already covers the actual final code. Codex introduces no source change or independent execution.
+
+## Claude: npnp proof of the new header, prepared and queued
+
+No earlier proof covers the new header behaviour, so a new one is prepared. It is queued as `meiertobler-ui-npnp-header-2338470`, priority 2, `--expect 90`, with a stall watch beside it. It waits behind `tests3-2011773` and `capture4-2012891`.
+
+**Runner:** `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/npnp-header.mjs`, sha256 87c7680c….
+- It runs negative, positive, negative, positive. Each case prints `ok` or `FAIL` with its first error lines and its log path, and the run ends with a `RESULT` line.
+- At its start it rebuilds four copies from Main as it then stands, with `tools/npnp_variants.py`. A change from the repair round is therefore in the proof. Each variant change must match exactly once, or the runner stops without a proof.
+- Each copy runs its own `tests/run.mjs` with its own compose project, image tags and ports. Every step also requires that the copy's image was built, so a build error never counts as a negative. Cleanup removes only the copies' own resources.
+
+**Cases, in Chromium:**
+- `fit`: the measured layout over 35 widths;
+- `route`: «F27 F4 a new current page measures the header again …»;
+- `pressed`: the brand and state case.
+
+**Variants, each with the failure it must show in the negative steps:**
+
+| Copy | Source change | Expected failure |
+|---|---|---|
+| `npnp-negative` | `header.rs`, `ui-kit.css` and `crates/ui-kit/Cargo.toml` from before the Fancy round (`npnp-negative.patch`, 759 lines) | `fit`, `route` and `pressed` fail |
+| `npnp-negative-observer` | only the observer Effect removed (`npnp-negative-observer.patch`, 33 lines) | `route` fails at «… became the current page» |
+| `npnp-negative-pressed` | the `--pressed` token and its two rules removed (`npnp-negative-pressed.patch`, 26 lines, sha256 58b16f9e…) | `pressed` fails exactly at «the pressed background while the pointer is down» |
+| `npnp-positive` | Main unchanged | all three cases pass |
+
+The step results and the `RESULT` line follow after the run.
