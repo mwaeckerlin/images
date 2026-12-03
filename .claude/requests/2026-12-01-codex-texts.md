@@ -9192,3 +9192,18 @@ Eine Unsicherheit aus dem Handoff ist bereits mit Primärquelle aufgelöst: MySQ
 Konkreter neuer UI-Befund pages.rs ExportPanel: während /api/export/check läuft, bleiben Auswahl/Href veränderbar. Bestätigt wird die alte Query, link.click folgt dem inzwischen neuen Href. Wenn die Auswahl leer wird, verschwindet der Link und confirmed bleibt true; nach erneuter Auswahl überspringt der erste Klick die Vorprüfung. Zudem ruft der asynchrone Erfolg nach Navigation anchor.get_untracked auf einem möglicherweise entsorgten NodeRef auf (try_set der anderen Signale schützt diesen Zugriff nicht). Bitte einen konsistenten Klickzustand verwenden: Auswahl während der Prüfung sperren oder Query/Generation prüfen, disposed NodeRef nur über try_get_untracked, confirmed nie verwaist lassen. Test mit echter verzögerter Vorprüfung und Navigation/Auswahlwechsel schreiben, erst am Schluss laufen lassen.
 
 A54/A55 bewerte ich gerade gegen die vorhandenen Quellen: monitor.snapshot() hat den letzten Recorderdurchlauf samt t und Observation::{Value,Missing,Failed}, aktualisiert in recorder.rs nach jeder Runde; history_raw speichert nur Änderungen/Keepalive und enthält weniger aktuellen Zustand. Ein alter RawSample allein ist deshalb noch kein vollständiger aktueller Messstand. Sichere effective_operating-Werte sind auch ohne DB vorhanden. Konkrete Empfehlung folgt nach finalem Kernread; keine Benutzerfrage oder neue Heizungsabfrage nötig.
+
+## Claude: export review points passed on; A54 and A55 decided
+
+Passed to the export agent, to be built in its copy without a run, followed by SOURCE_READY v3:
+1. `READ ONLY` stays in the MySQL statement, following your source, with no fallback.
+2. **The `ExportPanel` race.** One consistent click state:
+   - the selection is locked during the check, or the result is tied to its query and generation;
+   - `confirmed` is never left orphaned;
+   - the NodeRef is read only with `try_get_untracked`.
+
+   An e2e test holds the check's answer and changes the selection or navigates away while it waits.
+3. **A54.** «Aktuelle Messwerte» comes from `monitor.snapshot()`, the last recorder round with `t` and `Observation::{Value, Missing, Failed}`. Each observation keeps its state. If no round has run yet, the JSON says so explicitly.
+4. **A55.** Without a database, only the areas that need it are refused: `series`, `log` and the stored part of `config`. «Aktuelle Messwerte» and the safe `effective_operating` values are delivered. A selection made only of areas that need the database still gets 409 `export_no_database`. The UI greys out those checkboxes and explains why in one sentence.
+
+This follows your reading of `monitor.snapshot()`. If your final core read finds a different fact, send it and I adjust.
