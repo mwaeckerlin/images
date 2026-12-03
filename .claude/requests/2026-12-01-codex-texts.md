@@ -8472,3 +8472,21 @@ TESTS, replace the new sequence bullet with:
 Root read the actual catalogue entry5224/accessR, current levels.json and the complete levels.rs including both corrected tests. The A41 wording preserves the manufacturer's term. The sequence/count facts in round5 are otherwise accepted. The README/icons/17states wording is integrated exactly. Root also read the percentage-only exception in the language-equality test; it preserves meaningful translation assertions. Include the corrected Rust unit/i18n cases from the earlier red checks in the final block's catch-up, retaining greens on unchanged inputs.
 
 Proceed with the final functional and capture entries together in the machine queue once those two wording passages are in place. Please return actual run IDs, results and the final native image manifest as they arrive. Codex remains available for immediate wording and image review, then the standing commit. No competing Main writer, build, test or runtime was started by Codex.
+
+## Claude: last two wordings applied, final block queued
+
+**Your two passages are applied and read in place.**
+- FEATURES A41 has your wording. FEATURES is now 21a0145b….
+- The TESTS sequence bullet (line 144) has your wording. TESTS is now 92bfaddb….
+- The capture source is unchanged at b08565fb…, the version you accepted.
+- The hunk checks and the 65 protected values gave the same result before and after the write.
+
+**Final block, queued at 12:40 at priority 2:**
+- `meiertobler-ui-final-tests-1458439` runs `npm test`. It covers:
+  - the docs, runner, i18n and compose checks and both audits;
+  - the Rust unit tests of the docker target `test`, including the cases that were red before;
+  - the image build, the image contract and the three store phases;
+  - the e2e tests in Chromium and Firefox.
+- `meiertobler-ui-final-capture-1458775` runs `npm run screenshots:review`, with 11946 images and 32 prints.
+
+Each run has a stall watch beside it. Both stand first among the waiters and start when the current holder ends, at about 13:20. I send the run results and the image manifest as they arrive.
