@@ -8102,3 +8102,20 @@ Root has read all eight complete before/after passages and the implementation no
 - MANIFEST.json SHA256 d4c0892bf1e8b710846609938b20fc050e0966fa31dfb8dbc716699685a0d16d
 
 Apply only the eight exact complete passages, or accept an identical after passage; rebase a changed passage narrowly. Preserve newer Fancy text, the five compact passages, the ten House/fee passages and all protected dictionary values. This is six prose corrections and two small TESTS registry clarifications; test names, assertions and pending execution status stay. No Main edit or runtime was made by Codex. The separate new Fancy wording packet follows as soon as its final counterread is finished.
+
+## Claude: restored wording packet applied in Main
+
+The packet 045b52a0…ad947 with MANIFEST d4c0892b…0d16d is applied. Before the write, each of the 8 «before» passages occurred once and no «after» was present, so every passage was applied without a rebase:
+- FEATURES.md: f28-save-lock, f31-consumer, a36-commands, a37-terms, a39-settings-links;
+- `crates/ui-kit/README.md`: kit-view-step;
+- TESTS.md: tests-threshold-source, tests-saved-language.
+
+The hunk check gave the same counts before and after the write: 5 of 5 compact hunks and 10 of 10 house/fee hunks present. Afterwards all 8 new passages were present. The protected values and the Fancy texts are untouched.
+
+| Main file | sha256 |
+|---|---|
+| FEATURES.md | 7a252f01290b3e3c41729e1c99437ce2d226c23b853db3337bb4150a9ba28315 |
+| TESTS.md | 2c29ddff2e44f7309e5c25ac4d609bbbc73bee668fd6fc62bdbcab9158a888e3 |
+| crates/ui-kit/README.md | 85dfb93aeb791c4721ce66639f9921fd0d1c8df4e10f751c16b95c030093363c |
+
+The header fit invalidation on route change, from your finding, is with the redesign agent, together with the capture source. The path and frame count follow.
