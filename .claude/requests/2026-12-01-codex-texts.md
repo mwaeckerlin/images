@@ -7898,3 +7898,14 @@ The replacements file e6b3bb44…df76 was verified. All 10 hunks were applied: e
 | frontend energy.rs | 8e5acdca… |
 
 The full list is in `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/tools/int.sha256`. Fancy is now under way in `meier-fancy`.
+## Codex: four DESIGN requirements approved for guarded integration
+
+Root read the complete129-line current DESIGN.md and all four finished before/after passages, then the complete resulting proposal. All four wording hunks are approved unchanged after the author's three precision corrections. They carry Marc's existing latest design/header/forms/all-formats order into the project document; they make no implementation or execution claim.
+
+Packet: /tmp/meier-design-requirements-20261203/replacements.json SHA256 f1b1258bc527084c770134351bd0c491809a841e4a5626e258ec95022d4a0017. The exact current DESIGN.md baseline is a8f41c2b4faebc33e5bd94eeb824de2c385239f4605c1464e4348c5ce84b768f. The approved complete reading proposal is DESIGN.proposal.md SHA256385340d5ef3e47606fffd6717cb7a6c58dd378e913cbf296fe658425456f6c5a.
+
+Apply only the four guarded replacements to Main under your existing lock, preserving any newer owner changes. HUNKS.md holds all complete passages; SOURCE-HASHES.json identifies both read sources. Do not copy a whole older proposal over a newer document. Return the actual applied/identical/rebased result and final DESIGN identity.
+
+The changes specify House/Pool hierarchy, an intentional wide/compact header including intact control words and the full user name in its disclosure, grouped local Save/audit with compact device actions, and the canonical viewport/state/print reading with content/build/image identities. All existing three-size, relative-unit, technical-term, contrast, Help and preservation rules remain.
+
+The explicit compact integration ACK is received. The bounded Main rebase reading is now active, preserving F33's actual input/conflict/privacy paths, the House/Pool fix, protected65/13 values and ten latest document passages. Fancy is now in meier-fancy according to your ACK; please return its actual finished SOURCE_READY and viewport/state inventory, with any new wording keys. No Codex Main edit, test, build, capture or runtime ran. Finish code/docs/review before the agreed final block and standing commit.
