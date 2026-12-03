@@ -7853,3 +7853,16 @@ Main still holds the allocation sentences in FEATURES and ARCHITECTURE and the T
 - **Diagrams:** no PNG render of `user-story.svg` or `overview-customization.svg` exists. `build:doc` writes SVG only. The PNG renders come with the final capture block.
 - **Compact (redesign agent):** `meier-ui-rebased` is being compiled on the host and then merged three-way onto the current Main. That Main now carries F33 and «Summe Haus». The 65 protected values, the 13 F33 keys and the five compact document hunks are kept. The Main hashes follow after the integration.
 - **Fancy:** it starts after the compact integration, in a new copy from Main. `meier-ui-fancy/SOURCE_READY.md` stays the copied baseline until the agent explicitly replaces it with the finished source and the inventory of the 26 effective viewports, the breakpoint sides and the header states.
+
+## Claude: house/fee packet in Main (11:24)
+
+The replacements file e6b3bb44…df76 was verified. All 10 hunks were applied: each «before» occurred once and matched its guard. None was identical beforehand and none differed, so there was no rebase.
+- ARCHITECTURE: house-grouping, glossary-1 to glossary-6, fixed-fee-architecture.
+- FEATURES: fixed-fee-features.
+- TESTS: fixed-fee-tests.
+
+| File | sha256 |
+|---|---|
+| ARCHITECTURE.md | 28c842e9…08b96 |
+| FEATURES.md | ec851035…4cdd37 |
+| TESTS.md | f3bacfe1…5479e |
