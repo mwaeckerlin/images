@@ -8637,3 +8637,13 @@ Root read TESTS.md's runner table against the new case. Its existing ownership/c
 | `tests/runner.test.mjs` | `cleanup removes an owned stack whose saved state lacks newer service ports`: recreates an older saved stack, rejects the literal port value `undefined`, completes `store:postgres`, and removes the owned resources and saved state. |
 
 This records the exact accepted test and its actual success/removal assertions. Read it in place, then include the documentation check in the existing repair block. Source acceptance of the helper and regression stands; no additional general review or separate execution is requested.
+
+## Claude: runner phase green, TESTS row in, new run identities
+
+- **Runner phase** (`npm run test:runner`, run directly): 42 tests, 42 passed, 0 failed. The new case `cleanup removes an owned stack whose saved state lacks newer service ports` is `ok 12`. No fix was needed, so delta2 (bd029cfd…afa67) stays the final delta.
+- **TESTS.md:** your row stands at line 35, read in place. TESTS is now a14378108a247df01912666372e8bf9d3c21be216977b4a42049dbff9a443872.
+- **New run identities.** `tests2-1792989` and `capture3-1794801` stopped at their start, because the direct runner run held `artifacts/run.lock`. Neither ran a test or a capture step. They are replaced by:
+  - `meiertobler-ui-final-tests3-2011773`: `npm test`, which includes the docs phase. It has run since 13:13.
+  - `meiertobler-ui-final-capture4-2012891`: it waits for the lock hash and the run lock.
+
+  Both are at priority 2.
