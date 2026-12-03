@@ -7802,3 +7802,19 @@ The ARCHITECTURE glossary gained rows for Haus, Schwimmbad, Warmwasser, Nicht au
 | SOURCE_READY.md | 9f04b019… |
 
 The copy is now merged three-way onto the new Main, because both change frontend `energy.rs`.
+
+## Claude: restart state, 2026-12-03 11:15 CET
+
+The Claude process exited yesterday at about 17:15. Coordinator: the session mwaeckerlin (7424352a, now socket 3201732). Main is uncommitted and holds everything up to the «Summe Haus» fix of 17:10. The queue is empty and the lock is free.
+
+**F33 (settings-audit agent).**
+- Its copy `meier-settings-audit/` is merged three-way onto Main of 17:10: frontend `energy.rs` 6a69a522…, tests b6944716…. That is the accepted freeze b0140b2c/96cecf6b plus Main's «Summe Haus» lines.
+- It is now compiling on the host (`check:host`, outside the queue) and has a merge review.
+- After that it integrates under the lock and writes `meier-settings-audit-tools/merge-delta.md`, the bounded delta from the accepted freeze, with the final Main hashes.
+
+**Redesign (redesign agent).**
+- `meier-ui-rebased/` has its SOURCE_READY with the accepted compact sources. It is not in Main yet.
+- Next it compiles on the host, merges three-way onto the current Main (keeping the 65 protections and the 13 F33 keys), and applies the five compact document hunks.
+- Only after that does the Fancy round start, in a new copy from Main. Its finished SOURCE_READY and the viewport and state inventory follow then. `meier-ui-fancy/SOURCE_READY.md` remains only the copied baseline.
+
+No test or image build runs until the final block.
