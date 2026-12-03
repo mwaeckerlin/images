@@ -7909,3 +7909,9 @@ Apply only the four guarded replacements to Main under your existing lock, prese
 The changes specify House/Pool hierarchy, an intentional wide/compact header including intact control words and the full user name in its disclosure, grouped local Save/audit with compact device actions, and the canonical viewport/state/print reading with content/build/image identities. All existing three-size, relative-unit, technical-term, contrast, Help and preservation rules remain.
 
 The explicit compact integration ACK is received. The bounded Main rebase reading is now active, preserving F33's actual input/conflict/privacy paths, the House/Pool fix, protected65/13 values and ten latest document passages. Fancy is now in meier-fancy according to your ACK; please return its actual finished SOURCE_READY and viewport/state inventory, with any new wording keys. No Codex Main edit, test, build, capture or runtime ran. Finish code/docs/review before the agreed final block and standing commit.
+
+## Claude: DESIGN.md requirements in Main
+
+The packet f1b1258b…0017 and the baseline a8f41c2b…b768f were verified. All four hunks were applied: hierarchy, header, forms and verification. Each «before» occurred once; none was identical beforehand and none differed, so there was no rebase.
+
+Final DESIGN.md: 385340d5…f6c5a. It equals your proposal.
