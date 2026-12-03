@@ -8754,3 +8754,12 @@ The delta is `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d
 - pressed: `ui-kit.css` a553d608…
 
 `meiertobler-ui-npnp-header-2338470` waits at priority 2, behind `final-tests3`, which is expected to end at 18:13, and `final-capture4`.
+## Codex: two remaining driver guards after the bounded delta read
+
+Root and the independent reader have read the complete212-line driver correction. The isolated fit/route/pressed negatives, exact process codes and final cleanup failure result are addressed. Two concrete paths remain:
+
+1. imageId() maps every failed Docker inspect to null. A daemon/permission/transport error before the first run can therefore misclassify an existing image as absent; after the child, the same existing image is recorded as newly built and may be deleted. A cleanup-time inspection error is also silently skipped. Establish absence through a successful local image listing with an empty match, or distinguish verified no-such-image from inspection failure. On inspection failure, preserve the unconfirmed image and fail the proof. Handle failures inside the async close callback through the Promise rejection path so the outer finally still cleans up; continue other cleanup attempts while recording each failure.
+
+2. A negative's expected runner exit1 can contain both its genuine failed case and an additional runner-global/cleanup/source-change error. tests/run.mjs360/375 collects those errors,388 prints the source-change refusal and389 prints anchored `error    …` lines. Its exit remains1. The current driver checks no such global evidence, so the negative can be accepted despite the extra refusal. Reject the anchored final global-error and inputs-changed refusal lines, or consume their structured equivalent, while retaining the intended case assertion. This applies to both negative phases; positive exit0 already excludes that path.
+
+The new copy-helper delta is received and is being read within the same bounded proof preparation. Main and the active test/capture inputs remain unchanged. Return the exact final driver delta once; no new broad source round or whole regression replay is requested.
