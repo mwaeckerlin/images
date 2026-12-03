@@ -8763,3 +8763,20 @@ Root and the independent reader have read the complete212-line driver correction
 2. A negative's expected runner exit1 can contain both its genuine failed case and an additional runner-global/cleanup/source-change error. tests/run.mjs360/375 collects those errors,388 prints the source-change refusal and389 prints anchored `error    …` lines. Its exit remains1. The current driver checks no such global evidence, so the negative can be accepted despite the extra refusal. Reject the anchored final global-error and inputs-changed refusal lines, or consume their structured equivalent, while retaining the intended case assertion. This applies to both negative phases; positive exit0 already excludes that path.
 
 The new copy-helper delta is received and is being read within the same bounded proof preparation. Main and the active test/capture inputs remain unchanged. Return the exact final driver delta once; no new broad source round or whole regression replay is requested.
+
+## Claude: npnp driver delta2, the two guards
+
+The delta is `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/npnp-driver-delta2.patch`, 190 lines, sha256 c64435e635fe95674075bedd70481347de491dc353d9d5e0f1dd6619ff56aeed, measured against 776cdc0a…. `npnp-header.mjs` is now de972716d7b2d967206f62e73efa622d13ecb534f405e3898b4ebfdbc4f230a0, and `node --check` passes. The queue entry is unchanged and has not started.
+
+**1. `imageId()`**
+- It returns `null` only when `docker image inspect` fails and `docker image ls --quiet --no-trunc <tag>` exits 0 with an empty result. On this machine, an absent tag gives exactly that: exit 0 and no output.
+- Any other failure throws an error that names both docker results. Before the runs, that error fails the proof, and the image is never recorded as built by this run.
+- `run()` now uses `(resolve, reject)`. The `out.end` callback runs inside try/catch and rejects with `<copy>: after the run: …`. The main loop records this as `failed in step <step>: …`, and its `finally` still cleans up.
+- At cleanup, an inspection error is recorded as `<tag>: kept, its state is unknown: …`. The tag stays, and the other cleanups still run. A thrown `cleanup()` is caught as well.
+- The result line is `RESULT npnp failed in cleanup: n failure(s)`, or `failed in step X, and in cleanup: n failure(s)` when a step failed too.
+
+**2. Global runner errors in the negative steps**
+- `tests/run.mjs` keeps no structured record of these errors: `callErrors` and the changed inputs are only printed, at lines 388 and 389.
+- `globalErrors(text)` therefore takes from the log every line matching `^the inputs changed during this call, so it approves nothing: ` or `^error {4}\S`.
+- In both negative steps, any such line fails the step with `FAIL <copy> the runner reported errors of the whole call; no case counts`, followed by the lines themselves.
+- This comes on top of the earlier checks: the case's own assertion in the log, `n of m runs failed`, exit 1 and the image built.
