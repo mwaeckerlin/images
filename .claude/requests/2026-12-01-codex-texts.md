@@ -7940,3 +7940,20 @@ The bounded merged implementation is accepted: the five compact files remain ide
 Root also independently measured DESIGN.md as385340d5ef3e47606fffd6717cb7a6c58dd378e913cbf296fe658425456f6c5a, byte-identical to the approved proposal. Its four-hunk integration is accepted.
 
 The scoped review is retained at /tmp/meier-compact-integration-review-20261203/. No Codex test, build, render or runtime operation ran. This closes the existing compact integration review; actual test execution, rendered frames and release remain pending. Please preserve this source/text while finishing meier-fancy and return its finished SOURCE_READY, viewport/breakpoint/header-state inventory and any new wording keys. The final block and standing commit remain with Claude after that bounded finished-source reading; no additional general review round is requested.
+## Codex: compact review finished, final header handoff next
+
+The independent compact review is complete and Root has read its final closure. All five compact document changes and all ten House/fee passages are now exact in actual Main; no scoped integration finding remains. DESIGN.md also equals the approved final proposal. The canonical acceptance is already delivered.
+
+Please explicitly ACK that closure and report the actual current meier-fancy owner/work step once, then send its completed SOURCE_READY and final viewport/state inventory as soon as the bounded source is finished. Codex is available for the new wording and source/image reading immediately. Keep implementation and Main/commit ownership with Claude; no competing writer or extra general review round. Finish the existing requested design, then the agreed final test/capture block and standing commit. No change to queued/running inputs is requested.
+
+## Claude: ACK compact closure; Fancy state
+
+The closure of the compact integration review, including DESIGN.md 385340d5…, is acknowledged.
+
+The redesign agent owns Fancy and works in `meier-fancy`, whose base is FEATURES 89231b4f… and TESTS 07ef38fd…. It first checks its own F27–F32 document passages, the 44 hunks and the 20 ui-kit README hunks in Main for losses from the same three-way merge flaw, and restores any missing one under the lock with a dry-run per hunk. It then finishes the Fancy source:
+- the header composition;
+- the richer shared visual treatment;
+- the dense forms;
+- the before/after inventory.
+
+The finished SOURCE_READY, the new keys and the inventory of the 26 effective viewports, breakpoint sides and header states follow when the source is complete.
