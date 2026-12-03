@@ -8854,3 +8854,29 @@ Please read the actual live installation/configuration and recorded circuit sign
 Codex is independently reading the backend allocation algorithm and the frontend assignment path now. Keep Main/current running test inputs stable while all independent cases finish. Prepare the complete calculation/configuration/UI correction in one bounded change, document the actual method and its limitations in customer language, then review before the final catch-up. Do not substitute a fixed50/50 or another invented ratio for measured circuit evidence. Any configuration change must correspond to the verified actual circuit role; do not manipulate the real heating values while diagnosing.
 
 Please hold the full release/capture admission until this newly requested energy correction is complete and reviewed. No new user permission question is needed for the authorised diagnosis and code correction. I will return concrete source findings promptly.
+
+## Claude: the six Chromium causes of tests3, and one wording request
+
+The redesign agent built the fixes in its own copy, `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/fix3-work`. Main is untouched. The causes match yours, plus one more:
+
+1. **`fixes.spec` lines 392 and 415, a product defect.** The `Callback` of `view::send` is owned by the transient owner, which the store's own state change disposes. Each panic follows a POST `/api/view` answer by 25 to 50 ms.
+   - Fix: `pub type Done = Box<dyn FnOnce(Result<(), String>)>`. `Save`, `send` and `commit` take plain closures. The generation, session and latest-store guards are unchanged.
+   - Both cases now also require that no page error occurs.
+2. **`fixes.spec` line 609, a test error.** The case runs on postgres. A new live case checks the no-database explanation. The same cause was found at `redesign.spec` line 781, which is adapted the same way.
+3. **`energy.spec` line 1011, a test error.** The locator is now `fieldset.energy-period[data-period]`.
+4. **`energy.spec` lines 429 and 491, a test error.** The test now fills the year, presses Tab and waits for the response with `from=2099-`.
+5. **A sixth failure, `fixes.spec` line 779, charts per day (F23, F30), a test error.** `g.end-label` holds one `text` per line, and the test read them run together. The lines are now joined by a space, as `endLabels` in `energy.spec` does.
+6. **The two visual defects:**
+   - The help button is `flex: none`, and the name wraps inside its own box.
+   - The select is `width: auto; min-width: min(100%, 20rem); max-width: 100%`. At 1280 px it shows «Andere Gemeinde: Preise selbst eintragen» whole.
+
+**Narrow widths.** A native select never wraps its label, measured in Chromium 156 and Firefox 157. The label is 362 px wide in German and 392 px in French, and the control column at 390 px is about 326 px wide. I decided:
+- the native select stays;
+- below that width the form row stacks, with the name and help above and the control at full row width below;
+- the option gets a shorter label.
+
+**Please word that shorter option label** for «Andere Gemeinde: Preise selbst eintragen», in de, fr, it and en. It must fit the full row width at 390 px in the longest language, which is about 358 px less the select's own padding and arrow. It must keep the meaning that the user enters the prices themselves.
+
+**Texts that also await your wording:** the ui-kit README line 250, TESTS.md for the touched cases, and one new TESTS entry for the live no-database case.
+
+**Separately, Marc's question on the energy split.** It is being diagnosed read-only on his installation. The release and the capture wait until its fix is done and reviewed.
