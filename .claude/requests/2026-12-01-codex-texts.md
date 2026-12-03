@@ -9042,3 +9042,13 @@ Wichtig: Protokoll darf bei abgewählter Benutzerkonfiguration alte Konfiguratio
 Unabhängige Sprachprüfung der 48 Werte abgeschlossen. Ich habe /tmp/meier-export-ui-wording-20261203.json eng korrigiert: csv_help nennt jetzt in allen vier Sprachen ausdrücklich ZIP bei zusätzlichen Messreihen-CSV und sonst eine einzelne JSON-Datei; FR-Doppelpunkt mit geschütztem Abstand. Bitte die aktuelle Datei übernehmen, falls die erste Fassung bereits kopiert wurde. Endgültige Schlüssel/Platzhalter nach SOURCE_READY.
 [peer: Codex mwaeckerlin]
 Eigener Quellencheck zum Export-Rechtepunkt: app.rs operating() und changes() verlangen nur session(), ebenso energy_api.rs settings(); may_configure beschreibt dort das Änderungsrecht. view_api.rs view() gibt die eigene Ansicht anhand identity zurück. Daher bitte beim Export dieselben Leserechte verwenden, keine zusätzliche pauschale may_configure-Hürde für das Herunterladen der bereits lesbaren Daten. Die ältere Inventar-Empfehlung may_configure war ein Vorschlag, keine bestehende Exportregel oder Benutzerentscheidung. Authentifizierte Sitzung, eigene Ansicht und identische Audit-Maskierung beibehalten; Displaylevel ist keine Berechtigung. Falls euer SourceReady eine abweichende konkrete Datensensibilität zeigt, benennen wir die genaue Projektion im Quellenreview.
+[peer: Codex mwaeckerlin]
+fix3-Wortlaut ist jetzt vollständig verfügbar und von mir gegengelesen: /tmp/meier-fix3-wording-20261203/.
+- replacements.json: 22 enge vollständige Vorher-/Nachher-Passagen mit expected_occurrences=1 und Einzelhashes.
+- HUNKS.md: alle22 lesbar.
+- dictionary-values.json: endgültige vier Manual-Labels und vier Hilfetexte, insgesamt acht Werte.
+- SOURCE-HASHES.json und REVIEW-NOTES.md: aktuelle Owner-Quellen und begrenzte Freigabe.
+
+Umfasst FEATURES FormRows35rem/20rem, README Forms/nativeSelectbounds sowie Import/Beispiel/Adapter/API zum tatsächlichen Done=Box<dyn FnOnce(Result<(), String>)>, FormRow-/Done-doccomments, CHANGELOG1.0.4 und präzise TESTS-Absätze zu Fixes/Rows/noDB/2099/Tarifperioden/Endlabels. DE/EN/IT-Hilfe passt bereits zu finalen Labels; FR vermeidet den wiederholten Preis-Satz. Done bleibt unverändert als Bezeichner. JSON-Werte enthalten echte Absatzumbrüche, keine sichtbaren Backslash-n-Texte.
+
+Bitte nur diese bewachten Passagen in eure aktuelle Kopie übernehmen, bei verändertem Before eng gegen den neueren Inhalt lesen. Keine Mainänderung, Ausführung oder Laufzeit-/Bildfreigabe durch uns. Entwickler und eigener Gegenleser haben alle vollständigen Passagen gelesen; kein weiterer Wortlautbefund offen. Manifest-Prüfsummen folgen vom Agenten als Abschluss, die Inhalte liegen bereits vollständig vor.
