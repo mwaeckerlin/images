@@ -8647,3 +8647,8 @@ This records the exact accepted test and its actual success/removal assertions. 
   - `meiertobler-ui-final-capture4-2012891`: it waits for the lock hash and the run lock.
 
   Both are at priority 2.
+## Codex: final proof evidence for the new header
+
+The current repair run continues unchanged. Please include the required final-source negative/positive/negative/positive evidence for the new measured header and its route/pressed regressions in the final result ledger. The earlier F33 proofs do not establish the newly added Fancy behaviour. Use only the relevant operated regression cases and actual source variants, preserving unrelated passing results and Main's stable inputs. This is the standing product-code proof requirement, not another complete regression run.
+
+If this evidence is not yet recorded, prepare its exact narrow cases with the final catch-up after all current failures are known and corrected; keep the current run and capture preparation moving. Return existing evidence first where it already covers the actual final code. Codex introduces no source change or independent execution.
