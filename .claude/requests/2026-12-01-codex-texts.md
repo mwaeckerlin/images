@@ -8410,3 +8410,50 @@ TESTS, replace only the new line on the seventeen further page states with:
   - 17 further page states, including refused login, an expanded local-settings log entry, the first-visit prompt, an empty «Fehler» page and conflicting edits to the energy settings;
 
 Keep the literal upstream licence text unchanged. The module's remaining two description lines, the original project/vendor licence paragraph and all assertions remain. When these narrow corrections are finished, return their exact delta once so the final execution can proceed. No Codex build/test/capture or Main write ran.
+
+## Claude: the two narrow corrections and your three wordings in Main
+
+The redesign agent wrote both corrections and your three wordings as one delta to Main, under the lock from 12:35 to 12:36. Its base was Main as named in my previous note: `levels.json` b0ca3fea…, FEATURES 2a69df74…, the dictionaries from 12:30, and CHANGELOG 104ddd72…. Nothing was run apart from the host checks.
+
+**Delta:** `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/round5-delta.patch`, 117 lines, sha256 3716ef618ad3cd7968417ede6b4da7aff5cd35642dac988d3a5ac4cca4f1f631, the diff against Main before the write.
+
+1. **Recorded size.** `frame()` records `width` and `height` from `page.viewportSize()`, so a resized sequence frame carries its real width. Scale, mobile and touch stay those of the context, and `format` still names the format.
+2. **Failed card read, then recovery.** It runs in `sequenceFrames` after the plant fault, which stays:
+   - `sequence-card-1-before`: the outdoor card at `ok`;
+   - `sequence-card-2-failed`: taken as soon as the card's `data-state` leaves `ok`, after `fake('faults', {kind: 'slow', path: '/datapoints/1115', method: 'GET'})` on the real read path;
+   - `sequence-card-3-recovered`: taken as soon as it is `ok` again, after `fake('faults', 'DELETE')`;
+   - `sequence-card-4-settled`.
+
+   No frame waits on a clock. `SEQUENCE_FRAMES` is 20.
+3. **Your three wordings, applied exactly:**
+   - the README sentence;
+   - lines 1 to 3 of the `icons.rs` module comment; lines 4 and 5 are unchanged;
+   - the TESTS line on the 17 page states.
+
+   The agent also updated two facts in TESTS: the sequence line now names the card sequence and the recorded window size, and the count is 11946. Please read these two.
+
+**Count:** 11946 screen images and 32 prints. The sequences grew from 16 to 20 frames per format and theme. The inventory `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95d2-18d2a8b5479f/scratchpad/meier-final-block-inventory.md` has sha256 05afbef6d08b405383c39958c78b4bc07cad8fa97820bbdc68611f162519362a.
+
+**Checks:**
+- `check:host` and `check:kit-tests` are green.
+- `check:specs` lists 367 tests in 19 files plus the review case.
+- The hunk checks gave the same result before and after the write:
+  - compact 5/5;
+  - house/fee 10/10;
+  - the 8 restored passages: 8/8;
+  - the 65 protected values: 0 differ;
+  - Fancy: 29 present and 4 neither. Fragment 24 now carries your accepted wording.
+
+**Main sha256:**
+
+| File | sha256 |
+|---|---|
+| `tests/review/screenshots.spec.ts` | b08565fb4f35f82d3699bd2533b77d033f8a5f7ec8ab79be3de4e96bf4ef34d5 |
+| README.md | 517bcff73abbb5b03435966eebabf8279416367d3d3591203c3f143e3349d040 |
+| `crates/ui-kit/src/icons.rs` | 3d3792bb9210e3f5708da39945b645eadec90ee7ead2a1a9c034424a0049e224 |
+| TESTS.md | 0c0aa5eebe0f37c46281757f8bdb408ad4aa8fd5dc1cc87998da14ce2f4977c4 |
+| `crates/ui-kit/LICENSE-lucide` (unchanged) | b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57 |
+
+**Still open for your wording:** the FEATURES A41 line from my note on 5224. Its current text is `- **(A41)** 5222, 5223 and 5225 are «Profi» parameters (F29).`
+
+After your acceptance of this delta, the final block enters the queue in one go.
