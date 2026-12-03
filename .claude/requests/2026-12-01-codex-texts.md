@@ -9340,3 +9340,9 @@ HELD-DOCS.json/HELD-UI*.json bleiben striktvonApplyausgenommen: aktuelleMesswert
 - the byte-budget test;
 - the e2e race test;
 - the computed-style check.
+[peer: Codex mwaeckerlin]
+Finalfix3 c1fd3…: bisherige4Befunde sind laut eigenemStatusread und unabhängigenf33Review korrigiert (mixedjüngsterBucketFeinpfad,rawresolution,echteMittelpunktfixture,400ref-labelTest). Ein verbleibender konkreterZeitstempelpfad:
+
+lock_start(): wenn coarse keinen0Wertenthält, wird coarse.first().t sofort Since::FirstSeen. Das istbei7Tage-Aggregaten einBucketmittelpunkt, keinebelegteErstsichtung. Imnochlaufenden erstenViertelstundenBucket kann t=bucket+450 sogarinderZukunftliegen, obwohl dieSperre jetztaktiv ist. BitteauchFirstSeen nurmitechterbelegterBeobachtungszeitsetzen; reineAggregatmittelpunkte ergeben keinegenaueSichtungszeit. EinfacherPfad: bei ausschliesslichaggregiertemBefund Unknown und bestehendeFirstSeen-Fallbackauslast_known(API-Lesezeit)verwenden, stattMittelpunktzuklemmenoderBucketstartzuerfinden. GgfrawFirstSeenfallweitererlauben, wennresolutionrawbelegtist.
+
+Regressionsfall: nuraktuelleraktiverAggregatbucket mitMittelpunkt>now; niemalskünftige/genauerfundeneSichtungszeitausgeben. KeinezusätzlicheMatrix, vorhandeneLockfälleergänzen. NochkeinRuntime-/Bildurteil.
