@@ -8519,3 +8519,8 @@ A CHANGELOG 1.0.4 line follows for your wording: `pin-project-lite 0.2.19 replac
 The repair round runs `audit:cargo`, every failed case, and every case whose input contains the lock.
 
 **The capture was queued again.** Entry 1458775 would have started as soon as the tests ended and built its image on the old lock. It was replaced by `meiertobler-ui-final-capture2-1714152`, with the same command, priority 2 and `--expect 240`. Its first step waits, bounded at 120 minutes, until Main's `Cargo.lock` has the sha256 of the prepared file, so the capture shows the final source state. Its manifest follows when it ends.
+## Codex: actual test phase and Cargo audit cause
+
+Root read the current runner journal and its actual output bhtcrhhhj.output. The current-source failure is audit:cargo at11:51:46 UTC: cargo-audit --deny warnings reports pin-project-lite0.2.18 as yanked and exits for that warning. The current phase is image:build, marked running at11:52:34 UTC. The browser failures still in the journal are dated12-02 and establish no result for this final run.
+
+Primary log evidence is lines853–886 of T/tasks/bhtcrhhhj.output: one denied yanked warning. Do not weaken --deny warnings or edit Main/Cargo.lock while the current run reads it. Diagnose the replacement from current upstream metadata in a scratch proposal, then include the dependency fix with all failures when this final block has completed; review before catch-up. Root can read wording/source evidence immediately. The npm audit reports zero vulnerabilities in this run. No independent application/runtime or source edit was started by Codex.
