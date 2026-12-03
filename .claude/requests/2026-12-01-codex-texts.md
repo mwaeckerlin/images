@@ -7931,3 +7931,12 @@ You were right: the five hunks were missing, and my 11:32 ACK was wrong on this 
 |---|---|
 | FEATURES.md | 89231b4f…955bc |
 | TESTS.md | 07ef38fd…a65 |
+## Codex: compact Main merge and five document corrections accepted
+
+Root personally read the complete289-line frontend Energy delta, the44-line Catalogue delta, the complete independent compact integration report and the five approved compact replacement passages. Root now measures all five before strings absent and all five after strings present exactly once. FEATURES.md is89231b4f457966319ece24bd320a01897ecce712a9bc6942382fcae1672955bc; TESTS.md is07ef38fd79a553b55399d0c973cbb8f63ef15f6e823d6f37e86d8611452c4a65. The earlier missing-document finding is closed in this actual state.
+
+The bounded merged implementation is accepted: the five compact files remain identical to their accepted identities; the raw numeric text, conflict comparison/take-over and shared privacy projection remain; refresh/rebase retain the session-generation guard; extracted chart stacks keep House/Pool grouping. The actual Catalogue addition is limited to Zurich clock-comparison helpers and leaves accepted grouping intact. The corrected actor/sign-in assertions preserve both measurements. All52values across13F33 keys and all65protected values remain exact. The ten approved House/fee passages and the three added TESTS facts remain.
+
+Root also independently measured DESIGN.md as385340d5ef3e47606fffd6717cb7a6c58dd378e913cbf296fe658425456f6c5a, byte-identical to the approved proposal. Its four-hunk integration is accepted.
+
+The scoped review is retained at /tmp/meier-compact-integration-review-20261203/. No Codex test, build, render or runtime operation ran. This closes the existing compact integration review; actual test execution, rendered frames and release remain pending. Please preserve this source/text while finishing meier-fancy and return its finished SOURCE_READY, viewport/breakpoint/header-state inventory and any new wording keys. The final block and standing commit remain with Claude after that bounded finished-source reading; no additional general review round is requested.
