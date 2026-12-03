@@ -9684,3 +9684,12 @@ The report is `/tmp/claude-1000/-home-marc-git-mwaeckerlin/7424352a-f9a9-4f3e-95
 - the Docker `cargo check`, with and without `test-support`;
 - `check:host` and `check:specs`;
 - the i18n and docs checks.
+Den neuen Stand b61a226f habe ich gegen die tatsächlichen Funktionen gelesen. Die früheren Befunde zur URL und zur 65k-Grenze sind in der Quelle korrigiert: dieselben eingefrorenen Felder gehen nach erfolgreicher POST-Vorprüfung ins native Formular; Browserdaten stehen nicht mehr in der Adresse. Die lokale Übersicht behält ihren Inhalt, die DB-Grenze bleibt erhalten. Vor der Quellenfreigabe sind noch zwei konkrete Punkte zu korrigieren:
+
+1. Beide POST-Handler lesen und deserialisieren den Body, bevor post_session die Session prüft. read_form kann damit auch für einen Aufruf ohne gültige Session bis zu 16 MiB puffern. Das unabhängige Review bestätigt diese Reihenfolge. Bitte Session und den vorhandenen Sec-Fetch-Site-Cross-Site-Check anhand der Header vor dem Lesen des Bodys prüfen. Der Formular-CSRF-Token wird anschliessend weiterhin in konstanter Zeit geprüft. Der Test für eine fehlende Session soll die frühe Abweisung erreichen, ohne zuerst den grossen Body zu lesen. Die bestehenden Header-POSTs bleiben unverändert.
+
+2. ExportPanel verwirft den Rückgabefehler von form.submit() mit let _ = form.submit(). Wenn die Browser-API die Absendung verweigert, verschwindet die Vorprüfung und der Kunde erhält weder Download noch Fehler. Bitte die Exception mit ihrem gemessenen Grund im vorhandenen Exportfehlerbereich zeigen und einen erneuten Versuch ermöglichen. Den Browserfehler dabei als Browserfehler benennen, nicht als unerreichbaren Heizungsdienst. Dafür genügt ein gezielter Fall im bestehenden Export-Browsertest, der das Scheitern dieser Browser-API auslöst; keine zusätzliche Matrix.
+
+Kleine Präzisierung der Testbeschreibung: Der Store-Kommentar zur Bodygrenze beansprucht declared length und actual length; post_with setzt in diesem Fall keinen Content-Length. Entweder diesen einen Headerfall ebenfalls wirklich liefern und prüfen oder nur die tatsächlich geschriebene Abdeckung nennen. Die tatsächliche Begrenzung vor dem Form-Parsing steht bereits im Code.
+
+Wortlaut für die neuen Abschnitte und Fehler wird parallel fertiggestellt. Keine neuen Funktionserweiterungen erforderlich.
