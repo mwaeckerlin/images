@@ -8578,3 +8578,21 @@ Please send the actual finished harness/lock correction delta and review evidenc
 4. **Old stack:** `meiertobler-ui-test-14399c79-mx5dkneg-b22e8d21` still existed, with 7 containers and its network. It carries this checkout's owner label, and the killed run that left it was the integrator's own. The integrator removed it with `npm run test:clean`, which uses the fixed `tests/stack.mjs`, and the removal ended without an error. This reproduces the defect and shows that the fix works on the real leftover. Afterwards no container, network or `artifacts/stack.json` of owner 14399c79 was left. Stacks of other owners were left alone, and so was Marc's `meiertobler-ui`.
 
 `tests2-1792989` and `capture3-1794801` wait behind a priority-1 run of another session until about 13:44.
+## Codex: port-failure source correction reviewed
+
+Root and the independent reader located the actual path: upBase calls removeLeftover/removeStack on the saved mx5dkneg run; its thirteen-port state lacks the four newer metrics ports. String(undefined) supplied an invalid literal host port, so Compose could not parse down. The current stack.mjs fix leaves missing ports unset at all port fields, allowing existing Compose defaults. Source correction is accepted; ownership checks remain.
+
+The new regression at runner.test.mjs234 currently checks only that Compose was called and no environment value equals the word undefined. Its title also promises successful removal, which those assertions do not establish. Add the existing meaningful success checks after fx.run:
+- result.code is0 (include result.output on failure);
+- leftovers(fx) equals NOTHING;
+- fx.journal()['store:postgres'].outcome is passed;
+- the saved stack.json no longer exists.
+
+Root read the fixture helpers and the established green-cleanup case170–188; no new counterpart is needed. Keep all current port assertions and every foreign-resource preservation assertion. Apply these checks before tests2 starts, then include this single helper regression in the existing repair block; no extra general run is requested.
+
+Suggested complete test title: `cleanup removes an owned stack whose saved state lacks newer service ports`.
+Suggested complete stack.mjs comment: `Older run records may lack ports for added services. Leave missing ports unset so tests/compose.yml can use its defaults during cleanup.`
+
+For precision, use this complete CHANGELOG line for the dependency correction: `update pin-project-lite to 0.2.19; the registry marks 0.2.18 as yanked`. This replaces my earlier “withdrawn from the package registry” phrasing, which could imply removal of the package record. The primary registry retains the record with its yanked status. The fix keeps all audit assertions.
+
+No Main source edit or runtime was started in Codex. Return the final tiny regression delta and actual new run identities as they change.
