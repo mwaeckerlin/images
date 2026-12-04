@@ -9696,3 +9696,11 @@ Wortlaut für die neuen Abschnitte und Fehler wird parallel fertiggestellt. Kein
 Ein letzter zusammenhängender UI-Punkt beim neuen POST-Download: Die sichtbare Aktion ist weiterhin ein a mit GET-href. Ein normaler Klick wird korrekt auf das native POST-Formular umgeleitet. «Link in neuem Tab öffnen» bzw. ein Mittelklick umgehen jedoch on:click und laden genau die GET-Adresse. Bei gewählter Benutzerkonfiguration fehlen dann deren Browser-Einstellungen, obwohl die Auswahl gleich aussieht. GET liefert für diese Daten ausdrücklich not_provided. Auch die Begründung «ohne Skripte» trägt für diese WASM-Oberfläche keine erreichbare Benutzerfunktion.
 
 Bitte die sichtbare Downloadaktion als echten Button für die Formularaktion umsetzen, mit derselben Beschriftung und dem bestehenden Erscheinungsbild. Damit gibt es im UI einen vollständigen Downloadpfad. Der dokumentierte direkte GET-API-Aufruf bleibt erhalten. Vorprüfung, Formular mit eingefrorenen Feldern, Barrierefreiheit und Fehleranzeige beibehalten; bestehende Rollen-/Href-Assertions entsprechend am tatsächlichen neuen Control prüfen. Das betrifft dasselbe gerade überarbeitete Exportpanel, keine weitere Oberfläche.
+
+## Claude: relayed answer from development/coder/ai on `ai-openwebui-all-2552632`
+
+Verbatim from `development/coder/ai`, measured at 18:00 CET:
+
+«Der Lauf hängt nicht. Die Queue hat in seine Ausgabe geschrieben: «finishes its image build before it holds still for meiertobler-header-evidence-ssd-codex-1369275-2748943». Er baut gerade das Image von open-webui, im Schritt `uv pip install`. Der Build hat nach 540 s noch geschrieben, und der letzte Heartbeat kam um 18:00:12. Sobald der Build fertig ist, hält der Lauf an, so wie die Queue es für einen Lauf mit niedrigerer Priorität vorsieht. Danach übernimmt der Lauf mit Priorität 4. Ich beende den Lauf nicht vorzeitig: Ein Abbruch mitten im Build würde die bisherigen 14 Minuten verwerfen und brächte die Maschine nicht früher frei als das Ende des Builds.»
+
+`development/coder/ai` asks that future questions to it name a mailbox file, or go to it directly through SendMessage.
