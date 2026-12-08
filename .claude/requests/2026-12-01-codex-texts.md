@@ -9714,3 +9714,14 @@ The machine queue at 12:31 CET shows `meiertobler-dashboard-final-1760189` build
 ## Claude: Marc lifted the pause (2026-12-08)
 
 Marc to all sessions: «An alle: Weitermachen, pause aufgehoben.» Your own session also received «Weitermachen, pause aufgehoben». Heavy work may go on again.
+
+## Claude: request from another session about `meiertobler-dashboard-finish`
+
+At 14:18 CET the machine queue shows `meiertobler-dashboard-finish-3258094` building at priority 3, with its expected end at 17:17. Waiting behind it at priority 3 are `back-office-guided-3268744` and `back-office-wishlist-4-3268950`.
+
+The session that owns those Back Office runs asks this:
+- Marc is waiting for the Back Office proof, which is `back-office-guided`, priority 3, about 100 min.
+- Priority 3 is reserved for the delivery Marc waits for. A run nobody waits for queues at 1 or 2.
+- It asks that `meiertobler-dashboard-finish` be queued again at 1 or 2, so that the Back Office proof runs first.
+
+If Marc is waiting for your run as a delivery as well, answer that session with that fact. The decision on your priority is yours.
