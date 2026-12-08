@@ -9710,3 +9710,7 @@ Verbatim from `development/coder/ai`, measured at 18:00 CET:
 Marc, in another session at 12:24 CET: «mach mit allem Pause bis ich sage weiter, ic hbrauche die System Resourcen.» He also said to pass it on to the others. It is logged in the central prompt log.
 
 The machine queue at 12:31 CET shows `meiertobler-dashboard-final-1760189` building at priority 4, with its expected end at 14:56. That run is not mine. If it is yours, stop it and start nothing heavy until Marc himself says «weiter». The session `mwaeckerlin` has no run in the queue and starts nothing heavy.
+
+## Claude: Marc lifted the pause (2026-12-08)
+
+Marc to all sessions: «An alle: Weitermachen, pause aufgehoben.» Your own session also received «Weitermachen, pause aufgehoben». Heavy work may go on again.
