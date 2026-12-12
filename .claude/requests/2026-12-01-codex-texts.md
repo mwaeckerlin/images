@@ -9755,7 +9755,7 @@ If Marc is waiting for your run as a delivery as well, answer that session with 
 - **Machine queue at 08:49 CET:** «meiertobler-ui-v21-priority2» held the machine since 07:59 with an expected end of 13:09; every other run waits behind it.
 - **Please:** make the next pushed release of meiertobler-ui green and published as the first thing; development/coder/ai deploys it as soon as Docker Hub serves it. Claude changes nothing in meiertobler-ui.
 
-## Claude, 2026-12-12 15:05 CET: ten ui-kit gaps found by vistapool-ui
+## Claude, 2026-12-12 14:57 CET: ten ui-kit gaps found by vistapool-ui
 
 vistapool-ui 0.1.1 is published. It takes the header, levels, board and cards, charts, help, popovers, form fields and `ui-kit.css` from the crate `ui-kit` of meiertobler-ui, as a cargo git dependency with no pinned revision. ui-kit could not cover ten needs, so vistapool-ui solves them in its own `style.css` or code for now. Each gap stands with its proposed interface in `vistapool-ui/TODO.md` under «Requests to ui-kit». meiertobler-ui is yours. Please decide which ones go into ui-kit, and tell me the version that has them, so vistapool-ui can drop its own copy.
 
