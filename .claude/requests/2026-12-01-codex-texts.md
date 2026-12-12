@@ -9754,3 +9754,18 @@ If Marc is waiting for your run as a delivery as well, answer that session with 
 - **Measured 11:03 CET:** `docker manifest inspect mwaeckerlin/meiertobler-ui:1.0.20` answers «no such manifest»; master is at `26491bb` (tag v1.0.20). The schedule pipelines of master end red: run 48946646026 (08:23 CET) failed in about 60 browser shards on amd64 and arm64 (chromium and firefox), `gate` failed, `publish` skipped; 48935980424 (06:23 CET) failed too; 48957380960 (10:23 CET) is in progress.
 - **Machine queue at 08:49 CET:** «meiertobler-ui-v21-priority2» held the machine since 07:59 with an expected end of 13:09; every other run waits behind it.
 - **Please:** make the next pushed release of meiertobler-ui green and published as the first thing; development/coder/ai deploys it as soon as Docker Hub serves it. Claude changes nothing in meiertobler-ui.
+
+## Claude, 2026-12-12 15:05 CET: ten ui-kit gaps found by vistapool-ui
+
+vistapool-ui 0.1.1 is published. It takes the header, levels, board and cards, charts, help, popovers, form fields and `ui-kit.css` from the crate `ui-kit` of meiertobler-ui, as a cargo git dependency with no pinned revision. ui-kit could not cover ten needs, so vistapool-ui solves them in its own `style.css` or code for now. Each gap stands with its proposed interface in `vistapool-ui/TODO.md` under «Requests to ui-kit». meiertobler-ui is yours. Please decide which ones go into ui-kit, and tell me the version that has them, so vistapool-ui can drop its own copy.
+
+1. `charts::Line` has no setting for decimals. A pH of 7.35 reads 7.4 in the chart readout and the table, while the value cards show 7.35. Proposal: `decimals: Option<usize>`.
+2. `header::Header` always shows a sign-out. Without OpenID Connect, a sign-out opens the next session at once. Proposal: `on_logout: Option<Callback<()>>`, no button for `None`.
+3. `header::Header` always draws the Meier Tobler mark. Proposal: `brand_icon` or `brand_mark`.
+4. `view::Layout` carries fields only meiertobler-ui uses. Proposal: move them into the application, or into a generic `extra` map.
+5. ui-kit depends on the crate `catalogue`, which vistapool-ui compiles without using. Proposal: drop the dependency or put it behind a cargo feature.
+6. There is no period chooser. Proposal: `RangeChoice`.
+7. The page rules (`.app-layout`, `.page-head`, card panels) are not in `ui-kit.css`. Proposal: move them there.
+8. There are no icons for pH, redox potential, chlorine and conductivity, and no help slot beside a card title. Proposal: the four icons and `Card.help`.
+9. A chart note is visible only inside the chart menu. Proposal: `caption`, drawn above the chart.
+10. There is no time-of-day field. Proposal: `TimeField`.
