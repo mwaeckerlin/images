@@ -11,6 +11,10 @@ These rules hold for every project below `~/git/mwaeckerlin`, in addition to the
 
 - **The only branch is `master`.** Every mwaeckerlin repository has `master` as its default branch, and no repository carries a `main`. A GitHub workflow names `master` in `on.push.branches` and never `main`: `branches: [master]`. A repository with version branches lists them beside it, `branches: [master, "nc*"]`.
 
+## Images
+
+- **Every image is minimal and built from Marc's minimal base images.** A foreign image, such as the official image of the application, is only a build stage; the last stage comes from `mwaeckerlin/scratch` or another `mwaeckerlin/` base and receives only what the program needs at runtime, each part once: no shell, no tools, no second copy, no sources, no development dependencies. A shell or a tool enters only where a measured runtime function needs it, with a test. Marc, 2026-12-23, about `mwaeckerlin/paperclip`, which shipped the 11 GB upstream image with its server twice: «MACH MEINE IMAGES **IMMER** NACH MEINEM **MINIMALISTISCHEN** PRINZIP AUS MEINEN **MINIMALISTISCHEN** BASE-IMAGES!!! … DENSKST DU, ICH WILKL IRGENDETWAS **DOPPELT**??!! WENN ICH NICHT MAL EINE SHELL DRIN HABEN WILL!!!»
+
 ## Test runs
 
 - **The pipeline of a pushed commit runs every test of its repository:** the reusable workflow `docker-image.yml` of `mwaeckerlin/scratch` runs `npm test` on amd64 and arm64 before it publishes an image. A green pipeline of the committed content counts as its full regression, so no test has to run locally; a local heavy run still goes through the machine queue. Marc, 2026-11-18: «Du kannst zum Testen auch die Pipelines nutzen im CI/CD. … die Tests müssen nicht mehr zwingend lokal ausgeführt werden.»
